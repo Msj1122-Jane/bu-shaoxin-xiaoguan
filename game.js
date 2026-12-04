@@ -1,28 +1,44 @@
-// WeChat entry. Requires developer-tool and real-device verification.
-const Gameplay = require('./src/gameplay.js');
-const start = require('./src/app.js');
-const canvas = wx.createCanvas();
-const info = wx.getSystemInfoSync();
-canvas.width = Math.round(info.windowWidth * info.pixelRatio);
-canvas.height = Math.round(info.windowHeight * info.pixelRatio);
-
-const platform = {
-  now: () => Date.now(),
-  frame: (fn) => requestAnimationFrame(fn),
-  image: (path, done) => { const image = wx.createImage(); image.onload = done; image.src = path; return image; },
-  surface: (width, height) => { const out = wx.createCanvas(); out.width = width; out.height = height; return out; },
-  feedback: (kind) => { if (['perfect', 'wrong'].includes(kind)) wx.vibrateShort({ type: 'light' }); },
-  pause: (fn) => wx.onHide(fn),
-  input: (fn) => {
-    const position = (type, event) => {
-      const touch = event.changedTouches[0] || event.touches[0];
-      if (touch) fn(type, touch.clientX / info.windowWidth * 960, touch.clientY / info.windowHeight * 540);
-    };
-    wx.onTouchStart((event) => position('down', event));
-    wx.onTouchMove((event) => position('move', event));
-    wx.onTouchEnd((event) => position('up', event));
-    wx.onTouchCancel((event) => position('cancel', event));
-  },
-};
-
-start(canvas, platform, Gameplay);
+// 微信小游戏入口（由 tools/gen_entries.js 生成）。需在微信开发者工具与真机验证，见 docs/WECHAT_GUIDE.md。
+require('./src/modules.js');
+require('./src/content/config.js');
+require('./src/content/dishes.js');
+require('./src/content/cast.js');
+require('./src/content/arcs_a.js');
+require('./src/content/arcs_b.js');
+require('./src/content/scenes.js');
+require('./src/content/endings.js');
+require('./src/content/ambient.js');
+require('./src/content/town.js');
+require('./src/content/idle.js');
+require('./src/content/story.js');
+require('./src/core/rng.js');
+require('./src/core/cond.js');
+require('./src/core/run.js');
+require('./src/core/save.js');
+require('./src/core/sim.js');
+require('./src/core/town.js');
+require('./src/game/assets.js');
+require('./src/game/audio.js');
+require('./src/ui/ui.js');
+require('./src/ui/kit.js');
+require('./src/game/fx.js');
+require('./src/game/shop.js');
+require('./src/game/people.js');
+require('./src/game/stations.js');
+require('./src/game/service.js');
+require('./src/game/director.js');
+require('./src/ui/s_title.js');
+require('./src/ui/s_basic.js');
+require('./src/ui/s_play.js');
+require('./src/ui/s_town.js');
+require('./src/ui/s_prep.js');
+require('./src/ui/s_night.js');
+require('./src/ui/s_ending.js');
+require('./src/ui/s_book.js');
+require('./src/ui/screens.js');
+require('./src/dev/bot.js');
+require('./src/app.js');
+require('./src/platform/wechat.js');
+var P = BSX.require('platform/wechat').create();
+var manifest = require('./assets/runtime/manifest.js');
+GameGlobal.__app = new (BSX.require('app').App)(P, manifest);

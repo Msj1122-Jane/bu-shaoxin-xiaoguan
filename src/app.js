@@ -1,545 +1,222 @@
-(function () {
-  const DefaultGameplay = typeof module !== 'undefined' ? require('./gameplay.js') : globalThis.BSX_GAMEPLAY;
+// 总控：平台 → 逻辑画布 1280×720（等比缩放＋安全区）→ 屏幕路由 → 固定步长更新 → 存档 → 测试接口。
+// 一天的路由：开门前的戏（可无）→ 晨备（第 2 日起）→ 早市 → 收摊戏（可无）→ 晚账 → 下一天 / 结局。
+BSX.define('app', function (require) {
+  var Run = require('core/run');
+  var Save = require('core/save');
+  var A = require('game/assets');
+  var Au = require('game/audio');
+  var Fx = require('game/fx');
+  var Shop = require('game/shop');
+  var U = require('ui/ui');
+  var Story = require('content/story');
+  var D = require('content/dishes');
+  var Screens = require('ui/screens');
+  var STEP = 1 / 60;
 
-  function start(canvas, platform, Gameplay = DefaultGameplay) {
-    const ctx = canvas.getContext('2d');
-    const W = 960;
-    const H = 540;
-    const stationBoxes = {
-      porridge: { x: 115, y: 308, w: 245, h: 212 },
-      fryer: { x: 358, y: 308, w: 245, h: 212 },
-      soymilk: { x: 602, y: 308, w: 245, h: 212 },
-    };
-    const paths = {
-      background: 'assets/lovart/selected/scene_background.jpg',
-      counter: 'assets/lovart/selected/counter_foreground.jpg',
-      porridge: 'assets/lovart/selected/station_porridge.jpg',
-      fryer: 'assets/lovart/selected/station_fryer.jpg',
-      soymilk: 'assets/lovart/selected/station_soymilk.jpg',
-      icons: 'assets/lovart/selected/ui_icons.jpg',
-      characters: 'assets/lovart/selected/characters.jpg',
-      fx: 'assets/lovart/selected/fx.jpg',
-    };
-
-    let raw = {};
-    let art = {};
-    let loaded = 0;
-    let state = Gameplay.initial();
-    let mode = 'loading';
-    let paused = false;
-    let patience = 1;
-    let lastNow = platform.now();
-    let sceneTime = 0;
-    let wrongPulse = 0;
-    let result = null;
-    let resultTime = 0;
-    let cook = null;
-    let buttons = [];
-
-    const clamp = Gameplay.clamp;
-    const assetEntries = Object.entries(paths);
-    for (const [key, path] of assetEntries) {
-      raw[key] = platform.image(path, () => {
-        loaded += 1;
-        if (loaded === assetEntries.length) {
-          prepareArt();
-          mode = 'service';
-        }
-        draw();
-      });
-    }
-
-    function surface(width, height) {
-      const out = platform.surface(width, height);
-      out.width = width;
-      out.height = height;
-      return out;
-    }
-
-    function cutout(image, crop, tolerance = 48) {
-      const sx = Math.max(0, Math.floor(crop.x));
-      const sy = Math.max(0, Math.floor(crop.y));
-      const sw = Math.max(1, Math.floor(crop.w));
-      const sh = Math.max(1, Math.floor(crop.h));
-      const out = surface(sw, sh);
-      const c = out.getContext('2d');
-      c.drawImage(image, sx, sy, sw, sh, 0, 0, sw, sh);
-      try {
-        const frame = c.getImageData(0, 0, sw, sh);
-        const data = frame.data;
-        const corners = [0, (sw - 1) * 4, (sh - 1) * sw * 4, (sw * sh - 1) * 4];
-        const bg = corners.reduce((acc, i) => {
-          acc[0] += data[i]; acc[1] += data[i + 1]; acc[2] += data[i + 2];
-          return acc;
-        }, [0, 0, 0]).map((value) => value / 4);
-        const near = (pixel) => {
-          const dr = data[pixel] - bg[0];
-          const dg = data[pixel + 1] - bg[1];
-          const db = data[pixel + 2] - bg[2];
-          return Math.sqrt(dr * dr + dg * dg + db * db) <= tolerance;
-        };
-        const seen = new Uint8Array(sw * sh);
-        const queue = new Int32Array(sw * sh);
-        let head = 0;
-        let tail = 0;
-        const push = (index) => {
-          if (index < 0 || index >= sw * sh || seen[index] || !near(index * 4)) return;
-          seen[index] = 1;
-          queue[tail++] = index;
-        };
-        for (let x = 0; x < sw; x += 1) { push(x); push((sh - 1) * sw + x); }
-        for (let y = 1; y < sh - 1; y += 1) { push(y * sw); push(y * sw + sw - 1); }
-        while (head < tail) {
-          const index = queue[head++];
-          data[index * 4 + 3] = 0;
-          const x = index % sw;
-          if (x > 0) push(index - 1);
-          if (x < sw - 1) push(index + 1);
-          if (index >= sw) push(index - sw);
-          if (index < sw * (sh - 1)) push(index + sw);
-        }
-        c.putImageData(frame, 0, 0);
-      } catch (_) {
-        out._needsBlend = true;
-      }
-      return out;
-    }
-
-    function sheetCell(image, col, row, cols, rows, tolerance = 46) {
-      const width = image.width / cols;
-      const height = image.height / rows;
-      return cutout(image, { x: col * width, y: row * height, w: width, h: height }, tolerance);
-    }
-
-    function prepareArt() {
-      art.background = raw.background;
-      art.counter = cutout(raw.counter, { x: 0, y: 62, w: raw.counter.width, h: 188 }, 42);
-      art.stations = {
-        porridge: cutout(raw.porridge, { x: 0, y: 0, w: raw.porridge.width, h: raw.porridge.height }, 54),
-        fryer: cutout(raw.fryer, { x: 0, y: 0, w: raw.fryer.width, h: raw.fryer.height }, 54),
-        soymilk: cutout(raw.soymilk, { x: 0, y: 0, w: raw.soymilk.width, h: raw.soymilk.height }, 54),
-      };
-      art.icons = {
-        porridge: sheetCell(raw.icons, 0, 0, 3, 2, 44),
-        fryer: sheetCell(raw.icons, 1, 0, 3, 2, 44),
-        soymilk: sheetCell(raw.icons, 2, 0, 3, 2, 44),
-        coin: sheetCell(raw.icons, 0, 1, 3, 2, 44),
-        day: sheetCell(raw.icons, 1, 1, 3, 2, 44),
-        pause: sheetCell(raw.icons, 2, 1, 3, 2, 44),
-      };
-      art.characters = {
-        zhouIdle: sheetCell(raw.characters, 0, 0, 4, 2, 46),
-        zhouCook: sheetCell(raw.characters, 1, 0, 4, 2, 46),
-        zhouServe: sheetCell(raw.characters, 2, 0, 4, 2, 46),
-        zhouSmile: sheetCell(raw.characters, 3, 0, 4, 2, 46),
-        grandIdle: sheetCell(raw.characters, 0, 1, 4, 2, 46),
-        grandLook: sheetCell(raw.characters, 1, 1, 4, 2, 46),
-        grandWait: sheetCell(raw.characters, 2, 1, 4, 2, 46),
-        grandHappy: sheetCell(raw.characters, 3, 1, 4, 2, 46),
-      };
-      art.fx = {
-        steam: sheetCell(raw.fx, 0, 0, 3, 2, 42),
-        bubbles: sheetCell(raw.fx, 1, 0, 3, 2, 42),
-        pour: sheetCell(raw.fx, 2, 0, 3, 2, 42),
-        glint: sheetCell(raw.fx, 0, 1, 3, 2, 42),
-        attention: sheetCell(raw.fx, 1, 1, 3, 2, 42),
-        coin: sheetCell(raw.fx, 2, 1, 3, 2, 42),
-      };
-    }
-
-    function rounded(x, y, w, h, r, fill, stroke) {
-      const radius = Math.min(r, w / 2, h / 2);
-      ctx.beginPath();
-      ctx.moveTo(x + radius, y);
-      ctx.arcTo(x + w, y, x + w, y + h, radius);
-      ctx.arcTo(x + w, y + h, x, y + h, radius);
-      ctx.arcTo(x, y + h, x, y, radius);
-      ctx.arcTo(x, y, x + w, y, radius);
-      ctx.closePath();
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
-    }
-
-    function imageFit(image, x, y, w, h, alpha = 1) {
-      if (!image || !image.width) return;
-      const ratio = Math.min(w / image.width, h / image.height);
-      const dw = image.width * ratio;
-      const dh = image.height * ratio;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      if (image._needsBlend) ctx.globalCompositeOperation = 'multiply';
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(image, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
-      ctx.restore();
-    }
-
-    function drawBackground() {
-      if (!art.background || !art.background.width) {
-        ctx.fillStyle = '#eadbb9';
-        ctx.fillRect(0, 0, W, H);
-        return;
-      }
-      const ratio = Math.max(W / art.background.width, H / art.background.height);
-      const dw = art.background.width * ratio;
-      const dh = art.background.height * ratio;
-      ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(art.background, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    }
-
-    function drawNumber(value, x, y, size = 24) {
-      ctx.font = `700 ${size}px ui-rounded, system-ui, sans-serif`;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = 'rgba(53,47,34,.75)';
-      ctx.strokeText(String(value), x, y);
-      ctx.fillStyle = '#fff4d4';
-      ctx.fillText(String(value), x, y);
-    }
-
-    function ring(x, y, radius, value, color, width = 7) {
-      ctx.save();
-      ctx.lineWidth = width;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(71,56,35,.25)';
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.strokeStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(value));
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    function currentCustomer() {
-      if (result) return art.characters.grandHappy;
-      if (patience < 0.35) return art.characters.grandWait;
-      if (patience < 0.7) return art.characters.grandLook;
-      return art.characters.grandIdle;
-    }
-
-    function drawHud() {
-      rounded(23, 19, 86, 58, 18, 'rgba(48,63,50,.82)', 'rgba(255,239,190,.4)');
-      imageFit(art.icons.day, 28, 24, 46, 46);
-      drawNumber(1, 72, 49, 24);
-      rounded(118, 19, 116, 58, 18, 'rgba(48,63,50,.82)', 'rgba(255,239,190,.4)');
-      imageFit(art.icons.coin, 122, 24, 46, 46);
-      drawNumber(state.coins, 168, 49, 24);
-      rounded(875, 19, 62, 58, 18, 'rgba(48,63,50,.82)', 'rgba(255,239,190,.4)');
-      imageFit(art.icons.pause, 883, 26, 46, 42);
-      buttons.push({ id: 'pause', x: 875, y: 19, w: 62, h: 58 });
-    }
-
-    function drawService() {
-      drawBackground();
-      imageFit(result ? art.characters.zhouServe : art.characters.zhouIdle, 135, 135, 180, 200);
-      imageFit(currentCustomer(), 409, 88, 158, 182);
-      const order = Gameplay.currentOrder(state);
-      if (order) {
-        rounded(444, 39, 88, 82, 25, 'rgba(255,247,217,.96)', '#9a6737');
-        imageFit(art.icons[order], 456, 48, 64, 62);
-        ring(488, 80, 50, patience, patience < 0.35 ? '#d36c43' : '#2f7467', 7);
-      }
-      imageFit(art.counter, 56, 276, 848, 260);
-      for (const kind of Gameplay.ORDER_SEQUENCE) {
-        const box = stationBoxes[kind];
-        const correct = kind === order;
-        if (correct && !result) {
-          const pulse = 0.68 + Math.sin(sceneTime / 210) * 0.18;
-          rounded(box.x + 10, box.y + 8, box.w - 20, box.h - 14, 30, `rgba(255,210,103,${pulse * .24})`, `rgba(255,231,143,${pulse})`);
-        }
-        const lift = correct && !result ? Math.sin(sceneTime / 230) * 3 - 3 : 0;
-        imageFit(art.stations[kind], box.x + 8, box.y + 8 + lift, box.w - 16, box.h - 12, correct ? 1 : 0.84);
-        if (correct && !result) {
-          const bob = Math.sin(sceneTime / 180) * 5;
-          imageFit(art.fx.attention, box.x + box.w / 2 - 27, box.y - 19 + bob, 54, 54, 0.92);
-        }
-        buttons.push({ id: kind, ...box });
-      }
-      if (wrongPulse > 0 && order) {
-        const box = stationBoxes[order];
-        imageFit(art.fx.attention, box.x + box.w - 58, box.y + 10, 60, 60, Math.min(1, wrongPulse / 250));
-      }
-      if (result) {
-        imageFit(result.grade === 'perfect' ? art.fx.glint : art.fx.coin, 548, 145, 84, 84, Math.min(1, resultTime / 160));
-        imageFit(art.fx.coin, 618, 89, 58, 58, Math.min(1, resultTime / 160));
-      }
-      drawHud();
-      if (paused) {
-        ctx.fillStyle = 'rgba(24,37,31,.65)';
-        ctx.fillRect(0, 0, W, H);
-        rounded(408, 194, 144, 144, 34, '#f4e8c9', '#79532f');
-        imageFit(art.icons.pause, 438, 224, 84, 84);
-        buttons.push({ id: 'resume', x: 0, y: 0, w: W, h: H });
-      }
-    }
-
-    function drawCookPanel() {
-      drawBackground();
-      ctx.fillStyle = 'rgba(31,45,38,.67)';
-      ctx.fillRect(0, 0, W, H);
-      rounded(140, 30, 680, 480, 32, '#f2e2bd', '#744b2b');
-      rounded(167, 54, 58, 52, 16, '#31584f', '#e8c884');
-      ctx.strokeStyle = '#fff1c8';
-      ctx.lineWidth = 7;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(205, 68); ctx.lineTo(184, 80); ctx.lineTo(205, 94); ctx.stroke();
-      buttons.push({ id: 'back', x: 155, y: 42, w: 84, h: 76 });
-      if (cook.kind === 'porridge') drawPorridgeCook();
-      if (cook.kind === 'soymilk') drawSoymilkCook();
-      if (cook.kind === 'fryer') drawFryerCook();
-    }
-
-    function drawPorridgeCook() {
-      imageFit(art.stations.porridge, 280, 82, 400, 390);
-      imageFit(art.fx.steam, 590, 77, 82, 95, 0.75);
-      const progress = clamp(cook.turns / 1.25);
-      ring(481, 254, 116, progress, '#e6a23c', 11);
-      const angle = (sceneTime / 800) % (Math.PI * 2);
-      if (!cook.dragging && progress < 1) {
-        ctx.fillStyle = 'rgba(255,245,210,.82)';
-        ctx.beginPath();
-        ctx.arc(481 + Math.cos(angle) * 116, 254 + Math.sin(angle) * 116, 14, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function drawSoymilkCook() {
-      imageFit(art.stations.soymilk, 288, 76, 370, 398);
-      if (cook.holding) imageFit(art.fx.pour, 558, 188, 100, 155, 0.9);
-      rounded(690, 116, 46, 270, 18, '#d9caa7', '#6c5138');
-      const fillHeight = 244 * clamp(cook.fill);
-      ctx.fillStyle = '#f8edcf';
-      ctx.fillRect(699, 376 - fillHeight, 28, fillHeight);
-      ctx.fillStyle = 'rgba(51,105,91,.34)';
-      ctx.fillRect(692, 376 - 244 * .86, 42, 244 * .2);
-      ctx.strokeStyle = '#31584f';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(688, 376 - 244 * .66); ctx.lineTo(739, 376 - 244 * .66);
-      ctx.moveTo(688, 376 - 244 * .86); ctx.lineTo(739, 376 - 244 * .86);
-      ctx.stroke();
-      if (!cook.holding) {
-        const pulse = 16 + Math.sin(sceneTime / 180) * 3;
-        ctx.strokeStyle = 'rgba(255,244,203,.85)';
-        ctx.lineWidth = 6;
-        ctx.beginPath(); ctx.arc(466, 268, pulse, 0, Math.PI * 2); ctx.stroke();
-      }
-    }
-
-    function drawFryerCook() {
-      imageFit(art.stations.fryer, 276, 63, 410, 365);
-      imageFit(art.fx.bubbles, 438, 132, 96, 96, 0.82);
-      if (cook.stage === 'stretch') {
-        const left = 280;
-        const width = 175 + cook.stretch * 285;
-        rounded(left, 405, width, 38, 18, '#e9b86a', '#8b5830');
-        ctx.fillStyle = '#fff0be';
-        ctx.beginPath(); ctx.arc(left, 424, 15, 0, Math.PI * 2); ctx.arc(left + width, 424, 15, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(47,88,79,.26)';
-        ctx.fillRect(280 + 285 * .67, 394, 285 * .33, 60);
-      } else {
-        rounded(270, 405, 420, 38, 19, '#d6c7a5', '#6d5036');
-        ctx.fillStyle = 'rgba(47,88,79,.42)';
-        ctx.fillRect(270 + 420 * .43, 405, 420 * .28, 38);
-        ctx.fillStyle = '#f1a73c';
-        ctx.beginPath();
-        ctx.arc(270 + 420 * cook.timing, 424, 16, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function drawEnd() {
-      drawBackground();
-      ctx.fillStyle = 'rgba(31,45,38,.52)';
-      ctx.fillRect(0, 0, W, H);
-      rounded(184, 65, 592, 415, 34, '#f3e5c2', '#744b2b');
-      imageFit(art.characters.zhouSmile, 220, 105, 220, 235);
-      imageFit(art.characters.grandHappy, 516, 105, 220, 235);
-      state.completed.forEach((item, index) => {
-        imageFit(art.icons[item.kind], 330 + index * 105, 345, 72, 72);
-        if (item.grade === 'perfect') imageFit(art.fx.glint, 365 + index * 105, 326, 42, 42);
-      });
-      imageFit(art.icons.coin, 397, 418, 56, 48);
-      drawNumber(state.coins, 453, 443, 28);
-      buttons.push({ id: 'replay', x: 184, y: 65, w: 592, h: 415 });
-    }
-
-    function drawLoading() {
-      ctx.fillStyle = '#2f554c';
-      ctx.fillRect(0, 0, W, H);
-      const progress = loaded / assetEntries.length;
-      rounded(280, 248, 400, 24, 12, 'rgba(255,245,210,.2)');
-      rounded(280, 248, 400 * progress, 24, 12, '#e4ae58');
-    }
-
-    function draw() {
-      ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      buttons = [];
-      if (mode === 'loading') drawLoading();
-      else if (mode === 'service') drawService();
-      else if (mode === 'cook') drawCookPanel();
-      else drawEnd();
-    }
-
-    function startCook(kind) {
-      if (Gameplay.currentOrder(state) !== kind) {
-        state = Gameplay.wrongSelection(state);
-        wrongPulse = 600;
-        platform.feedback('wrong');
-        return;
-      }
-      mode = 'cook';
-      result = null;
-      if (kind === 'porridge') cook = { kind, dragging: false, lastAngle: 0, turns: 0, samples: 0, jitter: 0 };
-      if (kind === 'soymilk') cook = { kind, holding: false, fill: 0 };
-      if (kind === 'fryer') cook = { kind, stage: 'stretch', dragging: false, startX: 0, stretch: 0, timing: 0 };
-      platform.feedback('open');
-    }
-
-    function finishCook(score) {
-      const kind = cook.kind;
-      const grade = Gameplay.grade(score);
-      state = Gameplay.complete(state, kind, score);
-      result = { kind, score, grade };
-      resultTime = 0;
-      mode = 'service';
-      cook = null;
-      patience = 1;
-      sceneTime = 0;
-      platform.feedback(grade);
-    }
-
-    function angleAt(x, y) { return Math.atan2(y - 254, x - 481); }
-    function hit(button, x, y) { return x >= button.x && x <= button.x + button.w && y >= button.y && y <= button.y + button.h; }
-
-    function input(type, x, y) {
-      if (mode === 'loading') return;
-      if (mode === 'end') { if (type === 'down') reset(); return; }
-      if (paused) { if (type === 'down') paused = false; draw(); return; }
-      if (mode === 'service') {
-        if (type !== 'down') return;
-        const target = buttons.find((button) => hit(button, x, y));
-        if (!target) return;
-        if (target.id === 'pause') paused = true;
-        else if (Gameplay.ORDER_SEQUENCE.includes(target.id) && !result) startCook(target.id);
-        draw();
-        return;
-      }
-      if (mode === 'cook') {
-        if (type === 'down' && x < 240 && y < 125) { mode = 'service'; cook = null; draw(); return; }
-        if (cook.kind === 'porridge') {
-          if (type === 'down') { cook.dragging = true; cook.lastAngle = angleAt(x, y); }
-          if (type === 'move' && cook.dragging) {
-            const angle = angleAt(x, y);
-            let delta = angle - cook.lastAngle;
-            while (delta > Math.PI) delta -= Math.PI * 2;
-            while (delta < -Math.PI) delta += Math.PI * 2;
-            if (Math.abs(delta) < 0.65) {
-              cook.turns += Math.abs(delta) / (Math.PI * 2);
-              cook.jitter += Math.max(0, Math.abs(delta) - 0.22);
-              cook.samples += 1;
-            }
-            cook.lastAngle = angle;
-            if (cook.turns >= 1.25) {
-              const steadiness = clamp(1 - cook.jitter / Math.max(1, cook.samples));
-              finishCook(Gameplay.porridgeScore(cook.turns, steadiness));
-            }
-          }
-          if (type === 'up' || type === 'cancel') cook.dragging = false;
-        } else if (cook.kind === 'soymilk') {
-          if (type === 'down') cook.holding = true;
-          if ((type === 'up' || type === 'cancel') && cook.holding) {
-            cook.holding = false;
-            finishCook(Gameplay.soymilkScore(cook.fill));
-          }
-        } else if (cook.kind === 'fryer') {
-          if (cook.stage === 'stretch') {
-            if (type === 'down') { cook.dragging = true; cook.startX = x; }
-            if (type === 'move' && cook.dragging) cook.stretch = clamp((x - cook.startX) / 285);
-            if ((type === 'up' || type === 'cancel') && cook.dragging) {
-              cook.dragging = false;
-              if (cook.stretch >= 0.45) { cook.stage = 'fry'; cook.timing = 0; cook.fryTime = 0; platform.feedback('open'); }
-            }
-          } else if (type === 'down') finishCook(Gameplay.fryerScore(cook.stretch, cook.timing));
-        }
-        draw();
-      }
-    }
-
-    function advance(ms) {
-      const dt = Math.max(0, Math.min(ms, 100));
-      if (mode !== 'loading' && !paused) {
-        sceneTime += dt;
-        wrongPulse = Math.max(0, wrongPulse - dt);
-        if (mode === 'service' && !result && !state.finished) patience = Math.max(0.08, patience - dt / 30000);
-        if (mode === 'service' && result) {
-          resultTime += dt;
-          if (resultTime >= 900) { result = null; if (state.finished) mode = 'end'; }
-        }
-        if (mode === 'cook' && cook.kind === 'soymilk' && cook.holding) {
-          cook.fill = Math.min(1.08, cook.fill + dt / 2300);
-          if (cook.fill >= 1.08) finishCook(Gameplay.soymilkScore(cook.fill));
-        }
-        if (mode === 'cook' && cook.kind === 'fryer' && cook.stage === 'fry') {
-          cook.fryTime += dt;
-          cook.timing = (Math.sin(cook.fryTime / 690 - Math.PI / 2) + 1) / 2;
-        }
-      }
-      draw();
-    }
-
-    function reset() {
-      state = Gameplay.initial();
-      mode = loaded === assetEntries.length ? 'service' : 'loading';
-      paused = false;
-      patience = 1;
-      sceneTime = 0;
-      wrongPulse = 0;
-      result = null;
-      cook = null;
-      draw();
-    }
-
-    function tick(now) {
-      const dt = Math.min(50, Math.max(0, now - lastNow));
-      lastNow = now;
-      advance(dt);
-      platform.frame(tick);
-    }
-
-    function snapshot() { return JSON.parse(JSON.stringify({ mode, paused, patience, state, cook, result, assetsLoaded: loaded })); }
-    function renderText() {
-      return JSON.stringify({
-        coordinateSystem: 'origin top-left; x right; y down; logical canvas 960x540',
-        mode,
-        paused,
-        order: Gameplay.currentOrder(state),
-        patience: Number(patience.toFixed(3)),
-        coins: state.coins,
-        completed: state.completed,
-        cooking: cook ? {
-          kind: cook.kind,
-          turns: cook.turns == null ? undefined : Number(cook.turns.toFixed(3)),
-          fill: cook.fill == null ? undefined : Number(cook.fill.toFixed(3)),
-          stage: cook.stage,
-          stretch: cook.stretch == null ? undefined : Number(cook.stretch.toFixed(3)),
-          timing: cook.timing == null ? undefined : Number(cook.timing.toFixed(3)),
-        } : null,
-        interactiveStations: mode === 'service' ? stationBoxes : null,
-      });
-    }
-
-    platform.input(input);
-    platform.pause(() => { paused = true; draw(); });
-    draw();
-    platform.frame(tick);
-    return { snapshot, ui: () => ({ mode, buttons: buttons.slice() }), redraw: draw, advance, text: renderText, reset };
+  function App(P, manifest) {
+    var app = this;
+    this.P = P; this.ctx = P.ctx; this.t = 0; this.acc = 0; this.fps = 60; this.fpsT = 0; this.fpsN = 0; this.errors = []; this.manual = false;
+    this.store = new Save.Store(P.storage);
+    this.settings = Object.assign({ music: 0.5, sfx: 0.8, vibrate: true, textScale: 1, reduceMotion: false, autoPlay: false, lowFx: false, hints: true }, this.store.loadSettings() || {});
+    this.legacy = this.store.loadLegacy() || Run.newLegacy();
+    if (!this.legacy.v || this.legacy.v < 2) this.legacy = Run.newLegacy();
+    this.state = null; this.screen = null; this.overlay = null; this.lastSave = null; this.dev = !!P.devMode; this.paused = false; this.cards = []; this.fade = 0; this.fadeDir = 0; this.pid = null;
+    A.init(P, manifest);
+    Au.init(P, this.settings);
+    this.applySettings();
+    P.onInput(function (type, px, py, id) { app.input(type, px, py, id); });
+    if (P.onGesture) P.onGesture(function () { if (P.audioSession) P.audioSession(); Au.unlock(); });
+    P.onKey(function (key, e) { app.key(key, e); });
+    P.onHide(function () { app.hidden = true; if (app.screen && app.screen.onHide) app.screen.onHide(); app.pause(true); Au.pause(); });
+    P.onShow(function () { app.hidden = false; Au.resume(); app.lastNow = P.now(); });
+    P.onResize(function () { app.layout(); });
+    this.layout();
+    this.go(Screens.Loading, {});
+    this.lastNow = P.now();
+    var loop = function () { app.frame(); P.raf(loop); };
+    P.raf(loop);
+    this.installTestApi();
   }
-
-  if (typeof module !== 'undefined') module.exports = start;
-  else globalThis.BSX_START = start;
-})();
+  var Ap = App.prototype;
+  Ap.applySettings = function () { var s = this.settings; U.textScale = s.textScale; Fx.lowFx = Shop.lowFx = !!(s.lowFx || s.reduceMotion); Au.setVolumes(s); this.store.saveSettings(s); };
+  Ap.layout = function () {
+    var P = this.P, W = P.canvas.width, H = P.canvas.height, ins = P.safeInsets();
+    var aw = W - ins.l - ins.r, ah = H - ins.t - ins.b, s = Math.min(aw / 1280, ah / 720);
+    this.view = { s: s, ox: ins.l + (aw - 1280 * s) / 2, oy: ins.t + (ah - 720 * s) / 2, W: W, H: H };
+    var cap = P.capsule();
+    this.capsule = cap ? { x: (cap.x - this.view.ox) / s, y: (cap.y - this.view.oy) / s, w: cap.w / s, h: cap.h / s } : null;
+    this.rightInset = this.capsule && this.capsule.y + this.capsule.h > 0 ? Math.max(0, 1280 - this.capsule.x + 12) : 0;
+  };
+  Ap.toLogical = function (px, py) { return { x: (px - this.view.ox) / this.view.s, y: (py - this.view.oy) / this.view.s }; };
+  Ap.go = function (Scr, params, fade) {
+    var app = this;
+    function sw() { if (app.screen && app.screen.exit) app.screen.exit(); app.screen = new Scr(app, params || {}); app.overlay = null; app.paused = false; U.pressed = null; app.capture = null; }
+    if (fade && this.screen && !this.manualFast) { this.fadeDir = 1; this.fadeTo = function () { sw(); if (app.fadeTo) { app.fadeDir = 1; app.fade = 1; } else app.fadeDir = -1; }; } else { if (this.fadeTo) { this.fadeTo = null; this.fadeDir = -1; } sw(); }
+  };
+  Ap.openOverlay = function (Scr, params) { this.overlay = new Scr(this, params || {}); this.capture = null; U.pressed = null; Au.play('ui_open'); };
+  Ap.closeOverlay = function () { this.overlay = null; this.paused = false; this.capture = null; Au.play('ui_close'); };
+  Ap.pause = function (fromSystem) { if (this.overlay || !this.screen || !this.screen.pausable) return; this.paused = true; this.openOverlay(Screens.Pause, { system: fromSystem }); };
+  // ───────── 局状态
+  Ap.newRun = function (opts) {
+    opts = opts || {}; opts.gen = (this.legacy.runs || 0) + 1;
+    if (opts.seed == null) opts.seed = (Date.now() ^ (this.legacy.runs * 7919)) >>> 0;
+    this.store.clearRun(); this.state = Run.create(opts); this.save(); this.route(true);
+  };
+  Ap.save = function () {
+    if (!this.state) return;
+    var ok = this.store.saveRun(this.state);
+    this.lastSave = { ok: ok, day: this.state.day, phase: this.state.phase, t: this.t };
+    this.stamp = ok ? 1 : 0; if (!ok) this.errors.push(this.store.notice);
+    this.store.saveLegacy(this.legacy);
+  };
+  Ap.continueRun = function () { var r = this.store.loadRun(); if (!r) return false; this.state = r.state; if (this.store.notice) this.notice(this.store.notice); this.route(true); return true; };
+  Ap.route = function (fade) {
+    var s = this.state, app = this;
+    if (!s) return this.go(Screens.Title, {}, fade);
+    var t = s.today;
+    switch (s.phase) {
+      case 'prep':
+        if (t.closed) { return this.go(Screens.Prep, { closed: true }, fade); }
+        if (t.open && !t.openDone && Story.scenes[t.open]) return this.go(Screens.Scene, { ids: [t.open], when: 'open', done: function () { t.openDone = true; app.save(); app.route(true); } }, fade);
+        if (s.day === 1) { Run.openShop(s); this.save(); return this.go(Screens.Shift, {}, false); }
+        return this.go(Screens.Prep, {}, fade);
+      case 'service': return this.go(Screens.Shift, {}, fade);
+      case 'close':
+        if (!(t.closeList || []).some(function (id) { return s.seen[id] !== s.day && Story.scenes[id]; }) && !(t.found || []).some(function (f) { return !f.shown; })) { Run.toTown(s); this.save(); return this.route(fade); }
+        return this.go(Screens.Scene, { ids: (t.closeList || []).filter(function (id) { return s.seen[id] !== s.day; }), when: 'close', found: (t.found || []).filter(function (f) { return !f.shown; }), done: function () { Run.toTown(s); app.save(); app.route(true); } }, fade);
+      case 'town': return this.go(Screens.Town, {}, fade);
+      case 'night': return this.go(Screens.Night, {}, fade);
+      case 'ended': return this.go(Screens.Ending, {}, fade);
+    }
+  };
+  Ap.endRun = function () { this.legacy = Run.record(this.legacy, this.state); this.legacy.scenes = this.legacy.scenes || {}; this.store.saveLegacy(this.legacy); this.save(); };
+  // 小卡片：学会新菜、留下纪念物、小本子记下一条
+  Ap.news = function (n) {
+    var c = null;
+    if (n.type === 'dish') { var d = D.byId[n.id]; if (d) c = { dish: n.id, title: '学会了 ' + d.name, text: '明早可以写上菜单牌。' }; }
+    else if (n.type === 'memento') { var m = Story.memento(n.id); c = { memento: m.kind, title: '留下了 ' + m.name, text: m.text }; }
+    else if (n.type === 'fact') { var who = String(n.id).split('/')[0]; c = { book: true, title: '小本子 · ' + Story.who(who), text: Story.facts[n.id] || '记下一条。' }; }
+    if (c) { c.t = 0; this.cards.push(c); }
+  };
+  // ───────── 输入（单指：其余手指忽略）
+  Ap.input = function (type, px, py, id) {
+    Au.unlock();
+    if (type === 'down') { if (this.pid != null && id !== this.pid) return; this.pid = id; }
+    else if (type !== 'hover' && this.pid != null && id != null && id !== this.pid) return;
+    if (type === 'up' || type === 'cancel') this.pid = null;
+    var p = this.toLogical(px, py), x = p.x, y = p.y;
+    this.lastPointer = { type: type, x: x, y: y, t: this.t };
+    U.keyboard = false;
+    if (type === 'hover') { var h0 = U.find(x, y); U.hover = h0 ? h0.id : null; return; }
+    if (this.fadeDir) return;
+    var scr = this.overlay || this.screen; if (!scr) return;
+    if (this.capture) { var c = this.capture; c(type, x, y); if (type === 'up' || type === 'cancel') { this.capture = null; U.pressed = null; } return; }
+    if (type === 'down') {
+      var h = U.find(x, y);
+      if (h && !h.disabled) { U.pressed = h.id; this.pressHit = h; if (h.onDown) { var cap = h.onDown(x, y); if (typeof cap === 'function') this.capture = cap; } return; }
+      if (h && h.disabled) return;
+      if (scr.pointer) { var cap2 = scr.pointer(type, x, y); if (typeof cap2 === 'function') this.capture = cap2; }
+      return;
+    }
+    if (type === 'up') {
+      var ph = this.pressHit; this.pressHit = null; U.pressed = null;
+      if (ph) { var h2 = U.find(x, y); if (h2 && h2.id === ph.id && ph.onTap) { if (!ph.quiet) Au.play('tap'); ph.onTap(); } return; }
+      if (scr.pointer) scr.pointer(type, x, y);
+      return;
+    }
+    if (scr.pointer) scr.pointer(type, x, y);
+  };
+  Ap.key = function (key) {
+    Au.unlock();
+    var list = U.focusable();
+    if (key === 'Tab') { U.keyboard = true; U.focusIdx = list.length ? (U.focusIdx + 1) % list.length : -1; return; }
+    if ((key === 'Enter' || key === ' ') && U.keyboard && list[U.focusIdx]) { list[U.focusIdx].onTap(); return; }
+    if (key === 'Escape' || key === 'p') { if (this.overlay) { if (this.overlay.closeable !== false) this.closeOverlay(); } else this.pause(); return; }
+    if (key === 'f') this.P.fullscreen();
+    var scr = this.overlay || this.screen; if (scr && scr.key) scr.key(key);
+  };
+  // ───────── 主循环
+  Ap.frame = function () {
+    var now = this.P.now(), dt = Math.min(0.1, (now - this.lastNow) / 1000); this.lastNow = now;
+    if (!this.manual && !this.hidden) { this.acc += dt; var n = 0; while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; } if (n === 6) this.acc = 0; }
+    this.fpsN++; this.fpsT += dt; if (this.fpsT >= 0.5) { this.fps = Math.round(this.fpsN / this.fpsT); this.fpsN = 0; this.fpsT = 0; if (!this.manual) { this.lowCount = this.fps < 40 ? (this.lowCount || 0) + 1 : 0; if (this.lowCount >= 6 && !Fx.lowFx) { Fx.lowFx = Shop.lowFx = true; this.notice('已切换到省电画面'); } } }
+    this.render();
+  };
+  Ap.step = function (dt) {
+    this.t += dt; U.time = this.t;
+    if (this.stamp > 0) this.stamp = Math.max(0, this.stamp - dt);
+    if (this.toast) { this.toast.t += dt; if (this.toast.t > 2.6) this.toast = null; }
+    if (this.cards.length) { this.cards[0].t += dt; if (this.cards[0].t > 3.1) this.cards.shift(); }
+    if (this.fadeDir) { this.fade += this.fadeDir * dt * 3.4; if (this.fadeDir > 0 && this.fade >= 1) { this.fade = 1; var f = this.fadeTo; this.fadeTo = null; if (f) f(); } else if (this.fadeDir < 0 && this.fade <= 0) { this.fade = 0; this.fadeDir = 0; } }
+    Au.update(dt);
+    if (this.overlay && this.overlay.update) this.overlay.update(dt);
+    if (this.paused) return;
+    Shop.update(dt); Fx.update(dt);
+    if (this.screen && this.screen.update) this.screen.update(dt);
+  };
+  Ap.notice = function (text) { this.toast = { text: text, t: 0 }; };
+  Ap.render = function () {
+    var ctx = this.ctx, v = this.view;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#17120e'; ctx.fillRect(0, 0, v.W, v.H);
+    ctx.setTransform(v.s, 0, 0, v.s, v.ox, v.oy);
+    ctx.imageSmoothingEnabled = true;
+    U.begin();
+    ctx.save();
+    try {
+      ctx.beginPath(); ctx.rect(0, 0, 1280, 720); ctx.clip();
+      if (this.screen && this.screen.draw) this.screen.draw(ctx);
+      if (this.overlay && this.overlay.draw) this.overlay.draw(ctx);
+    } catch (e) { this.reportError(e); for (var r = 0; r < 64; r++) ctx.restore(); ctx.save(); }
+    ctx.restore();
+    ctx.setTransform(v.s, 0, 0, v.s, v.ox, v.oy);
+    this.drawChrome(ctx);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (this.P.portrait && this.P.portrait()) { ctx.fillStyle = 'rgba(20,14,8,.94)'; ctx.fillRect(0, 0, v.W, v.H); ctx.fillStyle = '#fff3d6'; ctx.font = 'bold ' + Math.round(v.W / 16) + 'px ' + U.FONT; ctx.textAlign = 'center'; ctx.fillText('请横过手机', v.W / 2, v.H / 2); ctx.font = Math.round(v.W / 26) + 'px ' + U.FONT; ctx.fillText('小馆需要横屏营业', v.W / 2, v.H / 2 + v.W / 12); }
+  };
+  Ap.drawChrome = function (ctx) {
+    if (this.cards.length) {
+      var c = this.cards[0], k = c.t < 0.3 ? Fx.ease.back(c.t / 0.3) : c.t > 2.8 ? Math.max(0, (3.1 - c.t) / 0.3) : 1, w = 400, x = 640 - w / 2, y = -96 + k * 104;
+      ctx.save(); ctx.fillStyle = 'rgba(30,18,8,.35)'; U.rr(ctx, x + 3, y + 6, w, 84, 12); ctx.fill();
+      ctx.fillStyle = '#fbf5e4'; U.rr(ctx, x, y, w, 84, 12); ctx.fill(); ctx.strokeStyle = '#7d5a35'; ctx.lineWidth = 3; ctx.stroke();
+      if (c.dish) A.food(ctx, c.dish, x + 12, y + 10, 64, {}); else if (c.memento) { ctx.save(); ctx.translate(x + 44, y + 58); ctx.scale(1.5, 1.5); Shop.drawMemento(ctx, c.memento, 0, 0, 2); ctx.restore(); } else { ctx.fillStyle = '#2f6f66'; U.rr(ctx, x + 22, y + 20, 40, 48, 4); ctx.fill(); ctx.fillStyle = '#fbf5e4'; ctx.fillRect(x + 28, y + 28, 22, 8); }
+      U.text(ctx, c.title, x + 92, y + 36, { size: 23, bold: true, color: '#3b2a1a', maxW: w - 108 });
+      U.text(ctx, c.text || '', x + 92, y + 64, { size: 17, color: '#8a6a3a', maxW: w - 108 });
+      ctx.restore();
+    }
+    if (this.stamp > 0 && this.lastSave && this.lastSave.ok) { ctx.save(); ctx.globalAlpha = Math.min(1, this.stamp * 2) * 0.8; ctx.translate(40, 690); ctx.rotate(-0.12); ctx.strokeStyle = '#b8432f'; ctx.lineWidth = 2.5; ctx.strokeRect(-24, -14, 48, 28); U.text(ctx, '已存', 0, 7, { size: 16, color: '#b8432f', align: 'center', bold: true }); ctx.restore(); }
+    if (this.toast) { var k2 = Math.min(1, this.toast.t * 4) * Math.min(1, (2.6 - this.toast.t) * 3); ctx.save(); ctx.globalAlpha = k2; ctx.font = U.font(22, 'bold'); var tw = Math.min(900, ctx.measureText(this.toast.text).width + 60); ctx.fillStyle = 'rgba(28,22,16,.86)'; U.rr(ctx, 640 - tw / 2, 316, tw, 60, 14); ctx.fill(); U.text(ctx, this.toast.text, 640, 354, { size: 22, bold: true, align: 'center', color: '#fff3d6', maxW: tw - 30 }); ctx.restore(); }
+    if (this.fade > 0) { ctx.fillStyle = 'rgba(16,12,10,' + Math.min(1, this.fade).toFixed(3) + ')'; ctx.fillRect(-2, -2, 1284, 724); }
+    if (this.dev) U.text(ctx, this.fps + 'fps ' + (this.state ? 'd' + this.state.day + ' ' + this.state.phase + ' 烧' + Math.round(this.state.burn) + ' 口' + Math.round(this.state.rep) : ''), 70, 712, { size: 13, color: '#0f0', stroke: '#000' });
+  };
+  Ap.reportError = function (e) { var msg = String(e && e.stack || e); if (this.errors.indexOf(msg) < 0) this.errors.push(msg); if (typeof console !== 'undefined') console.error(e); if (this.errors.length > 20) this.errors.shift(); };
+  // ───────── 测试接口
+  Ap.installTestApi = function () {
+    var app = this, g = typeof window !== 'undefined' ? window : (typeof GameGlobal !== 'undefined' ? GameGlobal : {});
+    g.advanceTime = function (ms) { app.manual = true; var n = Math.max(1, Math.round(ms / (STEP * 1000))); for (var i = 0; i < n; i++) app.step(STEP); app.render(); return app.t; };
+    g.render_game_to_text = function () { return JSON.stringify(app.describe()); };
+    g.__bsx = {
+      app: app, Run: Run,
+      inject: function (type, x, y) { var v = app.view; app.input(type, x * v.s + v.ox, y * v.s + v.oy, 1); },
+      tap: function (x, y) { this.inject('down', x, y); this.inject('up', x, y); },
+      tapId: function (id) { var h = U.hits.filter(function (z) { return z.id === id; })[0]; if (!h || h.disabled) return false; this.tap(h.x + h.w / 2, h.y + h.h / 2); return true; },
+      hits: function () { return U.hits.map(function (h) { return { id: h.id, x: Math.round(h.x + h.w / 2), y: Math.round(h.y + h.h / 2), disabled: h.disabled }; }); },
+      newRun: function (o) { app.newRun(o || {}); },
+      bot: function (o) { return BSX.require('dev/bot').start(app, o || {}); },
+      jump: function (day, policy) { BSX.require('dev/bot').jump(app, day, policy); },
+      errors: function () { return app.errors.concat(A.errors.map(function (e) { return '资源 ' + e.id + ' ' + e.msg; })); }
+    };
+  };
+  Ap.describe = function () {
+    var s = this.state, scr = this.overlay || this.screen;
+    return {
+      coords: 'logical 1280x720, origin top-left, y down',
+      screen: this.screen ? this.screen.name : null, overlay: this.overlay ? this.overlay.name : null, paused: this.paused, fps: this.fps, t: Math.round(this.t * 100) / 100,
+      run: s ? { day: s.day, phase: s.phase, cash: Math.round(s.cash) / 100, rep: Math.round(s.rep * 10) / 10, burn: Math.round(s.burn * 10) / 10, plan: s.plan, oilAge: s.oil.age, weather: s.today && s.today.weather, upg: Object.keys(s.upg), helper: s.helper, ending: s.ending, flags: Object.keys(s.flags), aff: Object.keys(s.reg).map(function (k) { return k + ':' + Math.round(s.reg[k].aff * 10) / 10; }).join(' ') } : null,
+      save: this.lastSave,
+      interactive: U.hits.filter(function (h) { return !h.disabled; }).slice(-50).map(function (h) { return { id: h.id, label: h.label, x: Math.round(h.x + h.w / 2), y: Math.round(h.y + h.h / 2) }; }),
+      detail: scr && scr.describe ? scr.describe() : null, errors: this.errors.length, assetErrors: A.errors.length
+    };
+  };
+  return { App: App };
+});

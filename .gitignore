@@ -1,0 +1,6 @@
+dist/
+.DS_Store
+# 自动回放与开发检查截图，可用 tools/e2e.cjs / shot.cjs 重新生成（约 710MB）
+output/e2e/
+output/v2/
+output/v3/
