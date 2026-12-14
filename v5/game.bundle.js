@@ -3946,9 +3946,9 @@ BSX.define('core/town', function (require) {
   }
   function clue(lot, tool) { var g = Tn.goods[lot.item]; return tool === lot.blank ? '看不出什么名堂。' : (lot.bad ? g.bad : g.good)[tool]; }
   function dishFor(s, o) { if (s.unlocked[o.dish]) return o.dish; if (o.alt && s.unlocked[o.alt]) return o.alt; return null; }
-  function offers(s) {
+  function offers(s, from) {
     if (s.lastOrder && s.day - s.lastOrder < 3) return [];
-    var h = rng(s, 0x0de7), list = Tn.orders.filter(function (o) { return Cond.check(s, o.need) && dishFor(s, o) && !(s.flags['o_' + o.id] && s.day - s.flags['o_' + o.id] < 6); });
+    var h = rng(s, 0x0de7), list = Tn.orders.filter(function (o) { return (!from || o.from === from) && Cond.check(s, o.need) && dishFor(s, o) && !(s.flags['o_' + o.id] && s.day - s.flags['o_' + o.id] < 6); });
     var out = [];
     while (list.length && out.length < 2) { var i = Math.floor(R.rand(h) * list.length) % list.length; out.push(list.splice(i, 1)[0]); }
     return out.map(function (o) { var d = dishFor(s, o); return { id: o.id, who: o.who, from: o.from, dish: d, n: o.n, unit: Math.round(Run.price(s, d) * o.unit * 0.75 / 10) * 10, line: o.line }; });
@@ -3961,6 +3961,7 @@ BSX.define('core/town', function (require) {
     if (pid === 'depot' && s.day >= 5) { var of = offers(s); add({ id: 'depot', kind: 'depot', label: '问问明早的包餐', mins: COST.depot, biz: true, why: t.did.depot ? '今天问过了' : !of.length ? '今天没人订' : s.preorder ? '明早已经接了一单' : '' }); }
     if (pid === 'park') add({ id: 'bridge', kind: 'bridge', label: '打听明天的天气', mins: COST.bridge, why: t.did.bridge ? '今天问过了' : '' });
     if (pid === 'shop') add({ id: 'practice', kind: 'practice', label: '关起门练手', mins: COST.practice, why: t.did.practice ? '今天练过了' : '' });
+    presentAt(s, pid, m).forEach(function (id) { if (s.day >= 5 && !s.preorder && !t.did.depot && offers(s, id).length) add({ id: 'order_' + id, kind: 'depot', who: id, label: Cast.regulars[id].name + '想订明早的包餐', mins: COST.talk, biz: true }); });
     presentAt(s, pid, m).forEach(function (id) { add({ id: 'talk_' + id, kind: 'talk', who: id, label: '和' + Cast.regulars[id].name + '聊几句', mins: COST.talk, why: t.talk[id] ? '今天聊过了' : '' }); });
     if (Tn.idle[pid] || (St.idle && St.idle[pid])) add({ id: 'idle_' + pid, kind: 'idle', label: '随便走走', mins: COST.idle, why: t.did['idle_' + pid] ? '刚走过' : '' });
     if (comingAt(s, pid).length) add({ id: 'wait', kind: 'wait', label: '在这儿等半个钟头', mins: COST.wait });
@@ -3971,6 +3972,7 @@ BSX.define('core/town', function (require) {
     var ev = eventsAt(s, pid, m).length > 0, ppl = presentAt(s, pid, m), biz = false;
     if (pid === 'whole' && !t.did.market && s.day >= 4 && s.cash >= 1500) biz = true;
     if (pid === 'depot' && !t.did.depot && s.day >= 5 && !s.preorder && offers(s).length) biz = true;
+    if (!t.did.depot && s.day >= 5 && !s.preorder && ppl.some(function (id) { return offers(s, id).length; })) biz = true;
     return { event: ev, people: ppl, biz: biz };
   }
   function leads(s) {
@@ -5633,13 +5635,28 @@ BSX.define('game/stations', function (require) {
     for (var i = 0; i < 3; i++) { ctx.fillStyle = CREAM; ctx.beginPath(); ctx.arc(x + w / 2 + (i - 1) * 34, y + h - 20, 9, 0, 7); ctx.fill(); ctx.strokeStyle = TEALD; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = on ? '#e8b54a' : '#8a8a7a'; ctx.fillRect(x + w / 2 + (i - 1) * 34 - 1.5, y + h - 27, 3, 8); }
   }
   function flame(ctx, x, y, w, t) { for (var i = 0; i < 7; i++) { var fx = x - w / 2 + (i + 0.5) * w / 7, h = 9 + Math.sin(t * 9 + i * 1.7) * 3.5; ctx.fillStyle = '#e8862a'; ctx.beginPath(); ctx.moveTo(fx - 5, y); ctx.quadraticCurveTo(fx, y - h * 2, fx + 5, y); ctx.fill(); ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.moveTo(fx - 2.5, y); ctx.quadraticCurveTo(fx, y - h, fx + 2.5, y); ctx.fill(); } }
-  function ring(ctx, x, y, r, d, win, burnt) {
-    var MAX = 1.5, a0 = -Math.PI / 2, full = Math.PI * 2;
-    ctx.lineCap = 'butt'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(30,20,10,.35)'; ctx.beginPath(); ctx.arc(x, y, r, 0, full); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,224,130,.95)'; ctx.beginPath(); ctx.arc(x, y, r, a0 + full * win[0] / MAX, a0 + full * win[1] / MAX); ctx.stroke();
-    var a = a0 + full * clamp(d, 0, MAX) / MAX;
-    ctx.fillStyle = burnt ? '#2a2018' : d >= win[0] && d <= win[1] ? '#fffbe6' : d > win[1] ? '#d8552f' : '#fff3d6';
-    ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 6, 0, 7); ctx.fill(); ctx.stroke();
+  var GREEN = [92, 178, 84], ORANGE = [243, 154, 30], RED = [214, 52, 36];
+  function cookRing(ctx, x, y, r, it, w, t) {
+    var d = it.d, a0 = -Math.PI / 2, full = Math.PI * 2, lw = Math.max(6, r * 0.42), need = it.need || 0;
+    var split = need ? 0.92 / (need + 1) : 0.5, k = clamp(d / w[0], 0, 1);
+    function arc(f0, f1, col) { if (f1 <= f0) return; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(x, y, r, a0 + full * f0, a0 + full * f1); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(26,16,8,.82)'; ctx.beginPath(); ctx.arc(x, y, r + lw / 2 + 2.5, 0, full); ctx.fill();
+    ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(255,248,230,.16)'; ctx.beginPath(); ctx.arc(x, y, r, 0, full); ctx.stroke();
+    var ready = !it.burnt && d >= w[0] && d <= w[1], over = !it.burnt && d > w[1];
+    if (it.burnt) arc(0, 1, '#2a1f18');
+    else if (d < w[0]) { arc(0, Math.min(k, split), 'rgb(92,178,84)'); if (k > split) arc(split, k, mix(GREEN, ORANGE, 0.6 + 0.4 * (k - split) / (1 - split))); }
+    else if (ready) {
+      arc(0, 1, mix(ORANGE, [255, 196, 60], 0.5 + Math.sin(t * 10) * 0.5));
+      ctx.save(); ctx.globalAlpha = 0.45 + Math.sin(t * 10) * 0.25; ctx.lineWidth = 3; ctx.strokeStyle = '#ffe27a'; ctx.beginPath(); ctx.arc(x, y, r + lw / 2 + 4, 0, full); ctx.stroke(); ctx.restore();
+    } else { var o = clamp((d - w[1]) / Math.max(0.05, 1.5 - w[1]), 0, 1); arc(0, 1, o < 0.6 ? mix(ORANGE, RED, o / 0.6) : mix(RED, [70, 30, 22], (o - 0.6) / 0.4)); }
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff8e8';
+    for (var j = 1; j <= need; j++) { var ta = a0 + full * 0.92 * j / (need + 1), done = it.flips >= j; ctx.globalAlpha = done ? 0.35 : 1; ctx.beginPath(); ctx.moveTo(x + Math.cos(ta) * (r - lw / 2 - 1), y + Math.sin(ta) * (r - lw / 2 - 1)); ctx.lineTo(x + Math.cos(ta) * (r + lw / 2 + 1), y + Math.sin(ta) * (r + lw / 2 + 1)); ctx.stroke(); ctx.globalAlpha = 1; }
+    var fs = Math.round(r * 0.95);
+    if (!it.burnt && it.flips < need) {
+      var due = (it.flips + 1) / (need + 1) * w[0] * 0.92;
+      if (d >= due) { ctx.fillStyle = 'rgba(255,226,110,' + (0.75 + Math.sin(t * 12) * 0.25).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(x, y, r - lw / 2, 0, full); ctx.fill(); U.text(ctx, '翻', x, y + 1, { size: fs, bold: true, align: 'center', base: 'middle', color: '#5a2c08' }); }
+    } else if (ready) { ctx.strokeStyle = '#fff8e8'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r * 0.36, y); ctx.lineTo(x - r * 0.08, y + r * 0.28); ctx.lineTo(x + r * 0.4, y - r * 0.3); ctx.stroke(); ctx.lineCap = 'butt'; }
+    else if (over) U.text(ctx, '!', x, y + 1, { size: fs + 2, bold: true, align: 'center', base: 'middle', color: '#ff8a6a' });
   }
   function source(ctx, x, y, dish, n, t, hot) {
     var bob = hot ? Math.sin(t * 6) * 2 : 0;
@@ -5816,9 +5833,8 @@ BSX.define('game/stations', function (require) {
       else if (!it) { ctx.strokeStyle = 'rgba(255,240,200,.16)'; ctx.setLineDash([5, 6]); ctx.lineWidth = 2; if (this.type === 'fryer') { U.rr(ctx, p.x - p.r * 0.7, p.y - 44, p.r * 1.4, 88, 10); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, 7); ctx.stroke(); } ctx.setLineDash([]); }
       if (it) {
         drawItem(ctx, this, it, p, t);
-        var w2 = windowOf(it, env), ry2 = this.type === 'fryer' ? p.y + 62 : p.y + 34;
-        ring(ctx, p.x, ry2, 13, it.d, w2, it.burnt);
-        if (it.flips < it.need && !it.burnt) { var due = (it.flips + 1) / (it.need + 1) * w2[0] * 0.92, on = it.d >= due; ctx.save(); ctx.globalAlpha = on ? 0.75 + Math.sin(t * 9) * 0.25 : 0.4; ctx.fillStyle = on ? '#fff3b8' : '#fff8e8'; ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, ry2, 8.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#7a4a1a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, ry2, 4.5, -2.4, 1.4); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x + 1, ry2 + 5.5); ctx.lineTo(p.x + 5, ry2 + 3); ctx.lineTo(p.x + 5, ry2 + 7); ctx.fill(); ctx.restore(); }
+        var w2 = windowOf(it, env), fr = this.type === 'fryer', rr2 = fr ? Math.min(17, p.r * 0.8) : 21, ry2 = fr ? p.y + 60 : p.y + 40;
+        cookRing(ctx, p.x, ry2, rr2, it, w2, t);
       }
     }
     this.dishes.forEach(function (d, j) { var sp = self.srcPos(j); source(ctx, sp.x, sp.y, d, env.stock[d] || 0, t, false); });
@@ -5931,9 +5947,10 @@ BSX.define('game/stations', function (require) {
     this.t += dt; var env = this.env, lv = env.lv.soy || 0;
     if (this.spillT > 0) this.spillT -= dt;
     if (this.pouring) {
-      var rate = 0.95; if (lv >= 2 && this.fill > 0.78) rate *= 0.5;
-      this.fill += dt * rate; Au.loop('pour', 1, this.fill);
-      if (this.fill >= 1.04) this.endPour(true);
+      var rate = 0.62, lo = 0.8 - lv * 0.025; if (this.fill > lo - 0.04) rate *= lv >= 2 ? 0.45 : 0.75;
+      var f0 = this.fill; this.fill += dt * rate; Au.loop('pour', 1, this.fill);
+      if (f0 < lo && this.fill >= lo) { Au.play('good', { vol: 0.7, pitch: 1.5 }); if (env.svc.buzz) env.svc.buzz(); }
+      if (this.fill >= 1.08) this.endPour(true);
     } else Au.loop('pour', 0, 0);
     if (this.grinding) { this.grind += dt / 2.1; this.millA += dt * 7; Au.loop('grind', 1); if (this.grind >= 1) { var n = Math.min(this.cap - this.cups, this.reserve()); this.cups += n; this.grind = 0; this.grinding = false; Au.play('lid'); env.svc.say(this.mill().x + 20, this.mill().y - 40, '磨好 ' + n + ' 杯', 17); } }
     else Au.loop('grind', 0);
@@ -5993,6 +6010,23 @@ BSX.define('game/stations', function (require) {
     if (res > 0) badge(ctx, m.x + 20, m.y + 34, res, false);
     if (this.grinding) U.ring(ctx, m.x, m.y + 4, 38, this.grind, '#ffe28a', 5);
     else if (want) { ctx.save(); ctx.globalAlpha = 0.6 + Math.sin(t * 8) * 0.3; U.text(ctx, '按住磨豆', m.x + 6, m.y - 26, { size: 16, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(70,40,14,.9)' }); ctx.restore(); }
+    else if (this.cups > 0 && !this.pouring && this.env.s.day <= 3) { ctx.save(); ctx.globalAlpha = 0.55; U.text(ctx, '按住接', c.x, c.y + ch / 2 + 26, { size: 15, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(70,40,14,.9)' }); ctx.restore(); }
+    if (this.pouring) this.drawGauge(ctx, lo);
+  };
+  YP.drawGauge = function (ctx, lo) {
+    var f = this.fill, t = this.t, gw = 64, gh = 170, gx = this.cx - gw / 2, gy = this.r.y - gh - 14, MAX = 1.1;
+    var Y = function (v) { return gy + gh - 10 - (gh - 20) * clamp(v, 0, MAX) / MAX; }, inner = { x: gx + 14, w: gw - 28 };
+    var good = f >= lo && f <= 1.0, over = f > 1.0;
+    ctx.fillStyle = 'rgba(26,16,8,.86)'; U.rr(ctx, gx, gy, gw, gh, 14); ctx.fill();
+    ctx.strokeStyle = good ? '#8fe07a' : over ? '#ff7a5a' : '#c9b48a'; ctx.lineWidth = good ? 4 : 2.5; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; U.rr(ctx, inner.x, Y(MAX), inner.w, Y(0) - Y(MAX), 8); ctx.fill();
+    ctx.fillStyle = 'rgba(214,52,36,.45)'; ctx.fillRect(inner.x, Y(MAX), inner.w, Y(1.0) - Y(MAX));
+    ctx.fillStyle = 'rgba(110,200,90,.55)'; ctx.fillRect(inner.x, Y(1.0), inner.w, Y(lo) - Y(1.0));
+    ctx.fillStyle = over ? '#ffd2c0' : '#fffaf0'; ctx.fillRect(inner.x + 3, Y(f), inner.w - 6, Y(0) - Y(f));
+    ctx.strokeStyle = '#fff8e8'; ctx.lineWidth = 2; [lo, 1.0].forEach(function (v) { ctx.beginPath(); ctx.moveTo(gx + 6, Y(v)); ctx.lineTo(gx + gw - 6, Y(v)); ctx.stroke(); });
+    var msg = over ? '溢了！' : good ? '松手！' : f >= lo - 0.12 ? '快到了' : '接…', col = over ? '#ff8a6a' : good ? '#a6f08e' : '#fff3d6';
+    ctx.save(); if (good) { var s = 1 + Math.sin(t * 14) * 0.08; ctx.translate(this.cx, gy - 16); ctx.scale(s, s); ctx.translate(-this.cx, -(gy - 16)); }
+    U.text(ctx, msg, this.cx, gy - 10, { size: 24, bold: true, align: 'center', color: col, stroke: 'rgba(30,18,8,.9)', strokeW: 5 }); ctx.restore();
   };
   function Side(dishes, r, env) { this.type = 'side'; this.dishes = dishes; this.r = r; this.env = env; this.t = 0; this.cx = r.x + r.w / 2; }
   var DP = Side.prototype;
@@ -6075,7 +6109,8 @@ BSX.define('game/service', function (require) {
       produce: function (item, x, y) { self.place(item, x, y); },
       smart: function (g) { self.smart(g); },
       canTake: function (d) { return !!self.target(d) || self.shelf.length < self.shelfN; },
-      wants: function (d) { return self.wants(d); }
+      wants: function (d) { return self.wants(d); },
+      buzz: function () { if (app.P && app.P.vibrate) app.P.vibrate(); }
     } };
     D.order.forEach(function (st) { self.env.lv[st] = Run.skillLv(s, st); });
     this.stations = Stn.layout(s.plan.menu, { x: 10, y: 468, w: SHELF.x - 22, h: 248 }, this.env);
@@ -6143,6 +6178,13 @@ BSX.define('game/service', function (require) {
     this.t += dt; this.env.t = this.t;
     var arr = this.plan.arrivals;
     while (this.ai < arr.length && (arr[this.ai].t <= this.t || (this.t > this.len + 2 && !this.cust.length && !this.queue.length))) { this.queue.push(this.mkCust(arr[this.ai++])); }
+    var idle = this.state === 'open' && this.ai < arr.length && !this.queue.length && !this.cust.some(function (x) { return x.state === 'in' || x.state === 'wait'; });
+    this.idleT = idle ? (this.idleT || 0) + dt : 0;
+    if (this.idleT > 1.2) {
+      var gap = arr[this.ai].t - this.t - 0.4;
+      if (gap > 0.3) { for (i = this.ai; i < arr.length; i++) arr[i].t -= gap; this.remarks.forEach(function (r) { r.t -= gap; }); this.len = Math.max(this.t + 1, this.len - gap); Fx.float(150, 330, '有人来了', { size: 17, color: '#fff3d6' }); }
+      this.idleT = 0;
+    }
     for (i = 0; i < this.nSlots && this.queue.length; i++) {
       if (this.cust.some(function (x) { return x.slot === i; })) continue;
       c = this.queue.shift(); c.slot = i; c.state = 'in'; c.st = 0; c.x = 96; this.cust.push(c); Au.play('bell', { vol: 0.5, pitch: 0.94 + Math.random() * 0.12 });
@@ -6806,12 +6848,34 @@ BSX.define('ui/s_title', function (require) {
     var ti = Math.floor(t / 6.5) % TEASE.length, tk = (t % 6.5), ta = Math.min(1, tk * 1.4) * Math.min(1, (6.5 - tk) * 1.4);
     U.text(ctx, TEASE[ti], 56, 668, { size: 25, kai: true, bold: true, color: '#fff3d6', stroke: 'rgba(30,18,8,.8)', strokeW: 5, alpha: ta });
     U.text(ctx, L.runs ? '第 ' + (L.runs + 1) + ' 个月 · 写过 ' + Object.keys(L.endings || {}).length + ' / 8 块招牌' : '短租二十八天 · 一块空招牌', 58, 700, { size: 16, color: '#e8d8b8', stroke: 'rgba(30,18,8,.7)', strokeW: 3 });
-    if (!this.ready()) { var pr = this.progress(); ctx.fillStyle = 'rgba(20,12,6,.55)'; U.rr(ctx, 900, 676, 344, 26, 13); ctx.fill(); ctx.fillStyle = '#e8b54a'; U.rr(ctx, 903, 679, 338 * pr, 20, 10); ctx.fill(); U.text(ctx, (this.go ? '还在备料，马上开门… ' : '后台备料中 ') + Math.round(pr * 100) + '%', 1072, 695, { size: 14, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(30,18,8,.8)', strokeW: 3 }); }
     if (this.mode === 'main') this.drawMenu(ctx);
     else if (this.mode === 'new') this.drawNew(ctx);
     else if (this.mode === 'wall') this.drawWall(ctx);
     else this.drawAbout(ctx);
+    if (!this.ready()) this.drawLoad(ctx);
     ctx.restore();
+  };
+  function loadBar(ctx, x, y, w, h, pr, t) {
+    ctx.fillStyle = 'rgba(20,12,6,.78)'; U.rr(ctx, x - 4, y - 4, w + 8, h + 8, (h + 8) / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,181,74,.7)'; ctx.lineWidth = 2; ctx.stroke();
+    var fw = Math.max(h, w * pr);
+    ctx.fillStyle = '#e8b54a'; U.rr(ctx, x, y, fw, h, h / 2); ctx.fill();
+    ctx.save(); U.rr(ctx, x, y, fw, h, h / 2); ctx.clip(); ctx.fillStyle = 'rgba(255,248,220,.35)';
+    for (var sx = x - 40 + (t * 60) % 40; sx < x + fw; sx += 40) { ctx.beginPath(); ctx.moveTo(sx, y + h); ctx.lineTo(sx + 16, y + h); ctx.lineTo(sx + 32, y); ctx.lineTo(sx + 16, y); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  T.drawLoad = function (ctx) {
+    var pr = this.progress(), t = this.t, pct = Math.round(pr * 100) + '%', mute = !Au.ctx || Au.ctx.state !== 'running';
+    if (this.go) {
+      ctx.fillStyle = 'rgba(14,9,4,.66)'; ctx.fillRect(0, 0, 1280, 720);
+      U.text(ctx, '灶上的水快开了，正在备料', 640, 300, { size: 34, bold: true, kai: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 6 });
+      loadBar(ctx, 340, 336, 600, 34, pr, t);
+      U.text(ctx, pct + ' · 好了就自动开门', 640, 410, { size: 22, bold: true, align: 'center', color: '#f6dca0', stroke: 'rgba(30,18,8,.8)', strokeW: 4 });
+      return;
+    }
+    U.text(ctx, '备料中 ' + pct + '（图片还在下载，可以先选好开张方式）', 640, 36, { size: 19, bold: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 5 });
+    loadBar(ctx, 390, 52, 500, 20, pr, t);
+    if (mute) { ctx.save(); ctx.globalAlpha = 0.6 + Math.sin(t * 3) * 0.3; U.text(ctx, '轻点屏幕，听听柳河街的早晨', 640, 104, { size: 17, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.8)', strokeW: 4 }); ctx.restore(); }
   };
   T.drawMenu = function (ctx) {
     var app = this.app, self = this, L = app.legacy, x = 900, w = 344, y = 386, k = Fx.ease.out3(Math.min(1, this.mt * 2.2));
@@ -7212,7 +7276,7 @@ BSX.define('ui/s_town', function (require) {
     else if (a.kind === 'practice') { T.spend(s, a.mins); var r = T.practice(s); this.res = { title: '关起门练手', lines: ['我把卷帘门拉下一半，一个人对着' + r.name + '练了一个钟头。', r.name + '的手感又熟了一点。'] }; this.setMode('result'); }
     else if (a.kind === 'bridge') { T.spend(s, a.mins); var b = T.bridge(s); this.res = { title: '桥头', w: b.w, lines: [b.river, b.text] }; this.setMode('result'); }
     else if (a.kind === 'market') { T.spend(s, a.mins); this.st.did.market = 1; this.lots = T.lots(s); this.looks = 2; this.seen = this.lots.map(function () { return [false, false, false]; }); this.take = this.lots.map(function () { return false; }); this.setMode('market'); }
-    else if (a.kind === 'depot') { T.spend(s, a.mins); this.st.did.depot = 1; this.offers = T.offers(s); this.setMode('depot'); }
+    else if (a.kind === 'depot') { T.spend(s, a.mins); this.st.did.depot = 1; this.offers = T.offers(s, a.who); this.depotAt = a.who ? Cast.regulars[a.who].name : '7 路总站'; this.setMode('depot'); }
     else if (a.kind === 'scene') {
       var Screens = require('ui/screens'), sc = require('content/story').scenes[a.scene];
       T.spend(s, a.mins); app.save(); Au.play('page');
@@ -7411,7 +7475,7 @@ BSX.define('ui/s_town', function (require) {
   P.drawDepot = function (ctx) {
     var self = this, k = Fx.ease.out3(Math.min(1, this.mt * 3));
     K.dim(ctx, 0.5 * k); ctx.save(); ctx.globalAlpha *= k;
-    U.text(ctx, '7 路总站 · 明早的包餐', 640, 140, { size: 34, bold: true, kai: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 6 });
+    U.text(ctx, (this.depotAt || '7 路总站') + ' · 明早的包餐', 640, 140, { size: 34, bold: true, kai: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 6 });
     U.text(ctx, '接了，开门前先交货，钱当场结。交不齐，丢人，也丢客。', 640, 172, { size: 18, align: 'center', color: '#f4e4c4', stroke: 'rgba(30,18,8,.8)', strokeW: 4 });
     var n = this.offers.length, w = 440, gap = 40, x0 = 640 - (n * w + (n - 1) * gap) / 2;
     this.offers.forEach(function (o, i) {
@@ -7424,9 +7488,9 @@ BSX.define('ui/s_town', function (require) {
       U.text(ctx, d.name + ' × ' + o.n, x + 124, y + 226, { size: 24, bold: true, color: INK });
       U.text(ctx, '每份 ' + K.yuan(o.unit) + '（牌价 ' + K.yuan(Run.price(self.s, o.dish)) + '）', x + 124, y + 254, { size: 16, color: MUTE });
       U.text(ctx, '交齐收 ' + K.yuan(o.unit * o.n), x + 30, y + 300, { size: 22, bold: true, color: TEAL });
-      K.tag(ctx, 'acc_' + i, x + w - 30 - 160, y + h - 72, 160, 52, '接下', { kind: 'teal', size: 22, onTap: function () { T.accept(self.s, o); Au.play('stamp'); self.res = { title: '7 路总站', kind: 'depot', lines: ['接了' + o.who + '的单：明早 ' + o.n + ' 份' + d.name + '。', '晨备的时候会多备出来。记得开门前，灶上先把这一批做好。'] }; self.setMode('result'); self.app.save(); } });
+      K.tag(ctx, 'acc_' + i, x + w - 30 - 160, y + h - 72, 160, 52, '接下', { kind: 'teal', size: 22, onTap: function () { T.accept(self.s, o); Au.play('stamp'); self.res = { title: self.depotAt || '7 路总站', kind: 'depot', lines: ['接了' + o.who + '的单：明早 ' + o.n + ' 份' + d.name + '。', '晨备的时候会多备出来。记得开门前，灶上先把这一批做好。'] }; self.setMode('result'); self.app.save(); } });
     });
-    K.tag(ctx, 'dp_skip', 640 - 260, 610, 240, 56, '都不接', { kind: 'paper', size: 20, onTap: function () { self.res = { title: '7 路总站', kind: 'depot', lines: ['我在总站门口站了一会儿，看司机们交班。', '单子没接。明早照常。'] }; self.setMode('result'); } });
+    K.tag(ctx, 'dp_skip', 640 - 260, 610, 240, 56, '都不接', { kind: 'paper', size: 20, onTap: function () { self.res = { title: self.depotAt || '7 路总站', kind: 'depot', lines: self.depotAt && self.depotAt !== '7 路总站' ? ['我说明早怕忙不过来，下回再说。', '单子没接。明早照常。'] : ['我在总站门口站了一会儿，看司机们交班。', '单子没接。明早照常。'] }; self.setMode('result'); } });
     K.tag(ctx, 'dp_back', 640 + 20, 610, 240, 56, '回到街上', { kind: 'wood', size: 20, onTap: function () { self.setMode('map'); } });
     ctx.restore();
   };
