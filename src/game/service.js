@@ -36,7 +36,8 @@ BSX.define('game/service', function (require) {
       produce: function (item, x, y) { self.place(item, x, y); },
       smart: function (g) { self.smart(g); },
       canTake: function (d) { return !!self.target(d) || self.shelf.length < self.shelfN; },
-      wants: function (d) { return self.wants(d); }
+      wants: function (d) { return self.wants(d); },
+      buzz: function () { if (app.P && app.P.vibrate) app.P.vibrate(); }
     } };
     D.order.forEach(function (st) { self.env.lv[st] = Run.skillLv(s, st); });
     this.stations = Stn.layout(s.plan.menu, { x: 10, y: 468, w: SHELF.x - 22, h: 248 }, this.env);
@@ -111,6 +112,14 @@ BSX.define('game/service', function (require) {
     this.t += dt; this.env.t = this.t;
     var arr = this.plan.arrivals;
     while (this.ai < arr.length && (arr[this.ai].t <= this.t || (this.t > this.len + 2 && !this.cust.length && !this.queue.length))) { this.queue.push(this.mkCust(arr[this.ai++])); }
+    // 柜台空着、门外没人、下一位还远：别让人干等，把后面的人整体往前挪（钟也跟着往前走）
+    var idle = this.state === 'open' && this.ai < arr.length && !this.queue.length && !this.cust.some(function (x) { return x.state === 'in' || x.state === 'wait'; });
+    this.idleT = idle ? (this.idleT || 0) + dt : 0;
+    if (this.idleT > 1.2) {
+      var gap = arr[this.ai].t - this.t - 0.4;
+      if (gap > 0.3) { for (i = this.ai; i < arr.length; i++) arr[i].t -= gap; this.remarks.forEach(function (r) { r.t -= gap; }); this.len = Math.max(this.t + 1, this.len - gap); Fx.float(150, 330, '有人来了', { size: 17, color: '#fff3d6' }); }
+      this.idleT = 0;
+    }
     // 入座
     for (i = 0; i < this.nSlots && this.queue.length; i++) {
       if (this.cust.some(function (x) { return x.slot === i; })) continue;

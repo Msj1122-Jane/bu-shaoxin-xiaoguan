@@ -88,10 +88,10 @@ BSX.define('core/town', function (require) {
   }
   function clue(lot, tool) { var g = Tn.goods[lot.item]; return tool === lot.blank ? '看不出什么名堂。' : (lot.bad ? g.bad : g.good)[tool]; }
   function dishFor(s, o) { if (s.unlocked[o.dish]) return o.dish; if (o.alt && s.unlocked[o.alt]) return o.alt; return null; }
-  function offers(s) {
-    // 一单接完，三天内总站没人再找你
+  function offers(s, from) {
+    // 一单接完，三天内总站没人再找你。from：在街上碰到的熟客当面提他那一单
     if (s.lastOrder && s.day - s.lastOrder < 3) return [];
-    var h = rng(s, 0x0de7), list = Tn.orders.filter(function (o) { return Cond.check(s, o.need) && dishFor(s, o) && !(s.flags['o_' + o.id] && s.day - s.flags['o_' + o.id] < 6); });
+    var h = rng(s, 0x0de7), list = Tn.orders.filter(function (o) { return (!from || o.from === from) && Cond.check(s, o.need) && dishFor(s, o) && !(s.flags['o_' + o.id] && s.day - s.flags['o_' + o.id] < 6); });
     var out = [];
     while (list.length && out.length < 2) { var i = Math.floor(R.rand(h) * list.length) % list.length; out.push(list.splice(i, 1)[0]); }
     return out.map(function (o) { var d = dishFor(s, o); return { id: o.id, who: o.who, from: o.from, dish: d, n: o.n, unit: Math.round(Run.price(s, d) * o.unit * 0.75 / 10) * 10, line: o.line }; });
@@ -105,6 +105,7 @@ BSX.define('core/town', function (require) {
     if (pid === 'depot' && s.day >= 5) { var of = offers(s); add({ id: 'depot', kind: 'depot', label: '问问明早的包餐', mins: COST.depot, biz: true, why: t.did.depot ? '今天问过了' : !of.length ? '今天没人订' : s.preorder ? '明早已经接了一单' : '' }); }
     if (pid === 'park') add({ id: 'bridge', kind: 'bridge', label: '打听明天的天气', mins: COST.bridge, why: t.did.bridge ? '今天问过了' : '' });
     if (pid === 'shop') add({ id: 'practice', kind: 'practice', label: '关起门练手', mins: COST.practice, why: t.did.practice ? '今天练过了' : '' });
+    presentAt(s, pid, m).forEach(function (id) { if (s.day >= 5 && !s.preorder && !t.did.depot && offers(s, id).length) add({ id: 'order_' + id, kind: 'depot', who: id, label: Cast.regulars[id].name + '想订明早的包餐', mins: COST.talk, biz: true }); });
     presentAt(s, pid, m).forEach(function (id) { add({ id: 'talk_' + id, kind: 'talk', who: id, label: '和' + Cast.regulars[id].name + '聊几句', mins: COST.talk, why: t.talk[id] ? '今天聊过了' : '' }); });
     if (Tn.idle[pid] || (St.idle && St.idle[pid])) add({ id: 'idle_' + pid, kind: 'idle', label: '随便走走', mins: COST.idle, why: t.did['idle_' + pid] ? '刚走过' : '' });
     if (comingAt(s, pid).length) add({ id: 'wait', kind: 'wait', label: '在这儿等半个钟头', mins: COST.wait });
@@ -115,6 +116,7 @@ BSX.define('core/town', function (require) {
     var ev = eventsAt(s, pid, m).length > 0, ppl = presentAt(s, pid, m), biz = false;
     if (pid === 'whole' && !t.did.market && s.day >= 4 && s.cash >= 1500) biz = true;
     if (pid === 'depot' && !t.did.depot && s.day >= 5 && !s.preorder && offers(s).length) biz = true;
+    if (!t.did.depot && s.day >= 5 && !s.preorder && ppl.some(function (id) { return offers(s, id).length; })) biz = true;
     return { event: ev, people: ppl, biz: biz };
   }
   // 小本子"今天可能遇到"

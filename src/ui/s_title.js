@@ -110,12 +110,35 @@ BSX.define('ui/s_title', function (require) {
     var ti = Math.floor(t / 6.5) % TEASE.length, tk = (t % 6.5), ta = Math.min(1, tk * 1.4) * Math.min(1, (6.5 - tk) * 1.4);
     U.text(ctx, TEASE[ti], 56, 668, { size: 25, kai: true, bold: true, color: '#fff3d6', stroke: 'rgba(30,18,8,.8)', strokeW: 5, alpha: ta });
     U.text(ctx, L.runs ? '第 ' + (L.runs + 1) + ' 个月 · 写过 ' + Object.keys(L.endings || {}).length + ' / 8 块招牌' : '短租二十八天 · 一块空招牌', 58, 700, { size: 16, color: '#e8d8b8', stroke: 'rgba(30,18,8,.7)', strokeW: 3 });
-    if (!this.ready()) { var pr = this.progress(); ctx.fillStyle = 'rgba(20,12,6,.55)'; U.rr(ctx, 900, 676, 344, 26, 13); ctx.fill(); ctx.fillStyle = '#e8b54a'; U.rr(ctx, 903, 679, 338 * pr, 20, 10); ctx.fill(); U.text(ctx, (this.go ? '还在备料，马上开门… ' : '后台备料中 ') + Math.round(pr * 100) + '%', 1072, 695, { size: 14, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(30,18,8,.8)', strokeW: 3 }); }
     if (this.mode === 'main') this.drawMenu(ctx);
     else if (this.mode === 'new') this.drawNew(ctx);
     else if (this.mode === 'wall') this.drawWall(ctx);
     else this.drawAbout(ctx);
+    if (!this.ready()) this.drawLoad(ctx);
     ctx.restore();
+  };
+  // 加载进度：平时是顶部正中一条醒目的进度条；已经点了开张还没加载完，就整屏压暗、正中显示
+  function loadBar(ctx, x, y, w, h, pr, t) {
+    ctx.fillStyle = 'rgba(20,12,6,.78)'; U.rr(ctx, x - 4, y - 4, w + 8, h + 8, (h + 8) / 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(232,181,74,.7)'; ctx.lineWidth = 2; ctx.stroke();
+    var fw = Math.max(h, w * pr);
+    ctx.fillStyle = '#e8b54a'; U.rr(ctx, x, y, fw, h, h / 2); ctx.fill();
+    ctx.save(); U.rr(ctx, x, y, fw, h, h / 2); ctx.clip(); ctx.fillStyle = 'rgba(255,248,220,.35)';
+    for (var sx = x - 40 + (t * 60) % 40; sx < x + fw; sx += 40) { ctx.beginPath(); ctx.moveTo(sx, y + h); ctx.lineTo(sx + 16, y + h); ctx.lineTo(sx + 32, y); ctx.lineTo(sx + 16, y); ctx.closePath(); ctx.fill(); }
+    ctx.restore();
+  }
+  T.drawLoad = function (ctx) {
+    var pr = this.progress(), t = this.t, pct = Math.round(pr * 100) + '%', mute = !Au.ctx || Au.ctx.state !== 'running';
+    if (this.go) {
+      ctx.fillStyle = 'rgba(14,9,4,.66)'; ctx.fillRect(0, 0, 1280, 720);
+      U.text(ctx, '灶上的水快开了，正在备料', 640, 300, { size: 34, bold: true, kai: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 6 });
+      loadBar(ctx, 340, 336, 600, 34, pr, t);
+      U.text(ctx, pct + ' · 好了就自动开门', 640, 410, { size: 22, bold: true, align: 'center', color: '#f6dca0', stroke: 'rgba(30,18,8,.8)', strokeW: 4 });
+      return;
+    }
+    U.text(ctx, '备料中 ' + pct + '（图片还在下载，可以先选好开张方式）', 640, 36, { size: 19, bold: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 5 });
+    loadBar(ctx, 390, 52, 500, 20, pr, t);
+    if (mute) { ctx.save(); ctx.globalAlpha = 0.6 + Math.sin(t * 3) * 0.3; U.text(ctx, '轻点屏幕，听听柳河街的早晨', 640, 104, { size: 17, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.8)', strokeW: 4 }); ctx.restore(); }
   };
 
   T.drawMenu = function (ctx) {

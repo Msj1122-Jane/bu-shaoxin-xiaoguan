@@ -25,13 +25,32 @@ BSX.define('game/stations', function (require) {
     for (var i = 0; i < 3; i++) { ctx.fillStyle = CREAM; ctx.beginPath(); ctx.arc(x + w / 2 + (i - 1) * 34, y + h - 20, 9, 0, 7); ctx.fill(); ctx.strokeStyle = TEALD; ctx.lineWidth = 2; ctx.stroke(); ctx.fillStyle = on ? '#e8b54a' : '#8a8a7a'; ctx.fillRect(x + w / 2 + (i - 1) * 34 - 1.5, y + h - 27, 3, 8); }
   }
   function flame(ctx, x, y, w, t) { for (var i = 0; i < 7; i++) { var fx = x - w / 2 + (i + 0.5) * w / 7, h = 9 + Math.sin(t * 9 + i * 1.7) * 3.5; ctx.fillStyle = '#e8862a'; ctx.beginPath(); ctx.moveTo(fx - 5, y); ctx.quadraticCurveTo(fx, y - h * 2, fx + 5, y); ctx.fill(); ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.moveTo(fx - 2.5, y); ctx.quadraticCurveTo(fx, y - h, fx + 2.5, y); ctx.fill(); } }
-  function ring(ctx, x, y, r, d, win, burnt) {
-    var MAX = 1.5, a0 = -Math.PI / 2, full = Math.PI * 2;
-    ctx.lineCap = 'butt'; ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(30,20,10,.35)'; ctx.beginPath(); ctx.arc(x, y, r, 0, full); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,224,130,.95)'; ctx.beginPath(); ctx.arc(x, y, r, a0 + full * win[0] / MAX, a0 + full * win[1] / MAX); ctx.stroke();
-    var a = a0 + full * clamp(d, 0, MAX) / MAX;
-    ctx.fillStyle = burnt ? '#2a2018' : d >= win[0] && d <= win[1] ? '#fffbe6' : d > win[1] ? '#d8552f' : '#fff3d6';
-    ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, y + Math.sin(a) * r, 6, 0, 7); ctx.fill(); ctx.stroke();
+  // 火候环：下锅后先走绿色，走到白刻度该翻面；翻过之后变橙；整圈橙色就是熟了（发亮闪动，赶紧出锅）；
+  // 过了火慢慢变红，焦了变黑。中心：该翻面时闪"翻"，熟了打勾，过火亮"!"。
+  var GREEN = [92, 178, 84], ORANGE = [243, 154, 30], RED = [214, 52, 36];
+  function cookRing(ctx, x, y, r, it, w, t) {
+    var d = it.d, a0 = -Math.PI / 2, full = Math.PI * 2, lw = Math.max(6, r * 0.42), need = it.need || 0;
+    var split = need ? 0.92 / (need + 1) : 0.5, k = clamp(d / w[0], 0, 1);
+    function arc(f0, f1, col) { if (f1 <= f0) return; ctx.strokeStyle = col; ctx.beginPath(); ctx.arc(x, y, r, a0 + full * f0, a0 + full * f1); ctx.stroke(); }
+    ctx.fillStyle = 'rgba(26,16,8,.82)'; ctx.beginPath(); ctx.arc(x, y, r + lw / 2 + 2.5, 0, full); ctx.fill();
+    ctx.lineCap = 'butt'; ctx.lineWidth = lw; ctx.strokeStyle = 'rgba(255,248,230,.16)'; ctx.beginPath(); ctx.arc(x, y, r, 0, full); ctx.stroke();
+    var ready = !it.burnt && d >= w[0] && d <= w[1], over = !it.burnt && d > w[1];
+    if (it.burnt) arc(0, 1, '#2a1f18');
+    else if (d < w[0]) { arc(0, Math.min(k, split), 'rgb(92,178,84)'); if (k > split) arc(split, k, mix(GREEN, ORANGE, 0.6 + 0.4 * (k - split) / (1 - split))); }
+    else if (ready) {
+      arc(0, 1, mix(ORANGE, [255, 196, 60], 0.5 + Math.sin(t * 10) * 0.5));
+      ctx.save(); ctx.globalAlpha = 0.45 + Math.sin(t * 10) * 0.25; ctx.lineWidth = 3; ctx.strokeStyle = '#ffe27a'; ctx.beginPath(); ctx.arc(x, y, r + lw / 2 + 4, 0, full); ctx.stroke(); ctx.restore();
+    } else { var o = clamp((d - w[1]) / Math.max(0.05, 1.5 - w[1]), 0, 1); arc(0, 1, o < 0.6 ? mix(ORANGE, RED, o / 0.6) : mix(RED, [70, 30, 22], (o - 0.6) / 0.4)); }
+    // 翻面刻度
+    ctx.lineWidth = 2.5; ctx.strokeStyle = '#fff8e8';
+    for (var j = 1; j <= need; j++) { var ta = a0 + full * 0.92 * j / (need + 1), done = it.flips >= j; ctx.globalAlpha = done ? 0.35 : 1; ctx.beginPath(); ctx.moveTo(x + Math.cos(ta) * (r - lw / 2 - 1), y + Math.sin(ta) * (r - lw / 2 - 1)); ctx.lineTo(x + Math.cos(ta) * (r + lw / 2 + 1), y + Math.sin(ta) * (r + lw / 2 + 1)); ctx.stroke(); ctx.globalAlpha = 1; }
+    // 中心
+    var fs = Math.round(r * 0.95);
+    if (!it.burnt && it.flips < need) {
+      var due = (it.flips + 1) / (need + 1) * w[0] * 0.92;
+      if (d >= due) { ctx.fillStyle = 'rgba(255,226,110,' + (0.75 + Math.sin(t * 12) * 0.25).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(x, y, r - lw / 2, 0, full); ctx.fill(); U.text(ctx, '翻', x, y + 1, { size: fs, bold: true, align: 'center', base: 'middle', color: '#5a2c08' }); }
+    } else if (ready) { ctx.strokeStyle = '#fff8e8'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r * 0.36, y); ctx.lineTo(x - r * 0.08, y + r * 0.28); ctx.lineTo(x + r * 0.4, y - r * 0.3); ctx.stroke(); ctx.lineCap = 'butt'; }
+    else if (over) U.text(ctx, '!', x, y + 1, { size: fs + 2, bold: true, align: 'center', base: 'middle', color: '#ff8a6a' });
   }
   // 源头小盘：生坯/面团/馅料，带剩余份数
   function source(ctx, x, y, dish, n, t, hot) {
@@ -215,9 +234,8 @@ BSX.define('game/stations', function (require) {
       else if (!it) { ctx.strokeStyle = 'rgba(255,240,200,.16)'; ctx.setLineDash([5, 6]); ctx.lineWidth = 2; if (this.type === 'fryer') { U.rr(ctx, p.x - p.r * 0.7, p.y - 44, p.r * 1.4, 88, 10); ctx.stroke(); } else { ctx.beginPath(); ctx.arc(p.x, p.y, 26, 0, 7); ctx.stroke(); } ctx.setLineDash([]); }
       if (it) {
         drawItem(ctx, this, it, p, t);
-        var w2 = windowOf(it, env), ry2 = this.type === 'fryer' ? p.y + 62 : p.y + 34;
-        ring(ctx, p.x, ry2, 13, it.d, w2, it.burnt);
-        if (it.flips < it.need && !it.burnt) { var due = (it.flips + 1) / (it.need + 1) * w2[0] * 0.92, on = it.d >= due; ctx.save(); ctx.globalAlpha = on ? 0.75 + Math.sin(t * 9) * 0.25 : 0.4; ctx.fillStyle = on ? '#fff3b8' : '#fff8e8'; ctx.strokeStyle = LINE; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, ry2, 8.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#7a4a1a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p.x, ry2, 4.5, -2.4, 1.4); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x + 1, ry2 + 5.5); ctx.lineTo(p.x + 5, ry2 + 3); ctx.lineTo(p.x + 5, ry2 + 7); ctx.fill(); ctx.restore(); }
+        var w2 = windowOf(it, env), fr = this.type === 'fryer', rr2 = fr ? Math.min(17, p.r * 0.8) : 21, ry2 = fr ? p.y + 60 : p.y + 40;
+        cookRing(ctx, p.x, ry2, rr2, it, w2, t);
       }
     }
     this.dishes.forEach(function (d, j) { var sp = self.srcPos(j); source(ctx, sp.x, sp.y, d, env.stock[d] || 0, t, false); });
@@ -337,9 +355,11 @@ BSX.define('game/stations', function (require) {
     this.t += dt; var env = this.env, lv = env.lv.soy || 0;
     if (this.spillT > 0) this.spillT -= dt;
     if (this.pouring) {
-      var rate = 0.95; if (lv >= 2 && this.fill > 0.78) rate *= 0.5;
-      this.fill += dt * rate; Au.loop('pour', 1, this.fill);
-      if (this.fill >= 1.04) this.endPour(true);
+      var rate = 0.62, lo = 0.8 - lv * 0.025; if (this.fill > lo - 0.04) rate *= lv >= 2 ? 0.45 : 0.75;
+      var f0 = this.fill; this.fill += dt * rate; Au.loop('pour', 1, this.fill);
+      // 到刻线：响一声、手机震一下，手指挡住杯子也知道该松了
+      if (f0 < lo && this.fill >= lo) { Au.play('good', { vol: 0.7, pitch: 1.5 }); if (env.svc.buzz) env.svc.buzz(); }
+      if (this.fill >= 1.08) this.endPour(true);
     } else Au.loop('pour', 0, 0);
     if (this.grinding) { this.grind += dt / 2.1; this.millA += dt * 7; Au.loop('grind', 1); if (this.grind >= 1) { var n = Math.min(this.cap - this.cups, this.reserve()); this.cups += n; this.grind = 0; this.grinding = false; Au.play('lid'); env.svc.say(this.mill().x + 20, this.mill().y - 40, '磨好 ' + n + ' 杯', 17); } }
     else Au.loop('grind', 0);
@@ -405,6 +425,24 @@ BSX.define('game/stations', function (require) {
     if (res > 0) badge(ctx, m.x + 20, m.y + 34, res, false);
     if (this.grinding) U.ring(ctx, m.x, m.y + 4, 38, this.grind, '#ffe28a', 5);
     else if (want) { ctx.save(); ctx.globalAlpha = 0.6 + Math.sin(t * 8) * 0.3; U.text(ctx, '按住磨豆', m.x + 6, m.y - 26, { size: 16, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(70,40,14,.9)' }); ctx.restore(); }
+    else if (this.cups > 0 && !this.pouring && this.env.s.day <= 3) { ctx.save(); ctx.globalAlpha = 0.55; U.text(ctx, '按住接', c.x, c.y + ch / 2 + 26, { size: 15, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(70,40,14,.9)' }); ctx.restore(); }
+    if (this.pouring) this.drawGauge(ctx, lo);
+  };
+  // 接豆浆时在灶台上方弹出一根大刻度管：手指按在杯子上也看得见
+  YP.drawGauge = function (ctx, lo) {
+    var f = this.fill, t = this.t, gw = 64, gh = 170, gx = this.cx - gw / 2, gy = this.r.y - gh - 14, MAX = 1.1;
+    var Y = function (v) { return gy + gh - 10 - (gh - 20) * clamp(v, 0, MAX) / MAX; }, inner = { x: gx + 14, w: gw - 28 };
+    var good = f >= lo && f <= 1.0, over = f > 1.0;
+    ctx.fillStyle = 'rgba(26,16,8,.86)'; U.rr(ctx, gx, gy, gw, gh, 14); ctx.fill();
+    ctx.strokeStyle = good ? '#8fe07a' : over ? '#ff7a5a' : '#c9b48a'; ctx.lineWidth = good ? 4 : 2.5; ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; U.rr(ctx, inner.x, Y(MAX), inner.w, Y(0) - Y(MAX), 8); ctx.fill();
+    ctx.fillStyle = 'rgba(214,52,36,.45)'; ctx.fillRect(inner.x, Y(MAX), inner.w, Y(1.0) - Y(MAX));
+    ctx.fillStyle = 'rgba(110,200,90,.55)'; ctx.fillRect(inner.x, Y(1.0), inner.w, Y(lo) - Y(1.0));
+    ctx.fillStyle = over ? '#ffd2c0' : '#fffaf0'; ctx.fillRect(inner.x + 3, Y(f), inner.w - 6, Y(0) - Y(f));
+    ctx.strokeStyle = '#fff8e8'; ctx.lineWidth = 2; [lo, 1.0].forEach(function (v) { ctx.beginPath(); ctx.moveTo(gx + 6, Y(v)); ctx.lineTo(gx + gw - 6, Y(v)); ctx.stroke(); });
+    var msg = over ? '溢了！' : good ? '松手！' : f >= lo - 0.12 ? '快到了' : '接…', col = over ? '#ff8a6a' : good ? '#a6f08e' : '#fff3d6';
+    ctx.save(); if (good) { var s = 1 + Math.sin(t * 14) * 0.08; ctx.translate(this.cx, gy - 16); ctx.scale(s, s); ctx.translate(-this.cx, -(gy - 16)); }
+    U.text(ctx, msg, this.cx, gy - 10, { size: 24, bold: true, align: 'center', color: col, stroke: 'rgba(30,18,8,.9)', strokeW: 5 }); ctx.restore();
   };
 
   // ───────── 小炉（茶叶蛋、叶儿粑：早上备好，顺手拿）

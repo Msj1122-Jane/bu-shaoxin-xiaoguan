@@ -104,7 +104,7 @@ BSX.define('ui/s_town', function (require) {
     else if (a.kind === 'practice') { T.spend(s, a.mins); var r = T.practice(s); this.res = { title: '关起门练手', lines: ['我把卷帘门拉下一半，一个人对着' + r.name + '练了一个钟头。', r.name + '的手感又熟了一点。'] }; this.setMode('result'); }
     else if (a.kind === 'bridge') { T.spend(s, a.mins); var b = T.bridge(s); this.res = { title: '桥头', w: b.w, lines: [b.river, b.text] }; this.setMode('result'); }
     else if (a.kind === 'market') { T.spend(s, a.mins); this.st.did.market = 1; this.lots = T.lots(s); this.looks = 2; this.seen = this.lots.map(function () { return [false, false, false]; }); this.take = this.lots.map(function () { return false; }); this.setMode('market'); }
-    else if (a.kind === 'depot') { T.spend(s, a.mins); this.st.did.depot = 1; this.offers = T.offers(s); this.setMode('depot'); }
+    else if (a.kind === 'depot') { T.spend(s, a.mins); this.st.did.depot = 1; this.offers = T.offers(s, a.who); this.depotAt = a.who ? Cast.regulars[a.who].name : '7 路总站'; this.setMode('depot'); }
     else if (a.kind === 'scene') {
       var Screens = require('ui/screens'), sc = require('content/story').scenes[a.scene];
       T.spend(s, a.mins); app.save(); Au.play('page');
@@ -320,7 +320,7 @@ BSX.define('ui/s_town', function (require) {
   P.drawDepot = function (ctx) {
     var self = this, k = Fx.ease.out3(Math.min(1, this.mt * 3));
     K.dim(ctx, 0.5 * k); ctx.save(); ctx.globalAlpha *= k;
-    U.text(ctx, '7 路总站 · 明早的包餐', 640, 140, { size: 34, bold: true, kai: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 6 });
+    U.text(ctx, (this.depotAt || '7 路总站') + ' · 明早的包餐', 640, 140, { size: 34, bold: true, kai: true, align: 'center', color: '#fff3d6', stroke: 'rgba(30,18,8,.85)', strokeW: 6 });
     U.text(ctx, '接了，开门前先交货，钱当场结。交不齐，丢人，也丢客。', 640, 172, { size: 18, align: 'center', color: '#f4e4c4', stroke: 'rgba(30,18,8,.8)', strokeW: 4 });
     var n = this.offers.length, w = 440, gap = 40, x0 = 640 - (n * w + (n - 1) * gap) / 2;
     this.offers.forEach(function (o, i) {
@@ -333,9 +333,9 @@ BSX.define('ui/s_town', function (require) {
       U.text(ctx, d.name + ' × ' + o.n, x + 124, y + 226, { size: 24, bold: true, color: INK });
       U.text(ctx, '每份 ' + K.yuan(o.unit) + '（牌价 ' + K.yuan(Run.price(self.s, o.dish)) + '）', x + 124, y + 254, { size: 16, color: MUTE });
       U.text(ctx, '交齐收 ' + K.yuan(o.unit * o.n), x + 30, y + 300, { size: 22, bold: true, color: TEAL });
-      K.tag(ctx, 'acc_' + i, x + w - 30 - 160, y + h - 72, 160, 52, '接下', { kind: 'teal', size: 22, onTap: function () { T.accept(self.s, o); Au.play('stamp'); self.res = { title: '7 路总站', kind: 'depot', lines: ['接了' + o.who + '的单：明早 ' + o.n + ' 份' + d.name + '。', '晨备的时候会多备出来。记得开门前，灶上先把这一批做好。'] }; self.setMode('result'); self.app.save(); } });
+      K.tag(ctx, 'acc_' + i, x + w - 30 - 160, y + h - 72, 160, 52, '接下', { kind: 'teal', size: 22, onTap: function () { T.accept(self.s, o); Au.play('stamp'); self.res = { title: self.depotAt || '7 路总站', kind: 'depot', lines: ['接了' + o.who + '的单：明早 ' + o.n + ' 份' + d.name + '。', '晨备的时候会多备出来。记得开门前，灶上先把这一批做好。'] }; self.setMode('result'); self.app.save(); } });
     });
-    K.tag(ctx, 'dp_skip', 640 - 260, 610, 240, 56, '都不接', { kind: 'paper', size: 20, onTap: function () { self.res = { title: '7 路总站', kind: 'depot', lines: ['我在总站门口站了一会儿，看司机们交班。', '单子没接。明早照常。'] }; self.setMode('result'); } });
+    K.tag(ctx, 'dp_skip', 640 - 260, 610, 240, 56, '都不接', { kind: 'paper', size: 20, onTap: function () { self.res = { title: self.depotAt || '7 路总站', kind: 'depot', lines: self.depotAt && self.depotAt !== '7 路总站' ? ['我说明早怕忙不过来，下回再说。', '单子没接。明早照常。'] : ['我在总站门口站了一会儿，看司机们交班。', '单子没接。明早照常。'] }; self.setMode('result'); } });
     K.tag(ctx, 'dp_back', 640 + 20, 610, 240, 56, '回到街上', { kind: 'wood', size: 20, onTap: function () { self.setMode('map'); } });
     ctx.restore();
   };
