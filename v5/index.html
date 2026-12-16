@@ -2,17 +2,29 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="renderer" content="webkit">
+  <meta name="force-rendering" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <title>不烧心小馆</title>
   <style>
     html, body { margin: 0; height: 100%; background: #1d1712; overflow: hidden; overscroll-behavior: none; }
     canvas { display: block; touch-action: none; -webkit-user-select: none; user-select: none; outline: none; }
-    #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #d8c8a8; font: 18px "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing: 2px; }
+    #boot { position: fixed; top: 38%; left: 0; width: 100%; text-align: center; color: #d8c8a8; font: 22px "PingFang SC","Microsoft YaHei",sans-serif; letter-spacing: 2px; }
+    #boot p { margin: 0 24px 14px; line-height: 1.7; } #boot .s { font-size: 16px; color: #a8957a; }
   </style>
 </head>
 <body>
   <div id="boot">灶上的水快开了…</div>
   <canvas id="game" tabindex="0" aria-label="不烧心小馆：横屏早餐铺经营与做饭游戏。键盘 Tab 切换焦点，回车确认，P 暂停，F 全屏。"></canvas>
-  <script src="game.bundle.js?v=mxpqsvy1"></script>
+  <script>
+    function bootSay(a, b) { var e = document.getElementById('boot'); if (e) e.innerHTML = '<div><p>' + a + '</p><p class="s">' + (b || '') + '</p></div>'; }
+    function bootFail() { bootSay('没连上，点一下屏幕再试', '一直不行的话，让老师拷一份离线版，双击就能玩'); document.onclick = function () { location.reload(); }; }
+    window.BSX_OLD = !!document.documentMode || !document.createElement('canvas').getContext;
+    if (BSX_OLD) bootSay('这个浏览器太旧，开不了店', '360、QQ、搜狗浏览器：点地址栏右边的图标，切到“极速模式”；<br>或者换 Chrome、Edge 打开');
+    window.onerror = function (m) { if (!window.BSX_STARTED && !BSX_OLD) bootSay('启动出错了，请换 Chrome 或 Edge 打开', String(m)); };
+    setTimeout(function () { if (!window.BSX_STARTED && !BSX_OLD && !document.onclick) bootSay('灶上的水快开了…', '网有点慢，还在下载'); }, 8000);
+  </script>
+  <script src="game.bundle.js?v=mxqbfe6h" onerror="bootFail()"></script>
 </body>
 </html>

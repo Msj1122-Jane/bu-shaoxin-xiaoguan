@@ -1,3 +1,5 @@
+(function(){if(window.BSX_OLD)return;
+window.BSX_MANIFEST={"version":1,"cell":256,"entries":[{"id":"bg_room_main","path":"bg/bg_room_main.jpg","w":1280,"h":720,"alpha":false,"group":"boot"},{"id":"bg_room_rain","path":"bg/bg_room_rain.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_room_night","path":"bg/bg_room_night.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_morning","path":"bg/bg_ext_morning.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_rain","path":"bg/bg_ext_rain.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_dusk","path":"bg/bg_ext_dusk.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_kitchen_closeup","path":"bg/bg_kitchen_closeup.jpg","w":768,"h":768,"alpha":false,"group":"late"},{"id":"bg_ending_poster","path":"bg/bg_ending_poster.jpg","w":544,"h":960,"alpha":false,"group":"late"},{"id":"atlas_zhou","path":"atlas/atlas_zhou.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[73,29,203,256],[59,29,186,256],[37,29,177,256],[28,29,182,256],[62,0,213,256],[43,0,194,256],[34,0,171,256],[28,0,174,256],[52,0,207,256],[38,0,205,256],[29,0,205,256],[22,0,164,232],[56,0,215,213],[58,0,172,213],[37,0,182,213],[14,1,134,213]]},{"id":"atlas_regulars","path":"atlas/atlas_regulars.png","w":1024,"h":768,"cols":4,"rows":2,"cellW":256,"cellH":384,"alpha":true,"group":"boot","cellTrim":[[32,20,229,331],[0,8,240,331],[0,31,237,331],[4,15,233,331],[6,45,256,376],[13,54,243,376],[0,58,229,375],[0,77,251,375]]},{"id":"atlas_food","path":"atlas/atlas_food.png","w":1280,"h":1040,"cols":5,"rows":4,"cellW":256,"cellH":260,"alpha":true,"group":"boot","cellTrim":[[34,8,254,211],[27,8,246,211],[14,8,233,211],[4,8,224,211],[0,8,213,211],[41,4,249,215],[19,16,248,209],[9,4,228,215],[0,16,229,213],[0,18,209,214],[53,9,224,237],[15,20,241,233],[9,20,231,233],[4,20,226,233],[0,20,217,233],[31,52,249,252],[22,51,234,252],[8,52,230,253],[4,52,224,252],[0,53,216,253]]},{"id":"atlas_equipment","path":"atlas/atlas_equipment.png","w":768,"h":768,"cols":3,"rows":3,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[26,64,236,245],[26,64,233,245],[13,62,241,248],[53,23,194,219],[0,60,223,212],[0,67,232,206],[40,10,196,191],[0,67,230,202],[16,12,214,214]]},{"id":"atlas_vfx","path":"atlas/atlas_vfx.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[137,174,138,176],[68,81,205,223],[38,71,195,232],[27,71,160,226],[70,64,232,205],[72,69,215,211],[41,72,191,208],[2,40,191,230],[66,35,240,184],[59,40,205,190],[44,43,183,195],[39,61,168,184],[72,25,235,171],[72,34,202,165],[42,28,200,172],[27,25,163,169]]},{"id":"atlas_ui","path":"atlas/atlas_ui.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[58,58,238,240],[49,58,229,240],[38,58,214,240],[12,49,209,248],[51,39,228,256],[36,32,220,219],[30,35,200,232],[13,42,211,221],[68,0,227,218],[18,22,233,217],[20,28,206,256],[24,5,195,223],[64,12,220,175],[31,1,218,187],[19,0,210,194],[18,7,191,184]]},{"id":"spr_xiaosong","path":"sprites/spr_xiaosong.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[41,17,474,503]},{"id":"spr_laoge","path":"sprites/spr_laoge.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[132,47,362,481]},{"id":"spr_ali","path":"sprites/spr_ali.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[99,47,441,478]},{"id":"spr_gong","path":"sprites/spr_gong.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[118,30,375,494]},{"id":"spr_xiaoman","path":"sprites/spr_xiaoman.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[172,28,336,492]},{"id":"spr_xiaozheng","path":"sprites/spr_xiaozheng.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[173,48,345,485]},{"id":"spr_laoqin","path":"sprites/spr_laoqin.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[48,74,472,464]},{"id":"spr_grandpa","path":"sprites/spr_grandpa.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[62,48,434,481]},{"id":"spr_zhou_legacy","path":"sprites/spr_zhou_legacy.png","w":512,"h":512,"alpha":true,"cols":5,"rows":4,"group":"late","trim":[10,7,507,512]},{"id":"icons_resource","path":"sprites/icons_resource.png","w":512,"h":512,"alpha":true,"cols":3,"rows":3,"group":"late"},{"id":"zhou_portraits","path":"sprites/zhou_portraits.png","w":1280,"h":256,"cols":5,"rows":1,"cellW":256,"cellH":256,"alpha":true,"group":"boot"},{"id":"food_icons_6","path":"sprites/food_icons_6.png","w":1086,"h":362,"cols":6,"rows":1,"alpha":true,"group":"late"},{"id":"bg_title","path":"bg/bg_title.jpg","w":1280,"h":720,"alpha":false,"group":"title"},{"id":"bg_street","path":"bg/bg_street.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"map_liuhe","path":"map/map_liuhe.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_tailor","path":"bg/bg_tailor.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_depot","path":"bg/bg_depot.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_lane","path":"bg/bg_lane.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_school","path":"bg/bg_school.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_veg","path":"bg/bg_veg.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_whole","path":"bg/bg_whole.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_park","path":"bg/bg_park.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_hospital","path":"bg/bg_hospital.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_talent","path":"bg/bg_talent.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_wharf_dusk","path":"bg/bg_wharf_dusk.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_wharf_night","path":"bg/bg_wharf_night.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_heyi","path":"bg/bg_heyi.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"spr_heyi","path":"sprites/spr_heyi.png","w":512,"h":512,"alpha":true,"group":"late","trim":[168,46,350,491]},{"id":"spr_landlord","path":"sprites/spr_landlord.png","w":512,"h":512,"alpha":true,"group":"late","trim":[139,22,362,498]},{"id":"spr_hu","path":"sprites/spr_hu.png","w":512,"h":512,"alpha":true,"group":"late","trim":[133,22,379,496]},{"id":"spr_wu","path":"sprites/spr_wu.png","w":512,"h":512,"alpha":true,"group":"late","trim":[153,42,338,482]},{"id":"spr_tangtang","path":"sprites/spr_tangtang.png","w":512,"h":512,"alpha":true,"group":"late","trim":[157,30,350,487]},{"id":"spr_doudou","path":"sprites/spr_doudou.png","w":512,"h":512,"alpha":true,"group":"late","trim":[144,14,341,499]},{"id":"spr_wang","path":"sprites/spr_wang.png","w":512,"h":512,"alpha":true,"group":"late","trim":[81,31,424,487]},{"id":"spr_peer","path":"sprites/spr_peer.png","w":512,"h":512,"alpha":true,"group":"late","trim":[49,25,487,486]},{"id":"spr_inspector","path":"sprites/spr_inspector.png","w":512,"h":512,"alpha":true,"group":"late","trim":[172,8,359,504]},{"id":"map_pins","path":"atlas/map_pins.png","w":512,"h":384,"cols":4,"rows":3,"cellW":128,"cellH":128,"alpha":true,"group":"late"},{"id":"map_marks","path":"atlas/map_marks.png","w":384,"h":128,"cols":3,"rows":1,"cellW":128,"cellH":128,"alpha":true,"group":"late"},{"id":"map_zhou","path":"atlas/map_zhou.png","w":300,"h":480,"cols":4,"rows":4,"cellW":75,"cellH":120,"alpha":true,"group":"late"},{"id":"bg_intro_dawn","path":"bg/bg_intro_dawn.jpg","w":1280,"h":720,"alpha":false,"group":"title"},{"id":"counter_cn","path":"bg/counter_cn.jpg","w":1280,"h":326,"alpha":false,"group":"boot"},{"id":"cn_pot","path":"sprites/cn_pot.png","w":321,"h":340,"alpha":true,"group":"boot"},{"id":"cn_fryer","path":"sprites/cn_fryer.png","w":267,"h":340,"alpha":true,"group":"boot"},{"id":"cn_griddle","path":"sprites/cn_griddle.png","w":318,"h":340,"alpha":true,"group":"boot"},{"id":"cn_boil","path":"sprites/cn_boil.png","w":304,"h":340,"alpha":true,"group":"boot"},{"id":"cn_soy","path":"sprites/cn_soy.png","w":201,"h":280,"alpha":true,"group":"boot"},{"id":"cn_mill","path":"sprites/cn_mill.png","w":179,"h":163,"alpha":true,"group":"boot"},{"id":"cn_sack","path":"sprites/cn_sack.png","w":134,"h":160,"alpha":true,"group":"boot"},{"id":"cn_teaegg","path":"sprites/cn_teaegg.png","w":200,"h":150,"alpha":true,"group":"boot"},{"id":"cn_steamer","path":"sprites/cn_steamer.png","w":191,"h":199,"alpha":true,"group":"boot"},{"id":"cn_plate","path":"sprites/cn_plate.png","w":160,"h":95,"alpha":true,"group":"boot"},{"id":"cn_jar","path":"sprites/cn_jar.png","w":143,"h":160,"alpha":true,"group":"boot"}]};
 /* modules.js */
 (function (g) {
   var BSX = g.BSX || (g.BSX = {});
@@ -9436,7 +9438,7 @@ BSX.define('app', function (require) {
   Ap.frame = function () {
     var now = this.P.now(), dt = Math.min(0.1, (now - this.lastNow) / 1000); this.lastNow = now;
     if (!this.manual && !this.hidden) { this.acc += dt; var n = 0; while (this.acc >= STEP && n < 6) { this.step(STEP); this.acc -= STEP; n++; } if (n === 6) this.acc = 0; }
-    this.fpsN++; this.fpsT += dt; if (this.fpsT >= 0.5) { this.fps = Math.round(this.fpsN / this.fpsT); this.fpsN = 0; this.fpsT = 0; if (!this.manual) { this.lowCount = this.fps < 40 ? (this.lowCount || 0) + 1 : 0; if (this.lowCount >= 6 && !Fx.lowFx) { Fx.lowFx = Shop.lowFx = true; this.notice('已切换到省电画面'); } } }
+    this.fpsN++; this.fpsT += dt; if (this.fpsT >= 0.5) { this.fps = Math.round(this.fpsN / this.fpsT); this.fpsN = 0; this.fpsT = 0; if (!this.manual) { this.lowCount = this.fps < 40 ? (this.lowCount || 0) + 1 : 0; if (this.lowCount >= 6) { this.lowCount = 0; if (!Fx.lowFx) { Fx.lowFx = Shop.lowFx = true; this.notice('已切换到省电画面'); } else if (this.P.degrade) this.P.degrade(); } } }
     this.render();
   };
   Ap.step = function (dt) {
@@ -9525,11 +9527,31 @@ BSX.define('app', function (require) {
   return { App: App };
 });
 ;
+/* platform/compat.js */
+(function (w) {
+  if (!Object.assign) Object.assign = function (t) { for (var i = 1; i < arguments.length; i++) { var s = arguments[i]; if (s) for (var k in s) if (Object.prototype.hasOwnProperty.call(s, k)) t[k] = s[k]; } return t; };
+  if (!Number.isInteger) Number.isInteger = function (v) { return typeof v === 'number' && isFinite(v) && Math.floor(v) === v; };
+  if (!Math.imul) Math.imul = function (a, b) { var ah = a >>> 16 & 65535, al = a & 65535, bh = b >>> 16 & 65535, bl = b & 65535; return al * bl + (ah * bl + al * bh << 16 >>> 0) | 0; };
+  if (!Math.hypot) Math.hypot = function () { var s = 0; for (var i = 0; i < arguments.length; i++) s += arguments[i] * arguments[i]; return Math.sqrt(s); };
+  if (!Math.sign) Math.sign = function (v) { return v > 0 ? 1 : v < 0 ? -1 : +v; };
+  if (!Math.trunc) Math.trunc = function (v) { return v < 0 ? Math.ceil(v) : Math.floor(v); };
+  if (!w.performance) w.performance = {};
+  if (!w.performance.now) { var t0 = Date.now(); w.performance.now = function () { return Date.now() - t0; }; }
+  if (!w.requestAnimationFrame) w.requestAnimationFrame = w.webkitRequestAnimationFrame || w.mozRequestAnimationFrame || function (f) { return setTimeout(function () { f(w.performance.now()); }, 16); };
+  var C = w.CanvasRenderingContext2D && w.CanvasRenderingContext2D.prototype;
+  if (C && !C.ellipse) C.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { this.save(); this.translate(x, y); this.rotate(rot || 0); this.scale(rx || 1e-6, ry || 1e-6); this.arc(0, 0, 1, a0, a1, !!ccw); this.restore(); };
+  if (C && !C.setLineDash) C.setLineDash = function () {};
+})(window);
+;
 /* platform/web.js */
 BSX.define('platform/web', function () {
   function create() {
     var canvas = document.getElementById('game');
-    var params = new URLSearchParams(location.search);
+    var query = {};
+    location.search.replace(/^\?/, '').split('&').forEach(function (kv) { if (!kv) return; var i = kv.indexOf('='); query[i < 0 ? kv : kv.slice(0, i)] = i < 0 ? '' : kv.slice(i + 1); });
+    var params = { get: function (k) { return Object.prototype.hasOwnProperty.call(query, k) ? query[k] : null; }, has: function (k) { return Object.prototype.hasOwnProperty.call(query, k); } };
+    var weak = (navigator.hardwareConcurrency || 2) <= 4 || (navigator.deviceMemory || 8) <= 4;
+    var maxW = weak ? 1920 : 2560;
     var mem = {};
     var storage = {
       get: function (k) { try { return localStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; } },
@@ -9545,6 +9567,7 @@ BSX.define('platform/web', function () {
       var vw = window.innerWidth, vh = window.innerHeight;
       rotated = touch && params.get('rotate') !== '0' && vh > vw;
       var w = rotated ? vh : vw, h = rotated ? vw : vh;
+      dpr = Math.min(dpr, maxW / Math.max(1, w));
       canvas.style.position = 'fixed'; canvas.style.left = '0px'; canvas.style.top = '0px';
       canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
       canvas.style.transformOrigin = '0 0';
@@ -9559,12 +9582,37 @@ BSX.define('platform/web', function () {
     }
     ['touchend', 'click', 'keydown', 'pointerup'].forEach(function (ev) { window.addEventListener(ev, function () { gestureFns.forEach(function (f) { f(); }); }, true); });
     var down = false;
+    function emit(type, e, id) { var p = pos(e); inputFns.forEach(function (f) { f(type, p.x, p.y, id); }); }
+    if (!window.PointerEvent) legacyInput();
+    function legacyInput() {
+      var lastTouch = -1e9, mdown = false;
+      function touches(type) {
+        return function (e) {
+          e.preventDefault(); lastTouch = Date.now();
+          gestureFns.forEach(function (f) { f(); });
+          for (var i = 0; i < e.changedTouches.length; i++) { var t = e.changedTouches[i]; emit(type, t, t.identifier + 2); }
+        };
+      }
+      canvas.addEventListener('touchstart', touches('down')); canvas.addEventListener('touchmove', touches('move'));
+      canvas.addEventListener('touchend', touches('up')); canvas.addEventListener('touchcancel', touches('cancel'));
+      function ghost() { return Date.now() - lastTouch < 800; }
+      canvas.addEventListener('mousedown', function (e) { if (ghost() || e.button) return; e.preventDefault(); mdown = true; emit('down', e, 1); });
+      window.addEventListener('mousemove', function (e) { if (ghost()) return; emit(mdown ? 'move' : 'hover', e, 1); });
+      window.addEventListener('mouseup', function (e) { if (!mdown) return; mdown = false; emit('up', e, 1); });
+      hideFns.push(function () { mdown = false; });
+    }
     canvas.addEventListener('pointerdown', function (e) { e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} down = true; var p = pos(e); inputFns.forEach(function (f) { f('down', p.x, p.y, e.pointerId); }); });
     canvas.addEventListener('pointermove', function (e) { var p = pos(e); inputFns.forEach(function (f) { f(down ? 'move' : 'hover', p.x, p.y, e.pointerId); }); });
     canvas.addEventListener('pointerup', function (e) { down = false; var p = pos(e); inputFns.forEach(function (f) { f('up', p.x, p.y, e.pointerId); }); });
     canvas.addEventListener('pointercancel', function (e) { down = false; var p = pos(e); inputFns.forEach(function (f) { f('cancel', p.x, p.y, e.pointerId); }); });
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    window.addEventListener('keydown', function (e) { keyFns.forEach(function (f) { f(e.key, e); }); if ([' ', 'Tab', 'Enter', 'Escape'].indexOf(e.key) >= 0) e.preventDefault(); });
+    window.addEventListener('keydown', function (e) {
+      var c = e.keyCode, k = { 13: 'Enter', 27: 'Escape', 32: ' ', 9: 'Tab' }[c] || e.key;
+      if ((!k || k === 'Process' || k === 'Unidentified') && /^Key[A-Z]$/.test(e.code || '')) k = e.code.charAt(3);
+      if (!k && c >= 65 && c <= 90) k = String.fromCharCode(c);
+      k = k || ''; if (k.length === 1) k = k.toLowerCase();
+      keyFns.forEach(function (f) { f(k, e); }); if ([' ', 'Tab', 'Enter', 'Escape'].indexOf(k) >= 0) e.preventDefault();
+    });
     document.addEventListener('visibilitychange', function () { if (document.hidden) down = false; (document.hidden ? hideFns : showFns).forEach(function (f) { f(); }); });
     window.addEventListener('blur', function () { down = false; hideFns.forEach(function (f) { f(); }); });
     window.addEventListener('resize', resize);
@@ -9576,7 +9624,13 @@ BSX.define('platform/web', function () {
       now: function () { return performance.now(); },
       raf: function (fn) { return requestAnimationFrame(fn); },
       storage: storage,
-      loadImage: function (path, cb) { var img = new Image(); img.onload = function () { cb(null, img); }; img.onerror = function () { cb(new Error('加载失败 ' + path)); }; img.src = path; },
+      loadImage: function (path, cb) {
+        var img = new Image(), over = false, timer = 0, data = window.BSX_FILES && window.BSX_FILES[path.split('?')[0]];
+        function end(err) { if (over) return; over = true; clearTimeout(timer); cb(err, err ? null : img); }
+        img.onload = function () { end(null); }; img.onerror = function () { end(new Error('加载失败 ' + path)); };
+        if (!data) timer = setTimeout(function () { end(new Error('加载超时 ' + path)); }, 25000);
+        img.src = data || path;
+      },
       loadBytes: function (path, cb) { try { fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) { cb(null, b); }, function (e) { cb(e); }); } catch (e) { cb(e); } },
       createCanvas: function (w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
       onGesture: function (f) { gestureFns.push(f); }, onInput: function (f) { inputFns.push(f); }, onKey: function (f) { keyFns.push(f); },
@@ -9584,7 +9638,7 @@ BSX.define('platform/web', function () {
       safeInsets: function () { return simSafe ? { l: 44 * P.dpr, t: 0, r: 34 * P.dpr, b: 21 * P.dpr } : { l: 0, t: 0, r: 0, b: 0 }; },
       capsule: function () { return simSafe ? { x: P.canvas.width - 97 * P.dpr - 7 * P.dpr, y: 8 * P.dpr, w: 87 * P.dpr, h: 32 * P.dpr } : null; },
       vibrate: function (kind) { try { if (navigator.vibrate) navigator.vibrate(kind === 'heavy' ? 30 : 12); } catch (e) {} },
-      audio: function () { if (!actx) { var A = window.AudioContext || window.webkitAudioContext; if (A) actx = new A(); } return actx; },
+      audio: function () { if (!actx) { var A = window.AudioContext || window.webkitAudioContext; if (A) { try { actx = new A(); } catch (e) { actx = null; } } } return actx; }, // 没接声卡的机房电脑可能直接报错
       audioSession: function () {
         try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
         try {
@@ -9595,11 +9649,15 @@ BSX.define('platform/web', function () {
       },
       saveImage: function (cv, name) {
         return new Promise(function (res, rej) {
-          try { var a = document.createElement('a'); a.download = name; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); res(true); }
+          try { var a = document.createElement('a'); a.download = name; a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); document.body.removeChild(a); res(true); }
           catch (e) { rej(e); }
         });
       },
-      fullscreen: function () { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch (e) {} },
+      fullscreen: function () {
+        var d = document, el = d.documentElement, on = d.fullscreenElement || d.webkitFullscreenElement;
+        try { var f = on ? (d.exitFullscreen || d.webkitExitFullscreen) : (el.requestFullscreen || el.webkitRequestFullscreen); var p = f && f.call(on ? d : el); if (p && p['catch']) p['catch'](function () {}); } catch (e) {}
+      },
+      degrade: function () { var cur = canvas.width; if (cur <= 1280) return false; maxW = cur > 1920 ? 1920 : 1280; resize(); return canvas.width < cur; },
       portrait: function () { return !rotated && window.innerHeight > window.innerWidth * 1.05; }
     };
     resize();
@@ -9613,6 +9671,7 @@ BSX.define('platform/web', function () {
   function boot() {
     var P = BSX.require('platform/web').create();
     var App = BSX.require('app').App;
+    if (window.BSX_MANIFEST) { window.__app = new App(P, window.BSX_MANIFEST); return; }
     fetch('assets/runtime/manifest.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (m) { window.__app = new App(P, m); })
       .catch(function (e) {
@@ -9623,4 +9682,4 @@ BSX.define('platform/web', function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
-;(function(){var b=document.getElementById('boot');if(b)b.parentNode.removeChild(b);})();
+;window.BSX_STARTED=true;var b=document.getElementById('boot');if(b)b.parentNode.removeChild(b);})();
