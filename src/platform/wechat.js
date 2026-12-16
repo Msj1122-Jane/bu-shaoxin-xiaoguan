@@ -27,13 +27,14 @@ BSX.define('platform/wechat', function () {
         remove: function (k) { try { wx.removeStorageSync(k); } catch (e) {} }
       },
       loadImage: function (path, cb) { var img = wx.createImage(); img.onload = function () { cb(null, img); }; img.onerror = function () { cb(new Error('加载失败 ' + path)); }; img.src = path; },
+      loadBytes: function (path, cb) { try { wx.getFileSystemManager().readFile({ filePath: path, success: function (r) { cb(null, r.data); }, fail: function (e) { cb(e); } }); } catch (e) { cb(e); } },
       createCanvas: function (w, h) { var c = wx.createCanvas(); c.width = w; c.height = h; return c; },
       onInput: function (f) { inputFns.push(f); }, onKey: function () {},
       onHide: function (f) { hideFns.push(f); }, onShow: function (f) { showFns.push(f); }, onResize: function () {},
       safeInsets: function () { return { l: safe.left * dpr, t: safe.top * dpr, r: (info.windowWidth - safe.right) * dpr, b: (info.windowHeight - safe.bottom) * dpr }; },
       capsule: function () { try { var m = wx.getMenuButtonBoundingClientRect(); return { x: m.left * dpr, y: m.top * dpr, w: m.width * dpr, h: m.height * dpr }; } catch (e) { return null; } },
       vibrate: function (kind) { try { wx.vibrateShort({ type: kind === 'heavy' ? 'medium' : 'light' }); } catch (e) {} },
-      audio: function () { if (!actx && wx.createWebAudioContext) actx = wx.createWebAudioContext(); return actx; },
+      audio: function () { if (!actx && wx.createWebAudioContext) { if (wx.setInnerAudioOption) try { wx.setInnerAudioOption({ obeyMuteSwitch: false }); } catch (e) {} actx = wx.createWebAudioContext(); } return actx; },
       saveImage: function (cv) {
         return new Promise(function (res, rej) {
           cv.toTempFilePath({ fileType: 'png', success: function (r) { wx.saveImageToPhotosAlbum({ filePath: r.tempFilePath, success: function () { res(true); }, fail: rej }); }, fail: rej });

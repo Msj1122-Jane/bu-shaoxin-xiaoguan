@@ -86,8 +86,8 @@ BSX.define('game/audio', function (require) {
     }
     try { sh = c.createBiquadFilter(); sh.type = 'highshelf'; sh.frequency.value = 7200; sh.gain.value = -3.5; sh.connect(tail); tail = sh; } catch (e2) {}
     bus.master = bg(1); bus.master.connect(tail);
-    bus.sfx = bg(0); bus.mus = bg(0); bus.amb = bg(0);
-    bus.sfx.connect(bus.master); bus.mus.connect(bus.master); bus.amb.connect(bus.master);
+    bus.sfx = bg(0); bus.mus = bg(0); bus.bgm = bg(0); bus.amb = bg(0);
+    bus.sfx.connect(bus.master); bus.mus.connect(bus.master); bus.bgm.connect(bus.master); bus.amb.connect(bus.master);
     bus.one = bg(1); bus.loop = bg(1); bus.one.connect(bus.sfx); bus.loop.connect(bus.sfx);
     if (c.createDelay) { // 小店的"屋子"：两条带低通的短反馈延时，不用卷积
       try {
@@ -107,14 +107,15 @@ BSX.define('game/audio', function (require) {
     mix(c.currentTime || 0, true);
   }
   function mix(now, force) {
-    var sum = 0, k, s, m, a, l, d = duck ? 0.45 : 1;
+    var sum = 0, k, s, m, bm, a, l, d = duck ? 0.45 : 1;
     for (k in loops) sum += Math.pow(loops[k].cur, loops[k].shape);
     s = Au.muted ? 0 : Au.vol.sfx; a = s * d * 0.9;
     m = Au.muted ? 0 : Au.vol.music * d * (1 - 0.22 * Math.min(1, sum)); // 灶上热闹时音乐让一步
+    bm = m * 0.88;                                                       // 成品 Lovart 配乐总线电平
     l = 1 / (1 + 0.4 * Math.max(0, sum - 1));                                  // 多层同时响时整体收一点
-    if (force) { bus.sfx.gain.value = s; bus.mus.gain.value = m; bus.amb.gain.value = a; bus.loop.gain.value = l; mx.s = s; mx.m = m; mx.a = a; mx.l = l; return; }
+    if (force) { bus.sfx.gain.value = s; bus.mus.gain.value = m; if (bus.bgm) bus.bgm.gain.value = bm; bus.amb.gain.value = a; bus.loop.gain.value = l; mx.s = s; mx.m = m; mx.a = a; mx.l = l; return; }
     if (Math.abs(s - mx.s) > 0.003) { setT(bus.sfx.gain, s, 0.04, now); mx.s = s; }
-    if (Math.abs(m - mx.m) > 0.003) { setT(bus.mus.gain, m, 0.12, now); mx.m = m; }
+    if (Math.abs(m - mx.m) > 0.003) { setT(bus.mus.gain, m, 0.12, now); if (bus.bgm) setT(bus.bgm.gain, bm, 0.12, now); mx.m = m; }
     if (Math.abs(a - mx.a) > 0.003) { setT(bus.amb.gain, a, 0.12, now); mx.a = a; }
     if (Math.abs(l - mx.l) > 0.01) { setT(bus.loop.gain, l, 0.15, now); mx.l = l; }
   }
@@ -235,20 +236,84 @@ BSX.define('game/audio', function (require) {
     nz(v, t, 0.01, amp * 0.3, { type: 'highpass', f: 5000, a: 0.001 });
   }
 
-  // 乐器：正弦/三角分音，软起音。玩具钟琴、拇指琴、低音拨弦
+  // 国风民乐乐器库（江南丝竹）：古筝、洞箫/竹笛、琵琶、中阮低音、竹梆木鱼、古琴泛音
   var I = {
-    kalimba: function (v, t, f, vel) { tone(v, t, f, 1.0, 0.3 * vel, { a: 0.004 }); tone(v, t, f * 2, 0.4, 0.07 * vel); tone(v, t, f * 5.43, 0.09, 0.045 * vel); },
-    glock: function (v, t, f, vel) { tone(v, t, f, 1.3, 0.21 * vel, { a: 0.003 }); tone(v, t, f * 2.756, 0.45, 0.055 * vel); tone(v, t, f * 5.404, 0.14, 0.025 * vel); },
-    marimba: function (v, t, f, vel) { tone(v, t, f, 0.5, 0.32 * vel, { a: 0.004 }); tone(v, t, f * 3.98, 0.1, 0.07 * vel); tone(v, t, f * 9.2, 0.03, 0.025 * vel); },
-    pluck: function (v, t, f, vel, len) {
-      var lp = flt(v, 'lowpass', Math.min(f * 6, 1500), 0.7); len = clamp(len || 0.9, 0.5, 1.8);
-      lp.frequency.setValueAtTime(Math.min(f * 6, 1500), t); lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.7, 200), t + 0.4);
+    guzheng: function (v, t, f, vel, len, bendFrom) {
+      var dur = clamp(len || 1.6, 0.7, 3.2);
+      var lp = flt(v, 'lowpass', Math.min(f * 7.5, 4200), 1.1);
+      lp.frequency.setValueAtTime(Math.min(f * 7.5, 4200), t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.45, 340), t + Math.min(0.65, dur * 0.55));
       lp.connect(v.out);
-      tone(v, t, f, len, 0.36 * vel, { type: 'triangle', a: 0.007, dest: lp }); tone(v, t, f * 2, 0.3, 0.07 * vel, { a: 0.005, dest: lp });
+      var o1 = tone(v, t, bendFrom || f, dur, 0.34 * vel, { type: 'triangle', a: 0.004, dest: lp });
+      var o2 = tone(v, t, (bendFrom || f) * 2, dur * 0.58, 0.14 * vel, { type: 'sine', a: 0.003, dest: lp });
+      tone(v, t, f * 3, dur * 0.32, 0.055 * vel, { type: 'sine', a: 0.003, dest: lp });
+      tone(v, t, f * 4.01, dur * 0.14, 0.025 * vel, { type: 'sine', a: 0.002, dest: lp });
+      if (bendFrom && o1 && o2) {
+        o1.frequency.setValueAtTime(bendFrom, t); o1.frequency.exponentialRampToValueAtTime(f, t + 0.075);
+        o2.frequency.setValueAtTime(bendFrom * 2, t); o2.frequency.exponentialRampToValueAtTime(f * 2, t + 0.075);
+      }
+      // 指甲轻拨丝弦的瞬态颗粒感
+      nz(v, t, 0.018, 0.032 * vel, { buf: 'w', f: clamp(f * 3.5, 1600, 4800), q: 2.2, a: 0.001, dest: lp });
     },
-    low: function (v, t, f, vel, len) { len = clamp(len || 3, 2, 4.5); tone(v, t, f, len, 0.3 * vel, { a: 0.03 }); tone(v, t, f * 2, len * 0.4, 0.07 * vel, { a: 0.02 }); tone(v, t, f * 3, 0.5, 0.025 * vel, { a: 0.01 }); },
-    tick: function (v, t, f, vel) { tone(v, t, f, 0.17, 0.2 * vel, { a: 0.003 }); tone(v, t, f * 3.9, 0.03, 0.04 * vel); },
-    pad: function (v, t, f, vel, len) { len = clamp(len || 4, 2, 9); tone(v, t, f, len + 2.2, 0.1 * vel, { a: 0.6, hold: len - 0.6, lin: true }); tone(v, t, f * 1.004, len + 2.2, 0.06 * vel, { a: 0.8, hold: len - 0.8, lin: true }); }
+    xiao: function (v, t, f, vel, len) {
+      var dur = clamp(len || 1.8, 0.55, 4.2), a = Math.min(0.14, dur * 0.22);
+      var lp = flt(v, 'lowpass', Math.min(f * 4.2, 3200), 0.7); lp.connect(v.out);
+      var o1 = tone(v, t, f * 0.985, dur, 0.24 * vel, { type: 'sine', a: a, hold: Math.max(0, dur - a - 0.35), dest: lp });
+      tone(v, t, f * 2, dur * 0.85, 0.055 * vel, { type: 'sine', a: a * 1.2, dest: lp });
+      tone(v, t, f * 3, dur * 0.5, 0.018 * vel, { type: 'sine', a: a * 1.4, dest: lp });
+      if (o1) {
+        o1.frequency.setValueAtTime(f * 0.982, t);
+        o1.frequency.exponentialRampToValueAtTime(f, t + 0.09);
+        // 柔和竹箫气震颤音 (5.2Hz vibrato)
+        try {
+          var lfo = ctx.createOscillator(), lg = ctx.createGain();
+          v.nodes.push(lfo, lg); live += 2; v.srcs.push(lfo);
+          lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, t);
+          lg.gain.linearRampToValueAtTime(f * 0.0085, t + Math.min(0.45, dur * 0.4));
+          lfo.connect(lg); lg.connect(o1.frequency);
+          lfo.start(t); lfo.stop(t + dur + 0.02);
+        } catch (e) {}
+      }
+      // 柔和竹管气声
+      nz(v, t, dur * 0.9, 0.022 * vel, { buf: 'p', f: clamp(f * 1.5, 420, 2600), q: 3.2, a: a * 0.9, dest: lp });
+    },
+    pipa: function (v, t, f, vel, len) {
+      var dur = clamp(len || 0.75, 0.32, 1.4);
+      var lp = flt(v, 'lowpass', Math.min(f * 6, 3800), 1.4);
+      lp.frequency.setValueAtTime(Math.min(f * 6, 3800), t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.6, 420), t + 0.18);
+      lp.connect(v.out);
+      tone(v, t, f, dur, 0.28 * vel, { type: 'sawtooth', a: 0.002, dest: lp });
+      tone(v, t, f * 2, dur * 0.45, 0.11 * vel, { type: 'triangle', a: 0.002, dest: lp });
+      nz(v, t, 0.012, 0.04 * vel, { buf: 'w', f: 3400, q: 2.0, a: 0.001, dest: lp });
+    },
+    ruan: function (v, t, f, vel, len) {
+      var dur = clamp(len || 1.4, 0.6, 2.8);
+      var lp = flt(v, 'lowpass', Math.min(f * 4.5, 1100), 0.8);
+      lp.frequency.setValueAtTime(Math.min(f * 4.5, 1100), t);
+      lp.frequency.exponentialRampToValueAtTime(Math.max(f * 1.6, 180), t + 0.36);
+      lp.connect(v.out);
+      tone(v, t, f, dur, 0.36 * vel, { type: 'triangle', a: 0.006, dest: lp });
+      tone(v, t, f * 2, dur * 0.42, 0.10 * vel, { type: 'sine', a: 0.004, dest: lp });
+    },
+    guqin: function (v, t, f, vel, len) {
+      // 古琴泛音：清澄空灵，夜里算账极有韵味
+      var dur = clamp(len || 2.8, 1.4, 4.5);
+      tone(v, t, f, dur, 0.26 * vel, { type: 'sine', a: 0.006 });
+      tone(v, t, f * 2, dur * 0.6, 0.06 * vel, { type: 'sine', a: 0.005 });
+      tone(v, t, f * 3, dur * 0.25, 0.025 * vel, { type: 'sine', a: 0.004 });
+    },
+    bangzi: function (v, t, f, vel) {
+      // 竹梆/木鱼轻击：干净清脆的江南丝竹节拍
+      wood(v, t, clamp(f, 520, 1280), 0.16 * vel);
+    },
+    kalimba: function (v, t, f, vel, len) { I.guzheng(v, t, f, vel, len); },
+    glock: function (v, t, f, vel, len) { I.guqin(v, t, f, vel, len); },
+    marimba: function (v, t, f, vel, len) { I.pipa(v, t, f, vel, len); },
+    pluck: function (v, t, f, vel, len) { I.ruan(v, t, f, vel, len); },
+    low: function (v, t, f, vel, len) { I.guqin(v, t, f, vel, len); },
+    tick: function (v, t, f, vel) { I.bangzi(v, t, f, vel); },
+    pad: function (v, t, f, vel, len) { I.xiao(v, t, f, vel * 0.55, len); }
   };
 
   // ---------- 一次性音效表 ----------
@@ -650,28 +715,171 @@ BSX.define('game/audio', function (require) {
     if (c > 0.03 && (ev.spit -= dt) <= 0) { ev.spit = rr(0.08, 0.42) / (0.3 + 0.7 * c); spawn('lp', bus.loop, spit, rr(0.5, 1) * c, 1, 0); }
   }
 
-  // ---------- 生成式音乐：五声、动机重复、一问一答 ----------
+  // ---------- 江南丝竹国风原创配乐引擎（古筝、洞箫、琵琶、中阮、竹梆） ----------
   var GONG = [0, 2, 4, 7, 9], YU = [0, 3, 5, 7, 10], ZHI = [0, 2, 5, 7, 9];
-  var SPARSE = [[[0, 4], [4, 4]], [[0, 2], [2, 6]], [[0, 3], [3, 1], [4, 4]], [[2, 2], [4, 4]], [[0, 6], [6, 2]]];
-  var MID = [[[0, 2], [2, 2], [4, 4]], [[0, 3], [3, 1], [4, 2], [6, 2]], [[0, 2], [2, 1], [3, 1], [4, 4]], [[0, 4], [4, 2], [6, 2]]];
-  var BUSY = [[[0, 2], [2, 1], [3, 1], [4, 4]], [[0, 1], [1, 1], [2, 2], [4, 2], [6, 2]], [[0, 3], [3, 1], [4, 2], [6, 2]], [[1, 1], [2, 2], [4, 1], [5, 3]], [[0, 2], [3, 1], [4, 2], [6, 1], [7, 1]]];
-  var HES = [[[0, 1], [3, 1], [4, 2], [6, 2]], [[0, 2], [3, 1], [5, 3]], [[1, 1], [3, 1], [4, 4]]];
-  var UP = [[0, 1, 2, 3], [0, 2, 3, 4], [0, 3, 4, 5]], DOWN = [[5, 4, 3, 2], [3, 2, 1, 0], [5, 3, 2, 1]];
-  // 主题（"开门"）：[八分音位, 时值, 音级]，D 宫；结尾 商→羽→宫 落定
+  // 精选江南小调主题句库（[八分拍, 时值, 五声音级, 是否带滑音]），有起承转合的真正旋律
+  var CN_THEMES = {
+    // 清晨五点半 · 江南河畔雾霭（洞箫主奏 + 古筝流水琶音）
+    dawn: [
+      { xiao: [[0, 4, 2], [4, 2, 3], [6, 2, 4], [8, 6, 5], [14, 2, 4], [16, 4, 3], [20, 2, 2], [22, 2, 1], [24, 8, 0]],
+        harp: [[0, 0], [2, 2], [4, 3], [6, 4], [8, 0], [10, 3], [12, 4], [14, 5], [16, -1], [18, 2], [20, 3], [22, 4], [24, 0], [26, 2], [28, 3], [30, 5]],
+        bass: [[0, 0], [8, -2], [16, -1], [24, 0]], len: 36 },
+      { xiao: [[0, 3, 4], [3, 1, 5], [4, 4, 6], [8, 4, 5], [12, 2, 4], [14, 2, 3], [16, 4, 2], [20, 4, 1], [24, 8, 0]],
+        harp: [[0, 2], [2, 4], [4, 5], [8, 0], [10, 3], [12, 5], [16, 1], [18, 3], [20, 4], [24, 0], [27, 2], [30, 4]],
+        bass: [[0, 2], [8, 0], [16, -1], [24, 0]], len: 36 }
+    ],
+    // 早市开门/平峰 · 柳河晨市江南丝竹（古筝主旋 + 琵琶点缀 + 温柔中阮 + 竹箫应和）
+    lull: [
+      { lead: [[0, 2, 2, 1], [2, 1, 3], [3, 1, 4], [4, 2, 5], [6, 2, 4], [8, 2, 3], [10, 1, 2], [11, 1, 1], [12, 4, 0],
+               [16, 2, 2], [18, 1, 4], [19, 1, 5], [20, 2, 6, 1], [22, 2, 5], [24, 2, 4], [26, 2, 3], [28, 4, 2]],
+        xiao: [[8, 4, 5], [12, 4, 4], [24, 4, 6], [28, 4, 5]],
+        bass: [[0, 0], [4, 2], [8, -1], [12, 0], [16, 0], [20, 3], [24, 1], [28, 0]],
+        perc: [0, 4, 8, 12, 16, 20, 24, 28], len: 32 },
+      { lead: [[0, 2, 4], [2, 2, 5], [4, 1, 6], [5, 1, 5], [6, 2, 4], [8, 2, 3, 1], [10, 2, 2], [12, 4, 1],
+               [16, 2, 1], [18, 1, 2], [19, 1, 3], [20, 2, 4], [22, 2, 2], [24, 2, 1], [26, 2, -1], [28, 4, 0]],
+        xiao: [[12, 4, 3], [28, 4, 2]],
+        bass: [[0, 2], [4, 0], [8, -1], [12, 1], [16, -1], [20, 2], [24, 1], [28, 0]],
+        perc: [0, 6, 8, 14, 16, 22, 24, 28], len: 32 }
+    ],
+    // 早市高峰 / 锅气拉满 · 热闹琵琶竹梆江南小调（欢快但不浮躁，纯中式烟火感）
+    rush: [
+      { lead: [[0, 1, 2], [1, 1, 3], [2, 1, 4], [3, 1, 5], [4, 2, 6, 1], [6, 1, 5], [7, 1, 4], [8, 2, 5], [10, 1, 4], [11, 1, 3], [12, 2, 2], [14, 2, 3],
+               [16, 1, 4], [17, 1, 5], [18, 1, 6], [19, 1, 7], [20, 2, 6], [22, 1, 5], [23, 1, 4], [24, 2, 3], [26, 1, 2], [27, 1, 1], [28, 4, 0]],
+        bass: [[0, 0], [2, 3], [4, 0], [6, 2], [8, -1], [10, 2], [12, 0], [14, 1], [16, 0], [18, 3], [20, 2], [22, 3], [24, 1], [26, -1], [28, 0]],
+        perc: [0, 2, 3, 4, 6, 8, 10, 11, 12, 14, 16, 18, 19, 20, 22, 24, 26, 28, 30], len: 32 },
+      { lead: [[0, 2, 5], [2, 1, 6], [3, 1, 5], [4, 1, 4], [5, 1, 3], [6, 2, 4], [8, 2, 2], [10, 1, 3], [11, 1, 4], [12, 4, 5],
+               [16, 2, 6], [18, 1, 5], [19, 1, 4], [20, 2, 3, 1], [22, 2, 2], [24, 1, 1], [25, 1, 2], [26, 2, 3], [28, 4, 0]],
+        bass: [[0, 2], [4, 0], [8, -1], [12, 2], [16, 3], [20, 0], [24, -1], [28, 0]],
+        perc: [0, 2, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 21, 22, 24, 26, 28], len: 32 }
+    ],
+    // 收摊黄昏 / 街坊心事 · 温柔怀旧的箫筝合鸣
+    story: [
+      { xiao: [[0, 4, 3], [4, 2, 2], [6, 2, 1], [8, 6, 0], [16, 4, 2], [20, 2, 3], [22, 2, 4], [24, 6, 2]],
+        harp: [[0, 0], [3, 2], [6, 3], [8, 0], [11, 1], [14, 2], [16, -1], [19, 2], [22, 3], [24, 0], [28, 2]],
+        bass: [[0, 0], [8, -2], [16, -1], [24, 0]], len: 34 },
+      { xiao: [[0, 4, 4], [4, 4, 3], [8, 2, 2], [10, 2, 1], [12, 4, 0], [16, 4, 1], [20, 4, -1], [24, 8, 0]],
+        harp: [[0, 2], [4, 3], [8, 0], [12, 2], [16, -1], [20, 1], [24, 0], [28, 2]],
+        bass: [[0, 1], [8, 0], [16, -1], [24, 0]], len: 34 }
+    ],
+    // 危机暗流 · 羽调沉吟（低音中阮 + 琵琶暗涌 + 孤箫叹息）
+    tense: [
+      { xiao: [[0, 6, 3], [8, 2, 2], [10, 6, 1], [18, 6, 0]],
+        harp: [[0, 0], [2, 0], [4, 2], [6, 1], [8, 0], [10, 0], [12, 3], [14, 2], [16, 0], [18, 0], [20, 1], [22, 0]],
+        bass: [[0, 0], [8, -1], [16, 0]], len: 28 }
+    ]
+  };
   var LEIT = [[0, 2, 2], [2, 1, 3], [3, 1, 4], [4, 2, 3], [6, 2, 2], [8, 2, 4], [10, 1, 5], [11, 1, 4], [12, 2, 3], [14, 2, 2], [16, 2, 1], [18, 2, -1], [20, 8, 0]];
   var LEIT_BASS = [[0, 0], [8, -1], [16, 1], [20, 0]];
-  var LEIT_BAR = [{ s: 0, l: 2, d: 2 }, { s: 2, l: 1, d: 3 }, { s: 3, l: 1, d: 4 }, { s: 4, l: 2, d: 3 }, { s: 6, l: 2, d: 2 }];
+  function genCN(key, root, sc, leadInst, usePerc, vel) {
+    var pool = CN_THEMES[key] || CN_THEMES.lull, ph = pool[mem.k % pool.length], out = [], i, n, m, br = root - 12;
+    mem.k++;
+    if (ph.lead) {
+      for (i = 0; i < ph.lead.length; i++) {
+        n = ph.lead[i]; m = deg(root, sc, n[2]);
+        out.push({ s: n[0], inst: leadInst || 'guzheng', m: m, v: (vel || 0.62) * (n[0] % 4 === 0 ? 1.06 : 0.92), l: n[1] * 1.15, o: (mr() - 0.5) * 0.016, pan: -0.18, bend: n[3] ? deg(root, sc, n[2] - 1) : 0 });
+      }
+    }
+    if (ph.xiao) {
+      for (i = 0; i < ph.xiao.length; i++) {
+        n = ph.xiao[i]; m = deg(root, sc, n[2]);
+        out.push(N(n[0], 'xiao', m, (vel || 0.56) * 0.88, n[1] * 1.08, 0.16));
+      }
+    }
+    if (ph.harp) {
+      for (i = 0; i < ph.harp.length; i++) {
+        n = ph.harp[i]; m = deg(root - 12, sc, n[1] + 5);
+        out.push(N(n[0], 'guzheng', m, (vel || 0.54) * 0.62, 3.2, -0.25 + (i % 3) * 0.22));
+      }
+    }
+    if (ph.bass) {
+      for (i = 0; i < ph.bass.length; i++) {
+        n = ph.bass[i]; m = deg(br - 12, sc, n[1] + 5);
+        out.push(N(n[0], 'ruan', m, (vel || 0.55) * 0.78, 4.5, 0.05));
+      }
+    }
+    if (usePerc && ph.perc) {
+      for (i = 0; i < ph.perc.length; i++) {
+        out.push(N(ph.perc[i], 'bangzi', i % 2 === 0 ? 79 : 84, (i % 4 === 0 ? 0.42 : 0.26), 0.5, i % 2 === 0 ? 0.34 : -0.34));
+      }
+    }
+    return { len: ph.len, ev: out };
+  }
   var M = {
-    dawn: { bpm: 54, root: 74, sc: GONG, lead: 'glock', lo: 0, hi: 7, cells: SPARSE, dens: 0.8, vel: 0.5, form: ['A', '-', 'R', '-', '-'], bass: 0.35, hum: 0.02, lead_in: 0.8, leit: [{ s: 0, l: 2, d: 2 }, { s: 2, l: 2, d: 3 }, { s: 4, l: 4, d: 4 }] },
-    open: { bpm: 92, once: true, gen: function () { return genLeit(false); } },
-    rush: { bpm: 100, root: 74, sc: GONG, lead: 'kalimba', lo: -1, hi: 7, cells: BUSY, dens: 0.9, vel: 0.6, form: ['A', 'A2', 'B', 'C'], bass: 'walk', pulse: true, bright: true, hum: 0.01, leit: LEIT_BAR },
-    lull: { bpm: 76, root: 74, sc: GONG, lead: 'kalimba', lo: -2, hi: 5, cells: MID, dens: 0.8, vel: 0.5, form: ['A', '-', 'R', '-'], bass: 'bar', hum: 0.014, leit: LEIT_BAR },
-    close: { bpm: 66, root: 74, sc: GONG, lead: 'kalimba', lo: -1, hi: 8, cells: MID, dens: 0.85, vel: 0.46, form: ['A', 'B', 'C', '-', '-'], bass: 'bar', dir: -1, start: [5, 6, 7], hum: 0.016 },
-    night: { bpm: 44, lead_in: 1.5, gen: genNight },
-    story: { bpm: 60, root: 69, sc: ZHI, lead: 'kalimba', lo: -1, hi: 5, cells: HES, dens: 1, vel: 0.4, form: ['A', '-', 'R', '-', '-'], bass: 0.25, rep: true, hum: 0.03, lead_in: 0.6 },
-    tense: { bpm: 58, root: 59, sc: YU, lead: 'kalimba', lo: 0, hi: 5, cells: SPARSE, dens: 0.9, vel: 0.44, form: ['A', '-', 'A2', '-', 'B', '-', '-'], bass: 'drone', lean: true, hum: 0.012, lead_in: 0.6 },
-    ending: { bpm: 60, once: true, lead_in: 0.6, gen: function () { return genLeit(true); } }
+    dawn: { bpm: 60, lead_in: 0.4, gen: function () { return genCN('dawn', 74, GONG, 'guzheng', false, 0.58); } },
+    open: { bpm: 84, once: true, gen: function () { return genLeit(false); } },
+    rush: { bpm: 108, lead_in: 0.2, gen: function () { return genCN('rush', 74, ZHI, 'pipa', true, 0.64); } },
+    lull: { bpm: 78, lead_in: 0.3, gen: function () { return genCN('lull', 74, GONG, 'guzheng', true, 0.56); } },
+    close: { bpm: 62, lead_in: 0.5, gen: function () { return genCN('story', 69, ZHI, 'guzheng', false, 0.52); } },
+    night: { bpm: 48, lead_in: 0.8, gen: genNight },
+    story: { bpm: 64, lead_in: 0.4, gen: function () { return genCN('story', 74, GONG, 'guzheng', false, 0.50); } },
+    tense: { bpm: 62, lead_in: 0.4, gen: function () { return genCN('tense', 62, YU, 'pipa', false, 0.54); } },
+    ending: { bpm: 62, lead_in: 0.5, gen: function () { return genLeit(true); } },
+    ending_bad: { bpm: 50, lead_in: 0.6, gen: genNight },
+    ending_farewell: { bpm: 58, lead_in: 0.5, gen: function () { return genCN('dawn', 74, GONG, 'guzheng', false, 0.54); } }
   };
+  // 默认启用更贴合江南小馆氛围的原创丝竹国风引擎；保留 MP3 管线开关以便后续随时接定制国风实录
+  var USE_MP3 = false;
+  var TRACK_OF = { dawn: 'bgm_dawn', open: 'bgm_intro', rush: 'bgm_rush', lull: 'bgm_dawn', close: 'bgm_night', night: 'bgm_night', story: 'bgm_memory', tense: 'bgm_tense', ending: 'bgm_good', ending_bad: 'bgm_bad', ending_farewell: 'bgm_memory' };
+  var bgm = { want: null, cur: null, bufs: {}, loading: {}, failed: {}, recent: [] };
+  function loopEnd(buf) {
+    if (buf.__end) return buf.__end;
+    var d = buf.getChannelData(0), sr = buf.sampleRate, w = Math.floor(sr / 4), n = Math.floor(d.length / w), rms = [], i, j;
+    for (i = 0; i < n; i++) { var acc = 0; for (j = i * w; j < (i + 1) * w; j += 8) acc += d[j] * d[j]; rms.push(Math.sqrt(acc / Math.max(1, w / 8))); }
+    var sorted = rms.slice().sort(function (a, b) { return a - b; }), med = sorted[Math.floor(sorted.length / 2)] || 0, k = n - 1;
+    while (k > n * 0.6 && rms[k] < med * 0.5) k--;
+    buf.__end = Math.max(10, (k + 1) * w / sr);
+    return buf.__end;
+  }
+  function stopTrack(fade) {
+    if (!bgm.cur) return;
+    var old = bgm.cur; bgm.cur = null;
+    if (old.timer) clearTimeout(old.timer);
+    if (ctx && old.g) {
+      var now = ctx.currentTime;
+      try { old.g.gain.cancelScheduledValues(now); old.g.gain.setValueAtTime(old.g.gain.value, now); old.g.gain.setTargetAtTime(0, now, fade || 0.35); } catch (e) {}
+    }
+    setTimeout(function () { try { old.s.stop(); } catch (e) {} try { old.s.disconnect(); old.g.disconnect(); } catch (e2) {} }, ((fade || 0.35) * 4 + 0.3) * 1000);
+  }
+  function playLoop(name, fadeIn) {
+    var buf = bgm.bufs[name]; if (!ctx || !buf || !bus.bgm) return null;
+    var now = ctx.currentTime, XF = 2.5;
+    var s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buf; g.gain.value = 0; g.gain.setTargetAtTime(1, now, fadeIn || 0.4);
+    s.connect(g); g.connect(bus.bgm); s.start();
+    var cur = { name: name, s: s, g: g }, end = loopEnd(buf);
+    cur.timer = setTimeout(function () {
+      if (bgm.cur !== cur || !bgm.bufs[name] || !ctx) return;
+      var t = ctx.currentTime;
+      try { cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(cur.g.gain.value, t); cur.g.gain.linearRampToValueAtTime(0, t + XF); } catch (e) {}
+      setTimeout(function () { try { cur.s.stop(); } catch (e) {} try { cur.s.disconnect(); cur.g.disconnect(); } catch (e2) {} }, (XF + 0.5) * 1000);
+      bgm.cur = playLoop(name, XF / 3);
+    }, Math.max(1, end - XF) * 1000);
+    return cur;
+  }
+  function startTrack() {
+    if (!USE_MP3) { stopTrack(0.2); return; }
+    var name = bgm.want;
+    if (!name) { stopTrack(0.35); return; }
+    if (!ctx || paused || (ctx.state && ctx.state !== 'running') || bgm.failed[name]) return;
+    if (bgm.cur && bgm.cur.name === name) return;
+    if (!bgm.bufs[name]) {
+      if (bgm.loading[name] || !Au.P || !Au.P.loadBytes) return;
+      bgm.loading[name] = true;
+      Au.P.loadBytes('assets/runtime/audio/' + name + '.mp3', function (err, data) {
+        bgm.loading[name] = false;
+        if (err || !data || !ctx) { bgm.failed[name] = true; return; }
+        var done = function (buf) { bgm.bufs[name] = buf; if (bgm.want === name) startTrack(); };
+        var fail = function () { bgm.failed[name] = true; };
+        try { var pr = ctx.decodeAudioData(data, done, fail); if (pr && pr.then) pr.then(done, fail); } catch (e) { fail(); }
+      });
+      return;
+    }
+    stopTrack(0.4);
+    bgm.cur = playLoop(name, 0.45);
+    bgm.recent = bgm.recent.filter(function (n) { return n !== name; }); bgm.recent.unshift(name);
+    bgm.recent.slice(2).forEach(function (n) { delete bgm.bufs[n]; bgm.loading[n] = false; });
+    bgm.recent = bgm.recent.slice(0, 2);
+  }
   var seq = { mood: null, ev: [], i: 0, t0: 0, sd: 0.3, len: 0, done: false, sections: 0, notes: 0 }, mem = { k: 0 }, seed = 20261029, humz = 0.01;
   function mr() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function pick(a) { return a[Math.floor(mr() * a.length)]; }
@@ -737,22 +945,24 @@ BSX.define('game/audio', function (require) {
     return { len: form.length * 8, ev: out };
   }
   function genLeit(slow) {
-    var out = [], i, n, m, ch = [62, 69, 78];
+    var out = [], i, n, m;
     for (i = 0; i < LEIT.length; i++) {
       n = LEIT[i]; m = deg(74, GONG, n[2]);
-      out.push(N(n[0], 'kalimba', m, 0.6, n[1]));
-      if (slow || n[0] % 8 === 0 || n[0] === 20) out.push(N(n[0], 'glock', m + 12, slow ? 0.3 : 0.36, n[1]));
+      out.push({ s: n[0], inst: 'guzheng', m: m, v: 0.64, l: n[1] * 1.4, o: 0, pan: -0.18, bend: (i === 0 || i === 5) ? deg(74, GONG, n[2] - 1) : 0 });
+      if (slow || n[0] % 8 === 0 || n[0] === 20) out.push(N(n[0], 'xiao', m, slow ? 0.56 : 0.42, n[1] * 1.4, 0.2));
     }
-    for (i = 0; i < LEIT_BASS.length; i++) out.push(N(LEIT_BASS[i][0], 'pluck', deg(50, GONG, LEIT_BASS[i][1]), 0.5, 6));
-    if (slow) for (i = 0; i < 3; i++) out.push(N(20, 'pad', ch[i], i === 0 ? 0.6 : 0.4, 12)); // 最后一个音托住
-    return { len: slow ? 44 : 30, ev: out };
+    for (i = 0; i < LEIT_BASS.length; i++) out.push(N(LEIT_BASS[i][0], 'ruan', deg(50, GONG, LEIT_BASS[i][1]), 0.6, 7));
+    if (slow) out.push(N(20, 'guqin', 74, 0.48, 12, 0), N(22, 'guqin', 81, 0.36, 10, 0.25), N(24, 'guqin', 86, 0.32, 10, -0.25));
+    return { len: slow ? 40 : 28, ev: out };
   }
   function genNight() {
     var d, out;
-    if (!mem.cyc) { mem.cyc = pick([[0, 3, 2, 0], [0, 2, 3, 0], [3, 2, 1, 0]]); mem.i = 0; }
-    d = mem.cyc[mem.i++ % 4]; out = [N(0, 'low', deg(59, YU, d), 0.5, 7)];
-    if (mr() < 0.55) out.push(N(3 + Math.floor(mr() * 3), 'low', deg(59, YU, Math.min(d + pick([2, 3]), 4)), 0.3, 5)); // 偶尔有个回声似的答音
-    return { len: 12 + 4 * Math.floor(mr() * 3), ev: out }; // 8~14 秒一句，其余是空白
+    if (!mem.cyc) { mem.cyc = [[0, 3, 2, 0], [0, 2, 4, 3, 0], [3, 2, 1, 0]][mem.k % 3]; mem.i = 0; }
+    d = mem.cyc[mem.i++ % mem.cyc.length];
+    out = [N(0, 'guqin', deg(62, YU, d), 0.56, 7.5, -0.16), N(0, 'ruan', deg(50, YU, 0), 0.36, 6, 0.1)];
+    if (mr() < 0.72) out.push(N(3 + Math.floor(mr() * 2), 'guzheng', deg(74, YU, Math.min(d + 2, 5)), 0.38, 5.5, 0.24));
+    if (mr() < 0.45) out.push(N(6, 'xiao', deg(74, YU, d), 0.28, 5, 0.12));
+    return { len: 12 + 4 * Math.floor(mr() * 2), ev: out };
   }
   function section() {
     var s = gen(seq.mood);
@@ -761,9 +971,10 @@ BSX.define('game/audio', function (require) {
   }
   function note(e, t) {
     seq.notes++;
-    spawn('mus', bus.mus, function (v) { I[e.inst](v, t, mf(e.m), e.v, e.l * seq.sd); }, 1, 1, e.pan);
+    spawn('mus', bus.mus, function (v) { I[e.inst](v, t, mf(e.m), e.v, e.l * seq.sd, e.bend ? mf(e.bend) : 0); }, 1, 1, e.pan);
   }
   function sequencer(now) {
+    if (bgm.cur) return; // Lovart 成品配乐正在播，不叠加程序化五声
     var hz = now + 0.22, guard = 0, e, te, end;
     if (seq.mood !== scene.music) {
       seq.mood = scene.music; seq.done = false; seq.ev = []; seq.i = 0; seq.len = 0; mem = { k: 0 };
@@ -794,6 +1005,7 @@ BSX.define('game/audio', function (require) {
   Au.unlock = function () {
     var c = null, p;
     try {
+      if (Au.P && Au.P.audioSession && !Au.sessionOk) { Au.P.audioSession(); if (ctx && ctx.state === 'running') Au.sessionOk = true; }
       if (!ctx) {
         if (!Au.P || typeof Au.P.audio !== 'function' || tries > 2) return;
         try { c = Au.P.audio(); } catch (e) { c = null; }
@@ -803,11 +1015,13 @@ BSX.define('game/audio', function (require) {
         try { build(c); } catch (e2) { ctx = null; Au.ctx = null; return; }
       }
       paused = false;
-      if (ctx.state === 'suspended' && ctx.resume) { p = ctx.resume(); if (p && p['catch']) p['catch'](noop); }
+      if (ctx.state !== 'running' && ctx.resume) { p = ctx.resume(); if (p && p.then) p.then(function () { Au.sessionOk = true; startTrack(); }, noop); }
+      else startTrack();
     } catch (e3) {}
   };
+  Au.music = function (trackName) { bgm.want = trackName || null; startTrack(); };
   Au.pause = function () { paused = true; if (ctx && ctx.suspend) { try { var p = ctx.suspend(); if (p && p['catch']) p['catch'](noop); } catch (e) {} } };
-  Au.resume = function () { paused = false; if (ctx && ctx.resume) { try { var p = ctx.resume(); if (p && p['catch']) p['catch'](noop); } catch (e) {} } };
+  Au.resume = function () { paused = false; if (ctx && ctx.resume) { try { var p = ctx.resume(); if (p && p.then) p.then(startTrack, noop); } catch (e) {} } };
   Au.setDuck = function (on) { duck = !!on; if (ctx) { try { mix(ctx.currentTime, false); } catch (e) {} } };
   Au.play = function (name, opts) {
     try {
@@ -831,7 +1045,7 @@ BSX.define('game/audio', function (require) {
     if (o.rain !== undefined) scene.rain = clamp(num(o.rain, 0), 0, 1);
     if (o.crowd !== undefined) scene.crowd = clamp(num(o.crowd, 0), 0, 1);
     if (o.dawn !== undefined) scene.dawn = clamp(num(o.dawn, 0), 0, 1);
-    if (o.music !== undefined) scene.music = has(M, o.music) ? o.music : null;
+    if (o.music !== undefined) { scene.music = has(M, o.music) ? o.music : null; bgm.want = scene.music ? (TRACK_OF[scene.music] || null) : null; startTrack(); }
     targets();
   };
   // 旧接口兼容：setAmbience('morning'|'noon'|'rain'|'dusk'|'night'|'story', 是否下雨)

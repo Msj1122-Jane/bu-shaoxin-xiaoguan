@@ -143,17 +143,17 @@ BSX.define('game/director', function (require) {
     else if (id === 'cash') { ['#d86a5a', '#c85a4a', '#e07a6a'].forEach(function (col, i) { ctx.fillStyle = col; ctx.fillRect(-36 + i * 4, -6 - i * 5, 72, 22); ctx.strokeStyle = '#7a2a20'; ctx.lineWidth = 1.5; ctx.strokeRect(-36 + i * 4, -6 - i * 5, 72, 22); }); }
     else paper(60, 70, '#fbf5e4', 5);
     ctx.restore();
-    if (p.label) U.text(ctx, p.label, x, y + 50, { size: 16, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(60,36,16,.85)' });
+    if (p.label) U.text(ctx, p.label, x, y + 46, { size: 16, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(60,36,16,.85)' });
   }
   P.drawProps = function (ctx) {
     var n = this.props.length, t = this.t;
-    this.props.forEach(function (p, i) { drawProp(ctx, p, 640 + (i - (n - 1) / 2) * 150, 492, t); });
+    this.props.forEach(function (p, i) { drawProp(ctx, p, 640 + (i - (n - 1) / 2) * 150, 472, t); });
   };
   P.drawSpeech = function (ctx) {
     var c = this.cur, self = this; if (!c) return;
     if (c.type === 'say') {
       var text = c.text.slice(0, Math.floor(c.n)), who = c.who, done = c.n >= c.text.length;
-      var k = Math.min(1, c.t * 6), px = 150, pw = 980, ph = 158, py = 548 + (1 - Fx.ease.out3(k)) * 14;
+      var k = Math.min(1, c.t * 6), px = 164, pw = 952, ph = 158, py = 536 + (1 - Fx.ease.out3(k)) * 14;
       // 下沿压暗，让字和人都立得住
       var gg = ctx.createLinearGradient(0, 470, 0, 720); gg.addColorStop(0, 'rgba(18,12,8,0)'); gg.addColorStop(1, 'rgba(18,12,8,.62)'); ctx.fillStyle = gg; ctx.fillRect(0, 470, 1280, 250);
       if (who === 'n') {
@@ -183,8 +183,8 @@ BSX.define('game/director', function (require) {
       ctx.font = U.font(21, 'bold', true); var nw = ctx.measureText(name).width + 30, nx = side ? px + pw - fw - 30 - nw : px + fw + 34;
       ctx.fillStyle = z ? '#2f6f66' : '#b8432f'; U.rr(ctx, nx, py - 18, nw, 34, 7); ctx.fill();
       U.text(ctx, name, nx + nw / 2, py + 6, { size: 21, bold: true, kai: true, align: 'center', color: '#fff6e0' });
-      var ls = U.wrap(ctx, c.text, tw, 28, 'bold', true), ly = py + (ls.length > 2 ? 44 : ls.length > 1 ? 62 : 84);
-      U.wrap(ctx, text, tw, 28, 'bold', true).forEach(function (l, i) { U.text(ctx, l, tx, ly + i * 40, { size: 28, bold: true, kai: true, color: '#33241a' }); });
+      var ls = U.wrap(ctx, c.text, tw, 27, 'bold', true), ly = py + (ls.length > 2 ? 48 : ls.length > 1 ? 66 : 86);
+      U.wrap(ctx, text, tw, 27, 'bold', true).forEach(function (l, i) { U.text(ctx, l, tx, ly + i * 38, { size: 27, bold: true, kai: true, color: '#33241a' }); });
       if (done) U.text(ctx, '▾', side ? px + pw - fw - 44 : px + pw - 34, py + ph - 18 + Math.sin(self.t * 5) * 2, { size: 18, color: z ? '#2f6f66' : '#7d5a35', align: 'center' });
     } else if (c.type === 'choice') {
       var n = c.opts.length, cw = Math.min(340, (1180 - (n - 1) * 20) / n), x0 = 640 - (n * cw + (n - 1) * 20) / 2, k = Fx.ease.out3(Math.min(1, c.t * 3));
@@ -200,14 +200,21 @@ BSX.define('game/director', function (require) {
         ctx.restore();
       });
     } else if (c.type === 'do') {
-      var cx = 640, cy = 588, pulse = 1 + Math.sin(this.t * 5) * 0.05;
-      ctx.save(); ctx.translate(cx, cy); ctx.scale(pulse, pulse);
-      ctx.fillStyle = 'rgba(24,18,12,.6)'; ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#fbeed0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 46, 0, 7); ctx.stroke();
-      ctx.fillStyle = '#fbeed0'; ctx.beginPath(); ctx.arc(0, 0, c.kind === 'hold' ? 16 + c.p * 18 : 18, 0, 7); ctx.fill();
+      var cx = 640, cy = 580, pulse = 1 + Math.sin(this.t * 5) * 0.05, isShut = /卷帘门/.test(c.label);
+      ctx.save(); ctx.translate(cx, cy);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; Shop.glow(ctx, 0, 0, 76, '255,214,132', (0.24 + Math.sin(this.t * 4) * 0.08).toFixed(2)); ctx.restore();
+      ctx.scale(pulse, pulse);
+      ctx.fillStyle = 'rgba(24,18,12,.72)'; ctx.beginPath(); ctx.arc(0, 0, 48, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#fbeed0'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 48, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#e8b54a'; ctx.beginPath(); ctx.arc(0, 0, c.kind === 'hold' ? 18 + c.p * 20 : 20, 0, 7); ctx.fill();
+      if (isShut) {
+        var dir = /拉下/.test(c.label) ? 1 : -1;
+        ctx.strokeStyle = '#3b2a1a'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(-10, dir * -3); ctx.lineTo(0, dir * 8); ctx.lineTo(10, dir * -3); ctx.stroke();
+      }
       ctx.restore();
-      if (c.kind === 'hold') U.ring(ctx, cx, cy, 56, c.p, '#ffe28a', 7);
-      U.text(ctx, c.label, cx, cy + 96, { size: 24, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(40,24,10,.9)' });
+      if (c.kind === 'hold') U.ring(ctx, cx, cy, 58, c.p, '#ffe28a', 7);
+      U.text(ctx, c.label, cx, cy + 92, { size: 24, bold: true, align: 'center', color: '#fff8e8', stroke: 'rgba(30,18,8,.92)', strokeW: 5 });
     }
   };
   P.describe = function () { var c = this.cur; return { scene: this.scene.id, cur: c ? (c.type === 'say' ? { type: 'say', who: c.who, text: c.text } : c.type === 'choice' ? { type: 'choice', opts: c.opts.map(function (o) { return { label: o.c.label, ok: o.ok }; }) } : { type: c.type, kind: c.kind, label: c.label }) : null, done: this.done }; };

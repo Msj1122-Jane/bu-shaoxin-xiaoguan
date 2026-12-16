@@ -130,46 +130,75 @@ BSX.define('game/shop', function (require) {
     ctx.restore();
     if (o.warm !== false) { ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = o.tint || 'rgb(255,236,210)'; ctx.fillRect(0, 0, 1280, 720); ctx.restore(); }
   };
-  // 台面：木板拼的长台，边上一道包铜的沿，板缝、木纹、油渍、刀痕。画一次缓存起来。
-  var counterCache = null;
-  function buildCounter() {
-    var y0 = COUNTER_Y, H = 720 - y0, c = A.P.createCanvas(1280, H + 14), g = c.getContext('2d'), i, j;
+  // 台面：带瓷砖防溅边、拉丝不锈钢嵌条、实木包铜台板与灶台承托暗影的早餐档口操作台。画一次缓存起来。
+  var counterCache = {};
+  function buildCounter(y0) {
+    var H = 720 - y0, c = A.P.createCanvas(1280, H + 14), g = c.getContext('2d'), i, j, isService = y0 <= 425;
     function rnd(n) { var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
-    // 底色：上浅下深
-    var gr = g.createLinearGradient(0, 14, 0, H + 14); gr.addColorStop(0, '#c8884c'); gr.addColorStop(0.18, '#b8783e'); gr.addColorStop(1, '#7c4a22'); g.fillStyle = gr; g.fillRect(0, 14, 1280, H);
-    // 木板：每块宽度不一，颜色略有差别
+    // 底色：暖木操作台面，上亮下沉
+    var gr = g.createLinearGradient(0, 14, 0, H + 14);
+    gr.addColorStop(0, isService ? '#c2854b' : '#c8884c');
+    gr.addColorStop(0.22, isService ? '#9f6532' : '#b8783e');
+    gr.addColorStop(1, isService ? '#583216' : '#7c4a22');
+    g.fillStyle = gr; g.fillRect(0, 14, 1280, H);
+    // 木板拼缝与木纹
     var x = 0, k = 0;
     while (x < 1280) {
-      var w = 150 + Math.floor(rnd(k + 1) * 130), tone = (rnd(k + 7) - 0.5) * 0.16;
-      g.fillStyle = tone > 0 ? 'rgba(255,220,170,' + tone.toFixed(3) + ')' : 'rgba(60,30,10,' + (-tone).toFixed(3) + ')'; g.fillRect(x, 14, w, H);
-      // 木纹
-      g.strokeStyle = 'rgba(90,48,16,.16)'; g.lineWidth = 1.4;
+      var w = 150 + Math.floor(rnd(k + 1) * 130), tone = (rnd(k + 7) - 0.5) * 0.14;
+      g.fillStyle = tone > 0 ? 'rgba(255,220,170,' + tone.toFixed(3) + ')' : 'rgba(50,24,8,' + (-tone).toFixed(3) + ')'; g.fillRect(x, 14, w, H);
+      g.strokeStyle = 'rgba(80,42,14,.16)'; g.lineWidth = 1.4;
       for (j = 0; j < 7; j++) { var yy = 30 + rnd(k * 13 + j) * (H - 20); g.beginPath(); g.moveTo(x + 4, yy); g.bezierCurveTo(x + w * 0.3, yy + 4 * Math.sin(j + k), x + w * 0.7, yy - 4 * Math.cos(j), x + w - 4, yy + 2); g.stroke(); }
-      // 木节
-      if (rnd(k + 3) > 0.55) { var kx = x + 20 + rnd(k + 5) * (w - 40), ky = 60 + rnd(k + 9) * (H - 90); g.fillStyle = 'rgba(80,40,14,.28)'; g.beginPath(); g.ellipse(kx, ky, 9, 4, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(80,40,14,.18)'; g.beginPath(); g.ellipse(kx, ky, 16, 7, 0, 0, 7); g.stroke(); }
-      // 板缝
-      g.fillStyle = 'rgba(50,24,8,.5)'; g.fillRect(x + w - 2, 14, 2, H); g.fillStyle = 'rgba(255,220,170,.12)'; g.fillRect(x + w, 14, 1.5, H);
+      if (rnd(k + 3) > 0.55) { var kx = x + 20 + rnd(k + 5) * (w - 40), ky = 70 + rnd(k + 9) * (H - 100); g.fillStyle = 'rgba(70,34,12,.25)'; g.beginPath(); g.ellipse(kx, ky, 9, 4, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(70,34,12,.16)'; g.beginPath(); g.ellipse(kx, ky, 16, 7, 0, 0, 7); g.stroke(); }
+      g.fillStyle = 'rgba(42,20,6,.48)'; g.fillRect(x + w - 2, 14, 2, H); g.fillStyle = 'rgba(255,220,170,.12)'; g.fillRect(x + w, 14, 1.5, H);
       x += w; k++;
     }
-    // 油渍和刀痕
-    for (i = 0; i < 9; i++) { var ox = rnd(i + 40) * 1280, oy = 40 + rnd(i + 60) * (H - 60); var rg = g.createRadialGradient(ox, oy, 2, ox, oy, 24 + rnd(i) * 20); rg.addColorStop(0, 'rgba(70,36,10,.18)'); rg.addColorStop(1, 'rgba(70,36,10,0)'); g.fillStyle = rg; g.beginPath(); g.ellipse(ox, oy, 46, 22, 0, 0, 7); g.fill(); }
-    g.strokeStyle = 'rgba(255,230,190,.14)'; g.lineWidth = 1;
-    for (i = 0; i < 14; i++) { var cx = rnd(i + 90) * 1280, cy = 30 + rnd(i + 120) * (H - 40), a = rnd(i + 150) * 0.8 - 0.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26); g.stroke(); }
+    if (isService) {
+      // 早市操作区：内嵌一层复古青白小瓷砖防水台垫 + 拉丝不锈钢包边，告别光秃秃的纯色木板
+      var padX = 8, padY = 20, padW = 1054, padH = H - 14;
+      g.fillStyle = 'rgba(28,14,4,.36)'; g.fillRect(padX - 2, padY - 2, padW + 4, padH + 4);
+      var tg = g.createLinearGradient(0, padY, 0, padY + padH);
+      tg.addColorStop(0, '#4d463e'); tg.addColorStop(0.18, '#3f3a34'); tg.addColorStop(1, '#2b2723');
+      g.fillStyle = tg; g.fillRect(padX, padY, padW, padH);
+      // 细格瓷砖纹理
+      g.strokeStyle = 'rgba(255,244,224,.06)'; g.lineWidth = 1;
+      for (var tx = padX + 44; tx < padX + padW; tx += 44) { g.beginPath(); g.moveTo(tx, padY); g.lineTo(tx, padY + padH); g.stroke(); }
+      for (var ty = padY + 42; ty < padY + padH; ty += 42) { g.beginPath(); g.moveTo(padX, ty); g.lineTo(padX + padW, ty); g.stroke(); }
+      // 顶部一条拉丝不锈钢防油条（用来放生坯盘和调料罐，层次分明）
+      var sg = g.createLinearGradient(0, padY, 0, padY + 64);
+      sg.addColorStop(0, '#c8c3b6'); sg.addColorStop(0.18, '#a6a092'); sg.addColorStop(0.85, '#7e786c'); sg.addColorStop(1, '#585248');
+      g.fillStyle = sg; g.fillRect(padX, padY, padW, 64);
+      g.fillStyle = 'rgba(255,255,255,.28)'; g.fillRect(padX, padY + 2, padW, 3);
+      g.fillStyle = 'rgba(30,20,10,.45)'; g.fillRect(padX, padY + 62, padW, 3);
+      for (i = 0; i < 6; i++) { g.strokeStyle = 'rgba(255,250,240,.08)'; g.lineWidth = 1; g.beginPath(); g.moveTo(padX + 10, padY + 12 + i * 9); g.lineTo(padX + padW - 10, padY + 12 + i * 9); g.stroke(); }
+      // 不锈钢框铆钉
+      for (i = padX + 24; i < padX + padW; i += 128) { g.fillStyle = '#4e4840'; g.beginPath(); g.arc(i, padY + 8, 2.2, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(i - 1, padY + 6.5, 1.2, 1.2); }
+    } else {
+      // 剧情台面保留油渍与刀痕烟火气
+      for (i = 0; i < 9; i++) { var ox = rnd(i + 40) * 1280, oy = 40 + rnd(i + 60) * (H - 60); var rg = g.createRadialGradient(ox, oy, 2, ox, oy, 24 + rnd(i) * 20); rg.addColorStop(0, 'rgba(70,36,10,.18)'); rg.addColorStop(1, 'rgba(70,36,10,0)'); g.fillStyle = rg; g.beginPath(); g.ellipse(ox, oy, 46, 22, 0, 0, 7); g.fill(); }
+      g.strokeStyle = 'rgba(255,230,190,.14)'; g.lineWidth = 1;
+      for (i = 0; i < 14; i++) { var cx = rnd(i + 90) * 1280, cy = 30 + rnd(i + 120) * (H - 40), a = rnd(i + 150) * 0.8 - 0.4; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26); g.stroke(); }
+    }
     // 前沿：包了一道铜皮的圆边
-    var lip = g.createLinearGradient(0, 0, 0, 16); lip.addColorStop(0, '#e9b877'); lip.addColorStop(0.45, '#d09858'); lip.addColorStop(1, '#8a5428'); g.fillStyle = lip; g.fillRect(0, 2, 1280, 14);
-    g.fillStyle = 'rgba(255,240,200,.55)'; g.fillRect(0, 3, 1280, 2);
-    g.fillStyle = '#6a3e1c'; g.fillRect(0, 15, 1280, 3);
-    for (i = 40; i < 1280; i += 160) { g.fillStyle = '#5a3216'; g.beginPath(); g.arc(i, 9, 2.4, 0, 7); g.fill(); g.fillStyle = 'rgba(255,230,180,.6)'; g.fillRect(i - 1, 7, 1, 1); }
-    // 台面靠里一侧的阴影（灶台底座落在这里）
-    var sh = g.createLinearGradient(0, 18, 0, 70); sh.addColorStop(0, 'rgba(40,18,4,.35)'); sh.addColorStop(1, 'rgba(40,18,4,0)'); g.fillStyle = sh; g.fillRect(0, 18, 1280, 52);
+    var lip = g.createLinearGradient(0, 0, 0, 16); lip.addColorStop(0, '#f0c482'); lip.addColorStop(0.45, '#d09652'); lip.addColorStop(1, '#7a481e'); g.fillStyle = lip; g.fillRect(0, 2, 1280, 14);
+    g.fillStyle = 'rgba(255,244,210,.62)'; g.fillRect(0, 3, 1280, 2);
+    g.fillStyle = '#5a3214'; g.fillRect(0, 15, 1280, 3);
+    for (i = 40; i < 1280; i += 160) { g.fillStyle = '#4e2a10'; g.beginPath(); g.arc(i, 9, 2.4, 0, 7); g.fill(); g.fillStyle = 'rgba(255,235,190,.65)'; g.fillRect(i - 1, 7, 1, 1); }
+    var sh = g.createLinearGradient(0, 18, 0, 62); sh.addColorStop(0, 'rgba(30,14,4,.36)'); sh.addColorStop(1, 'rgba(30,14,4,0)'); g.fillStyle = sh; g.fillRect(0, 18, 1280, 44);
     return c;
   }
-  Shop.drawCounter = function (ctx) {
-    var y = COUNTER_Y;
+  Shop.drawCounter = function (ctx, yOpt) {
+    var y = yOpt != null ? yOpt : COUNTER_Y;
     ctx.fillStyle = 'rgba(40,22,8,.32)'; ctx.fillRect(0, y - 12, 1280, 14);
-    if (!counterCache && A.P && A.P.createCanvas) counterCache = buildCounter();
-    if (counterCache) ctx.drawImage(counterCache, 0, y - 14);
-    else { ctx.fillStyle = '#b9793f'; ctx.fillRect(0, y, 1280, 720 - y); }
+    var cnImg = y <= 425 ? A.img('counter_cn') : null;
+    if (cnImg) {
+      ctx.save(); ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(cnImg, 0, y - 14, 1280, 720 - y + 14);
+      ctx.imageSmoothingEnabled = true; ctx.restore();
+    } else {
+      if (!counterCache[y] && A.P && A.P.createCanvas) counterCache[y] = buildCounter(y);
+      if (counterCache[y]) ctx.drawImage(counterCache[y], 0, y - 14);
+      else { ctx.fillStyle = '#b9793f'; ctx.fillRect(0, y, 1280, 720 - y); }
+    }
     // 头顶那盏灯落在台面上的一圈暖光
     if (!Shop.lowFx) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; var f = 0.06 + Math.sin(Shop.t * 1.7) * 0.008; glow(ctx, 640, y + 70, 520, '255,200,130', f.toFixed(3)); ctx.restore(); }
   };

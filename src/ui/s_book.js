@@ -26,13 +26,13 @@ BSX.define('ui/s_book', function (require) {
   P.draw = function (ctx) {
     var app = this.app, self = this, k = Fx.ease.out3(Math.min(1, this.t * 5));
     K.dim(ctx, 0.6 * k); U.hit('book_bg', 0, 0, 1280, 720, { label: '遮罩', minSize: 0 });
-    var x = 110, y = 60 + (1 - k) * 30, w = 1060, h = 610;
+    var x = 110, y = 76 + (1 - k) * 30, w = 1060, h = 602;
     ctx.save(); ctx.globalAlpha = k;
     ctx.fillStyle = 'rgba(20,12,6,.45)'; U.rr(ctx, x - 4, y + 10, w + 16, h + 4, 10); ctx.fill();
     ctx.fillStyle = '#8a5a2c'; U.rr(ctx, x - 10, y - 8, w + 20, h + 16, 12); ctx.fill(); ctx.strokeStyle = '#5a3418'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#fbf5e4'; U.rr(ctx, x, y, w, h, 6); ctx.fill();
-    TABS.forEach(function (name, i) { K.tag(ctx, 'tab' + i, x + 24 + i * 138, y - 34, 128, 46, name, { kind: self.tab === i ? 'paper' : 'wood', size: 20, onTap: function () { self.tab = i; self.page = -1; Au.play('page'); } }); });
-    K.iconBtn(ctx, 'book_close', x + w - 60, y - 34, 46, 'close', function () { app.closeOverlay(); }, { label: '合上' });
+    TABS.forEach(function (name, i) { K.tag(ctx, 'tab' + i, x + 24 + i * 144, y - 40, 134, 48, name, { kind: self.tab === i ? 'paper' : 'wood', size: 20, onTap: function () { self.tab = i; self.page = -1; Au.play('page'); } }); });
+    K.iconBtn(ctx, 'book_close', x + w - 58, y - 40, 46, 'close', function () { app.closeOverlay(); }, { label: '合上' });
     ctx.fillStyle = '#fbf5e4'; ctx.fillRect(x + 4, y + 2, w - 8, 14);
     [this.drawPeople, this.drawDishes, this.drawKept, this.drawLog][this.tab].call(this, ctx, x + 30, y + 30, w - 60, h - 56);
     ctx.restore();

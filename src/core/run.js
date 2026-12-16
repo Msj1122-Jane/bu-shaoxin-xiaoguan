@@ -21,7 +21,7 @@ BSX.define('core/run', function (require) {
       oil: { age: 0, bulk: false },
       unlocked: {}, upg: {}, helper: false,
       reg: {}, seen: {}, flags: {}, later: [], credit: {}, mementos: [], log: [], hist: [],
-      stats: { cooked: {}, sold: {}, st: {}, served: 0, delighted: 0, fine: 0, meh: 0, walked: 0, balked: 0, slipDays: 0, freshDays: 0, oilDays: 0, oldOilDays: 0, priceDays: [0, 0, 0], matDays: [0, 0, 0], chats: 0, remembered: 0, wasted: 0, given: 0, tips: 0, qSum: 0, qN: 0, bestDay: 0, oilChanges: 0, returned: 0, kept: 0 },
+      stats: { cooked: {}, sold: {}, st: {}, served: 0, delighted: 0, fine: 0, meh: 0, walked: 0, balked: 0, slipDays: 0, freshDays: 0, oilDays: 0, oldOilDays: 0, priceDays: [0, 0, 0], matDays: [0, 0, 0], chats: 0, remembered: 0, wasted: 0, given: 0, tips: 0, qSum: 0, qN: 0, bestDay: 0, oilChanges: 0, returned: 0, kept: 0, genUsed: 0, powderUsed: 0, bestStreak: 0 },
       deposit: C.deposit, depositPaid: false, crisis: null, negDays: 0, rescueUsed: false, owe: 0,
       today: null, ending: null, early: null
     };
@@ -207,12 +207,12 @@ BSX.define('core/run', function (require) {
   function walkCount(s, h) {
     var p = s.plan, t = s.today;
     if (s.day === 1) return 4;
-    var pf = C.priceFlow[p.price]; if (p.price === 2 && p.mat === 2) pf = 0.95;
+    var pf = C.priceFlow[p.price]; if (p.price === 2 && p.mat === 2) pf = 0.89;
     var n = C.baseFlow(s.day) * C.repFlow(s.rep) * pf * C.weatherFlow[t.weather] * t.flow * R.range(h, 0.93, 1.07);
     if (t.weather === 'rain' && s.upg.awning) n *= 1.1;
     n *= [0.88, 1, 1.12][s.pace == null ? 1 : s.pace];
     if (s.flags.up5 && s.rep < 65) n *= 0.8;   // 口碑不够，街坊不认这五毛
-    if (s.burn >= 70) n *= 0.86;
+    if (s.burn >= 70) n *= 0.9;
     if (p.post) n *= s.today.oilAge >= 3 ? 0.9 : (s.stats.slipDays >= 3 ? 1.07 : 1.02);
     if (s.heirloom === 'H_MUG') n += 2;
     return Math.max(3, Math.round(n));
@@ -247,9 +247,10 @@ BSX.define('core/run', function (require) {
     var h = { rng: R.hashSeed((s.seed ^ Math.imul(s.day, 7919)) >>> 0) }, t = s.today;
     var len = C.shiftLen(s.day) * t.shift, arrivals = [], i;
     var n = walkCount(s, h), archIds = Object.keys(Cast.archetypes);
-    var centers = [0.19, 0.52, 0.83], wts = [0.3, 0.44, 0.26];
+    var centers = [0.18, 0.5, 0.82], wts = [0.28, 0.48, 0.24];
     for (i = 0; i < n; i++) {
-      var u = R.rand(h), c = u < wts[0] ? 0 : u < wts[0] + wts[1] ? 1 : 2, f = clamp(centers[c] + (R.rand(h) + R.rand(h) + R.rand(h) - 1.5) * 0.14, 0.03, 0.97);
+      var u = R.rand(h), c = u < wts[0] ? 0 : u < wts[0] + wts[1] ? 1 : 2, spread = c === 1 ? 0.105 : 0.135;
+      var f = clamp(centers[c] + (R.rand(h) + R.rand(h) + R.rand(h) - 1.5) * spread, 0.03, 0.97);
       if (s.day === 1) f = 0.2 + i * 0.17;
       var aid = R.weighted(h, archIds, function (a) { var A = Cast.archetypes[a], w = A.w * (t.weather === 'rain' ? A.rain : 1); if (s.plan.price === 2) w *= A.sens > 1.05 ? 0.7 : 1.15; if (s.plan.price === 0) w *= A.sens > 1.05 ? 1.2 : 0.95; if (s.day <= 2 && a === 'rider') w = 0; return w; });
       var A = Cast.archetypes[aid];
@@ -285,7 +286,7 @@ BSX.define('core/run', function (require) {
     var rd = res.delighted * C.repDelta.delight + res.fine * C.repDelta.fine + res.meh * C.repDelta.meh + res.walked * C.repDelta.walk + res.balked * C.repDelta.balk + (res.soldout || 0) * C.repDelta.soldout;
     if (p.post) rd += t.oilAge <= 1 && p.mat >= 1 ? 0.3 : t.oilAge >= 3 ? -0.5 : 0.1;
     if (s.flags.e_leftover_give && res.leftover >= 3) { rd += 0.15; st.given += res.leftover; }
-    if (s.crisis === 'hold') rd -= 0.8;
+    if (s.crisis === 'hold') rd -= 0.55;
     if (rd > 0 && s.rep > 80) rd *= 0.45;
     rd = clamp(rd, -C.repDayCap, C.repDayCap);
     s.rep = clamp(s.rep + rd, 0, 100);
@@ -322,6 +323,7 @@ BSX.define('core/run', function (require) {
     for (k in res.sold) st.sold[k] = (st.sold[k] || 0) + res.sold[k];
     for (k in res.cooked) { st.cooked[k] = (st.cooked[k] || 0) + res.cooked[k]; var stn = D.byId[k].st; st.st[stn] = (st.st[stn] || 0) + res.cooked[k]; }
     st.served += res.served; st.delighted += res.delighted; st.fine += res.fine; st.meh += res.meh; st.walked += res.walked; st.balked += res.balked; st.tips += res.tips; st.wasted += res.wasted || 0;
+    st.genUsed = (st.genUsed || 0) + (res.genUsed || 0); st.powderUsed = (st.powderUsed || 0) + (res.powderUsed || 0); st.bestStreak = Math.max(st.bestStreak || 0, res.bestStreak || 0);
     st.qSum += res.qSum; st.qN += res.qN;
     st.priceDays[p.price]++; st.matDays[p.mat]++;
     if (p.post) st.slipDays++;

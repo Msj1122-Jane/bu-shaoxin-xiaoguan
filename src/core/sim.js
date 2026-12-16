@@ -65,7 +65,7 @@ BSX.define('core/sim', function (require) {
     }
     while (t < plan.len + 240) {
       t += dt;
-      while (ai < arr.length && (arr[ai].t <= t || (t > plan.len + 2 && !counter.length && !queue.length))) { var a = arr[ai++], reg = a.kind === 'reg' ? Story.regs[a.id] : null, beat = reg && a.beat ? reg.beatById[a.beat] : null; queue.push({ kind: a.kind, id: a.id, hide: a.hide, tip: a.tip || 0.5, patience: a.patience, pmax: a.patience, wait: 0, qp: 40 + (s.day <= 2 ? 40 : 0), lines: a.order.map(function (o) { return { d: o.d || null, wish: o.wish || null, mod: o.mod, set: o.set, got: false, dead: false }; }), act: beat ? beat.act : null, peek: beat && beat.act === 'peek', chat: beat && beat.say && beat.say.chat, beat: beat, st: 0 }); }
+      while (ai < arr.length && (arr[ai].t <= t || (t > plan.len + 2 && !counter.length && !queue.length))) { var a = arr[ai++], reg = a.kind === 'reg' ? Story.regs[a.id] : null, beat = reg && a.beat ? reg.beatById[a.beat] : null; queue.push({ kind: a.kind, id: a.id, hide: a.hide, tip: a.tip || 0.5, patience: a.patience, pmax: a.patience, wait: 0, qp: (C.patience.queue[0] + C.patience.queue[1]) / 2 + (s.upg.awning ? 10 : 0) + (s.day <= 2 ? 40 : 0), lines: a.order.map(function (o) { return { d: o.d || null, wish: o.wish || null, mod: o.mod, set: o.set, got: false, dead: false }; }), act: beat ? beat.act : null, peek: beat && beat.act === 'peek', chat: beat && beat.say && beat.say.chat, beat: beat, st: 0 }); }
       while (counter.length < plan.slots && queue.length) {
         var c = queue.shift(); counter.push(c);
         if (c.kind === 'reg') res.regs[c.id] = { outcome: null, beat: c.beat ? c.beat.id : null };
@@ -145,10 +145,10 @@ BSX.define('core/sim', function (require) {
   var policies = {
     average: pol({ skill: SK.ok, price: 1, mat: 1, buy: ['shelf', 'burner'] }, RENEW.concat([/推回去涨五毛|照常|照价|只要有票|自己扛|等修完|接十五|再等等|正规|回收站|自己当/])),
     honest: pol({ skill: SK.good, price: 2, mat: 2, post: true, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['hood', 'shelf', 'burner'] }, RENEW.concat([/推回去涨五毛|拒绝|只要有票|贴出|认了|公开|整改|先问|回收站|照价|不拍|买桶装|自己扛|等修完|明早来|留给/])),
-    canteen: pol({ skill: SK.good, price: 0, mat: 1, stockMul: 1.15, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['bigpot', 'awning', 'shelf', 'burner'] }, RENEW.concat([/硬扛不涨价|自己扛|加量|不收钱|留给|全接|明早来|先问|只收皮|只要有票|拒绝|回收站/])),
+    canteen: pol({ skill: SK.good, price: 0, mat: 1, stockMul: 1.15, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['bigpot', 'awning', 'shelf'] }, RENEW.concat([/硬扛不涨价|自己扛|加量|不收钱|留给|全接|明早来|先问|只收皮|只要有票|拒绝|回收站/])),
     private_: pol({ skill: SK.good, price: 2, mat: 2, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['shelf', 'burner', 'hood'] }, RENEW.concat([/推回去涨五毛|只要有票|拒绝|涨价|照价|不接|不拍|回收站|照牌价/])),
     cheapskate: pol({ skill: SK.sloppy, price: 0, mat: 0, oil: function (s) { return s.oil.age >= 6 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/硬扛不涨价|收下|别声张|卖给|换老胡|新米|不理|退赔|照常|烧开/])),
-    pills: pol({ skill: { rate: 0.46, q: 0.9, qVar: 0.14, chat: 0.1, remember: 0.3, returnExtra: false }, price: 1, mat: 0, oil: function (s) { return s.oil.age >= 7 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/收下这批货|收下|别声张|卖给|换老胡|新米|不理|硬撑|照常|烧开/])),
+    pills: pol({ skill: { rate: 0.44, q: 0.92, qVar: 0.14, chat: 0.1, remember: 0.3, returnExtra: false }, price: 1, mat: 0, oil: function (s) { return s.oil.age >= 7 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/收下这批货|收下|别声张|卖给|换老胡|新米|不理|硬撑|照常|烧开/])),
     reopen: pol({ skill: SK.ok, price: 1, mat: 0, oil: function (s) { return s.crisis && s.crisis !== 'pending' ? (s.oil.age >= 2 ? 'new' : 'keep') : 'keep'; }, buy: [] }, RENEW.concat([/推回去涨五毛|收下|别声张|卖给|换老胡|整改|认了|公开/])),
     leave: pol({ skill: SK.good, price: 1, mat: 1, buy: ['shelf'] }, [/不签/]),
     broke: pol({ skill: SK.slow, price: 2, mat: 2, stockMul: 2.2, oil: function () { return 'new'; }, buy: ['burner', 'hood', 'shelf', 'bigpot', 'awning', 'fryer', 'board'], reckless: true }, [/不签|免单|自己扛|不收钱|买桶装|再撑/])

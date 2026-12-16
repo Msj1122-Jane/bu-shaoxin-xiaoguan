@@ -9,7 +9,7 @@ BSX.define('platform/web', function () {
       set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { if (e && /quota/i.test(String(e.name || e))) throw e; mem[k] = v; } },
       remove: function (k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
     };
-    var inputFns = [], keyFns = [], hideFns = [], showFns = [], resizeFns = [], gestureFns = [], silentEl = null, SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+    var inputFns = [], keyFns = [], hideFns = [], showFns = [], resizeFns = [], gestureFns = [], silentEl = null, SILENT = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
     // 模拟微信胶囊/刘海安全区：?safe=wechat
     var simSafe = params.get('safe') === 'wechat';
     // 伪横屏：触屏设备竖着拿（或开了竖屏锁定）时，把画布旋转 90° 铺满屏幕，一打开就是横屏；
@@ -43,8 +43,8 @@ BSX.define('platform/web', function () {
     canvas.addEventListener('pointercancel', function (e) { down = false; var p = pos(e); inputFns.forEach(function (f) { f('cancel', p.x, p.y, e.pointerId); }); });
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     window.addEventListener('keydown', function (e) { keyFns.forEach(function (f) { f(e.key, e); }); if ([' ', 'Tab', 'Enter', 'Escape'].indexOf(e.key) >= 0) e.preventDefault(); });
-    document.addEventListener('visibilitychange', function () { (document.hidden ? hideFns : showFns).forEach(function (f) { f(); }); });
-    window.addEventListener('blur', function () { hideFns.forEach(function (f) { f(); }); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) down = false; (document.hidden ? hideFns : showFns).forEach(function (f) { f(); }); });
+    window.addEventListener('blur', function () { down = false; hideFns.forEach(function (f) { f(); }); });
     window.addEventListener('resize', resize);
     window.addEventListener('orientationchange', function () { setTimeout(resize, 120); });
     if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
@@ -55,6 +55,7 @@ BSX.define('platform/web', function () {
       raf: function (fn) { return requestAnimationFrame(fn); },
       storage: storage,
       loadImage: function (path, cb) { var img = new Image(); img.onload = function () { cb(null, img); }; img.onerror = function () { cb(new Error('加载失败 ' + path)); }; img.src = path; },
+      loadBytes: function (path, cb) { try { fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) { cb(null, b); }, function (e) { cb(e); }); } catch (e) { cb(e); } },
       createCanvas: function (w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
       onGesture: function (f) { gestureFns.push(f); }, onInput: function (f) { inputFns.push(f); }, onKey: function (f) { keyFns.push(f); },
       onHide: function (f) { hideFns.push(f); }, onShow: function (f) { showFns.push(f); }, onResize: function (f) { resizeFns.push(f); },

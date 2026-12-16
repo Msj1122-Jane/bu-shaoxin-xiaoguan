@@ -56,9 +56,16 @@ BSX.define('ui/s_play', function (require) {
     Shop.drawBack(ctx, s, { post: s.plan.post && this.when === 'close', curtain: !!s.flags.man_curtain });
     if (d) d.drawActors(ctx);
     Shop.drawCounter(ctx);
-    // 台面：收好的碗、抹布
-    A.cell(ctx, 'atlas_equipment', 6, 60, 470, 120, 120, { trim: true, fit: true });
-    A.cell(ctx, 'atlas_equipment', 7, 1040, 520, 190, 130, { trim: true, fit: true });
+    // 台面静物：收好的碗、擦净的木盘、保温壶与合盖的小锅，让收摊后的店面有烟火气
+    A.cell(ctx, 'atlas_equipment', 6, 56, 468, 126, 126, { trim: true, fit: true });
+    A.cell(ctx, 'atlas_equipment', 7, 1044, 508, 190, 130, { trim: true, fit: true });
+    // 暖水瓶 + 折好的干抹布（右侧台面点缀，让左侧立绘和中间道具区完全清爽）
+    ctx.fillStyle = 'rgba(30,16,6,.22)'; ctx.beginPath(); ctx.ellipse(1002, 540, 24, 6, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#b8432f'; U.rr(ctx, 984, 466, 36, 72, 8); ctx.fill(); ctx.strokeStyle = '#6d2014'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#f2ead8'; ctx.fillRect(985, 486, 34, 16); ctx.fillStyle = '#2f6f66'; U.rr(ctx, 990, 452, 24, 15, 4); ctx.fill();
+    ctx.fillStyle = '#8a5a2c'; U.rr(ctx, 994, 446, 16, 8, 3); ctx.fill();
+    ctx.fillStyle = '#f2ead8'; U.rr(ctx, 892, 518, 68, 22, 5); ctx.fill(); ctx.strokeStyle = '#a89a7a'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#2f6f66'; ctx.fillRect(898, 524, 56, 3); ctx.fillRect(898, 531, 56, 3);
     if (d) d.drawProps(ctx);
     Fx.drawParts(ctx);
     Shop.drawLight(ctx);
@@ -68,15 +75,19 @@ BSX.define('ui/s_play', function (require) {
     if (d) d.drawSpeech(ctx);
     Fx.drawFloats(ctx);
     K.dayChip(ctx, s, 14, 12, this.t);
-    U.text(ctx, this.when === 'open' ? '开门前' : this.when === 'town' ? '下午' : '收摊后', 196, 46, { size: 18, bold: true, color: '#fff8e8', stroke: 'rgba(40,24,10,.85)' });
-    if (this.title && this.title.t < 2.6 && this.title.text) { ctx.save(); ctx.globalAlpha = Math.min(1, this.title.t * 3, (2.6 - this.title.t) * 2); U.text(ctx, '—  ' + this.title.text + '  —', 640, 62, { size: 24, bold: true, align: 'center', color: '#fbeed0', stroke: 'rgba(30,18,8,.85)' }); ctx.restore(); }
+    var stageTxt = this.when === 'open' ? '开门前' : this.when === 'town' ? '下午' : '收摊后';
+    K.pill(ctx, 220, 20, 96, 38, 19);
+    U.text(ctx, stageTxt, 268, 46, { size: 18, bold: true, align: 'center', color: '#fff8e8' });
+    if (this.title && this.title.t < 2.6 && this.title.text) { ctx.save(); ctx.globalAlpha = Math.min(1, this.title.t * 3, (2.6 - this.title.t) * 2); U.text(ctx, '—  ' + this.title.text + '  —', 640, 62, { size: 24, bold: true, kai: true, align: 'center', color: '#fbeed0', stroke: 'rgba(30,18,8,.88)', strokeW: 5 }); ctx.restore(); }
     if (d) {
-      var x = 1280 - 66 - (app.rightInset || 0);
-      K.iconBtn(ctx, 'sc_pause', x, 10, 48, 'pause', function () { app.pause(); }, { label: '暂停' }); x -= 60;
-      K.iconBtn(ctx, 'sc_log', x, 10, 48, 'log', function () { app.openOverlay(require('ui/s_book').Book, { tab: 3 }); }, { label: '回看', text: '回看' }); x -= 60;
-      K.iconBtn(ctx, 'sc_auto', x, 10, 48, 'play', function () { d.auto = !d.auto; app.settings.autoPlay = d.auto; app.applySettings(); }, { label: '自动', text: '自动', on: d.auto }); x -= 60;
-      K.iconBtn(ctx, 'sc_fast', x, 10, 48, 'fast', function () { d.fast = !d.fast; }, { label: '快进', text: '快进', on: d.fast }); x -= 60;
-      if (d.canSkip) K.iconBtn(ctx, 'sc_skip', x, 10, 48, 'skip', function () { d.skip(); }, { label: '跳过', text: '看过·跳' });
+      var nBtn = d.canSkip ? 5 : 4, trayW = nBtn * 60 + 16, xRight = 1280 - 16 - (app.rightInset || 0);
+      K.pill(ctx, xRight - trayW, 6, trayW, 74, 20);
+      var x = xRight - 58;
+      K.iconBtn(ctx, 'sc_pause', x, 12, 46, 'pause', function () { app.pause(); }, { label: '暂停', text: '暂停' }); x -= 60;
+      K.iconBtn(ctx, 'sc_log', x, 12, 46, 'log', function () { app.openOverlay(require('ui/s_book').Book, { tab: 3 }); }, { label: '回看', text: '回看' }); x -= 60;
+      K.iconBtn(ctx, 'sc_auto', x, 12, 46, 'play', function () { d.auto = !d.auto; app.settings.autoPlay = d.auto; app.applySettings(); }, { label: '自动', text: '自动', on: d.auto }); x -= 60;
+      K.iconBtn(ctx, 'sc_fast', x, 12, 46, 'fast', function () { d.fast = !d.fast; }, { label: '快进', text: '快进', on: d.fast }); x -= 60;
+      if (d.canSkip) K.iconBtn(ctx, 'sc_skip', x, 12, 46, 'skip', function () { d.skip(); }, { label: '跳过', text: '跳过' });
     }
   };
   S.describe = function () { return { when: this.when, index: this.i, total: this.list.length, director: this.dir ? this.dir.describe() : null }; };
@@ -101,7 +112,7 @@ BSX.define('ui/s_play', function (require) {
   H.update = function (dt) {
     var s = this.s, svc = this.svc, app = this.app;
     this.t += dt; this.pt += dt;
-    if (this.phase === 'intro') { if (this.pt > 1.5) { this.phase = 'open'; this.pt = 0; } return; }
+    if (this.phase === 'intro') { if (this.pt > 1.05) { this.phase = 'open'; this.pt = 0; } return; }
     if (this.phase === 'open') {
       svc.update(dt);
       var f = svc.t / svc.len;
@@ -127,6 +138,7 @@ BSX.define('ui/s_play', function (require) {
     Au.setScene({ crowd: 0, music: 'close' }); Au.play('day_end'); Shop.setLight(s.today.weather === 'rain' ? 'rain' : 'day');
   };
   H.pointer = function (type, x, y) {
+    if (this.phase === 'intro' && type === 'down') { this.phase = 'open'; this.pt = 0; return this.svc.pointer(type, x, y); }
     if (this.phase === 'open') { if (type === 'down') { this.idle = 0; this.hint = null; } return this.svc.pointer(type, x, y); }
     if (this.phase === 'closing' && type === 'down' && this.pt > 1.1) { this.app.route(true); }
     return null;
@@ -141,13 +153,34 @@ BSX.define('ui/s_play', function (require) {
     K.dayChip(ctx, s, 14, 12, this.t);
     K.clock(ctx, 640, 32, svc.t / svc.len, svc.t >= svc.len);
     if (svc.tinPop > 0) svc.tinPop = Math.max(0, svc.tinPop - 0.06);
-    K.tin(ctx, Svc.TIN.x, Svc.TIN.y, svc.cash0 + svc.res.revenue + svc.res.tips, svc.tinPop);
-    K.iconBtn(ctx, 'pause', 1280 - 62 - (app.rightInset || 0), 10, 48, 'pause', function () { app.pause(); }, { label: '暂停' });
+    var ri = app.rightInset || 0;
+    K.tin(ctx, Svc.TIN.x - ri, Svc.TIN.y, svc.cash0 + svc.res.revenue + svc.res.tips, svc.tinPop);
+    K.iconBtn(ctx, 'pause', 1280 - 62 - ri, 10, 48, 'pause', function () { app.pause(); }, { label: '暂停' });
+    // 每日小悬赏胶囊（放在左上角日历下方，清晰不挡客人）
+    if (svc.goal) {
+      var g = svc.goal, gx = 14, gy = 76, gw = 194, gh = 32;
+      ctx.save();
+      ctx.fillStyle = g.done ? 'rgba(47,111,102,.92)' : g.failed ? 'rgba(90,60,50,.82)' : 'rgba(28,20,14,.80)';
+      U.rr(ctx, gx, gy, gw, gh, 16); ctx.fill();
+      ctx.strokeStyle = g.done ? '#a8f0c8' : g.failed ? '#9c7868' : 'rgba(240,196,96,.65)'; ctx.lineWidth = 1.8; ctx.stroke();
+      var gtxt = g.done ? '✓ 悬赏达成 +' + K.yuan(g.reward) : g.failed ? '悬赏已失效' : '🎯 ' + g.text + ' ' + g.cur + '/' + g.need;
+      U.text(ctx, gtxt, gx + gw / 2, gy + 21, { size: 13, bold: true, align: 'center', color: g.done ? '#e8fff0' : g.failed ? '#cbb8a8' : '#ffe6a0', maxW: gw - 16 });
+      ctx.restore();
+    }
+    // 锅气拉满（Fever）动态彩带
+    if (this.phase === 'open' && svc.env.fever) {
+      var fp = 1 + Math.sin(this.t * 10) * 0.04;
+      ctx.save(); ctx.translate(640, 62); ctx.scale(fp, fp);
+      ctx.fillStyle = 'rgba(196,68,28,.92)'; U.rr(ctx, -112, -14, 224, 28, 14); ctx.fill();
+      ctx.strokeStyle = '#ffe57f'; ctx.lineWidth = 2; ctx.stroke();
+      U.text(ctx, svc.hypeT > 0 ? '🔥 街坊助威 · 小费翻倍!' : '🔥 锅气拉满 ×' + svc.streak + ' · 小费翻倍', 0, 5, { size: 14, bold: true, align: 'center', color: '#fff8d6' });
+      ctx.restore();
+    }
     if (this.phase === 'intro') {
-      var k = Math.min(1, this.pt * 3) * Math.min(1, (1.5 - this.pt) * 4);
-      ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = 'rgba(24,18,12,.55)'; ctx.fillRect(0, 286, 1280, 120);
-      U.text(ctx, '第 ' + s.day + ' 天 · 开门', 640, 348, { size: 44, bold: true, align: 'center', color: '#fbeed0' });
-      U.text(ctx, '点 = 顺手递给最急的那位　　拖 = 指定给谁　　按住 = 接豆浆', 640, 388, { size: 19, align: 'center', color: '#e8d8b8' });
+      var k = Math.min(1, this.pt * 4) * Math.min(1, (1.05 - this.pt) * 4);
+      ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = 'rgba(24,18,12,.58)'; ctx.fillRect(0, 286, 1280, 114);
+      U.text(ctx, '第 ' + s.day + ' 天 · 开火！', 640, 344, { size: 42, bold: true, kai: true, align: 'center', color: '#ffe59c' });
+      U.text(ctx, '点锅下料 · 点熟出锅 · 按住接豆浆 · 右侧可「多加一勺」', 640, 384, { size: 18, align: 'center', color: '#f2e4c8' });
       ctx.restore();
     }
     if (this.hint) {

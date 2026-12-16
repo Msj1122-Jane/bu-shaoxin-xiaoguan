@@ -55,16 +55,23 @@ BSX.define('ui/s_night', function (require) {
     K.dim(ctx, 0.2 + Math.min(0.7, this.out * 1.2));
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; Shop.glow(ctx, 640, 330, 620, '255,196,120', (0.2 * (1 - Math.min(1, this.out * 1.6))).toFixed(2)); ctx.restore();
     K.dayChip(ctx, s, 14, 12, t);
-    U.text(ctx, '夜里 · 算账', 198, 48, { size: 26, bold: true, color: '#fbeed0', stroke: 'rgba(30,18,8,.85)' });
-    K.iconBtn(ctx, 'pause', 1280 - 62 - (app.rightInset || 0), 10, 48, 'pause', function () { app.pause(); }, { label: '暂停' });
-    K.tin(ctx, 1010, 34, s.cash, 0);
-    // 账本
-    var x = 132, y = 78, w = 1016, h = 560, mid = x + w / 2, k = Fx.ease.out3(Math.min(1, t * 2.2));
+    U.text(ctx, '夜里 · 算账', 224, 48, { size: 26, bold: true, color: '#fbeed0', stroke: 'rgba(30,18,8,.85)', strokeW: 5 });
+    var ri = app.rightInset || 0;
+    K.iconBtn(ctx, 'pause', 1280 - 62 - ri, 10, 48, 'pause', function () { app.pause(); }, { label: '暂停' });
+    K.tin(ctx, 1010 - ri, 34, s.cash, 0);
+    // 账本（高度收至 516，底部按钮抬高避开手机手势条）
+    var x = 132, y = 76, w = 1016, h = 520, mid = x + w / 2, k = Fx.ease.out3(Math.min(1, t * 2.2));
     ctx.save(); ctx.translate(0, (1 - k) * 40); ctx.globalAlpha = k;
     ctx.fillStyle = 'rgba(20,12,6,.45)'; U.rr(ctx, x - 6, y + 10, w + 20, h + 6, 10); ctx.fill();
     ctx.fillStyle = '#2f6f66'; U.rr(ctx, x - 12, y - 8, w + 24, h + 18, 10); ctx.fill(); ctx.strokeStyle = '#1f4d47'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#fbf5e4'; U.rr(ctx, x, y, w / 2 - 4, h, 6); ctx.fill(); U.rr(ctx, mid + 4, y, w / 2 - 4, h, 6); ctx.fill();
     var g = ctx.createLinearGradient(mid - 40, 0, mid + 40, 0); g.addColorStop(0, 'rgba(90,60,30,0)'); g.addColorStop(0.5, 'rgba(90,60,30,.28)'); g.addColorStop(1, 'rgba(90,60,30,0)'); ctx.fillStyle = g; ctx.fillRect(mid - 40, y, 80, h);
+    // 中式古籍线装钉线（四针白麻线穿过书脊）
+    ctx.strokeStyle = 'rgba(246,236,214,.78)'; ctx.lineWidth = 2;
+    [y + 66, y + 190, y + 330, y + 454].forEach(function (sy) {
+      ctx.beginPath(); ctx.moveTo(mid - 8, sy); ctx.lineTo(mid + 8, sy); ctx.stroke();
+      ctx.fillStyle = '#3b2a1a'; ctx.beginPath(); ctx.arc(mid - 8, sy, 2, 0, 7); ctx.arc(mid + 8, sy, 2, 0, 7); ctx.fill();
+    });
     ctx.strokeStyle = 'rgba(120,150,170,.3)'; ctx.lineWidth = 1.5; ctx.beginPath(); for (var ly = y + 96; ly < y + h - 14; ly += 38) { ctx.moveTo(x + 22, ly); ctx.lineTo(mid - 26, ly); ctx.moveTo(mid + 26, ly); ctx.lineTo(x + w - 22, ly); } ctx.stroke();
     ctx.strokeStyle = 'rgba(200,90,70,.45)'; ctx.beginPath(); ctx.moveTo(x + 64, y + 10); ctx.lineTo(x + 64, y + h - 10); ctx.stroke();
     // 左页：流水
@@ -80,10 +87,23 @@ BSX.define('ui/s_night', function (require) {
     ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(lx, yy + 4); ctx.lineTo(rx2, yy + 4); ctx.stroke(); yy += 6;
     row('今天净赚', (r.net >= 0 ? '+' : '−') + K.yuan(Math.abs(r.net)), r.net >= 0 ? BLUE : RED, true);
     if (Run.rentDue(s)) { row('今晚交房租', '−' + K.yuan(C.rentWeekly), RED); row('交完手头', K.yuan(s.cash - C.rentWeekly), s.cash - C.rentWeekly < 0 ? RED : INK); }
-    if (t > 0.9) K.stamp(ctx, lx + 96, Math.min(yy + 64, y + h - 110), n.stamp, n.stamp === '白忙一天' || n.stamp === '忙不过来' ? '#8d7a60' : RED, -0.12, 28);
-    // 老葛理过的细账
-    if (s.flags.ge_books && !r.closed) { var items = Object.keys(r.sold).sort(function (a, b) { return r.sold[b] - r.sold[a]; }).slice(0, 4), txt = items.map(function (id) { return D.byId[id].name + r.sold[id]; }).join(' · '); U.text(ctx, '细账（老葛的字）：' + txt, lx, y + h - 60, { size: 15, color: BLUE, maxW: rx2 - lx }); }
-    if (n.zhou) U.para(ctx, n.zhou, lx, y + h - 30, rx2 - lx, { size: 17, color: MUTE });
+    if (t > 0.9) K.stamp(ctx, lx + 182, y + 48, n.stamp, n.stamp === '白忙一天' || n.stamp === '忙不过来' ? '#8d7a60' : RED, -0.11, 21);
+    // 左页下栏：今日掌勺复盘卡（手艺 + 销量前三 + 油色小样，填补前期留白）
+    if (!r.closed) {
+      var sy = y + h - 118, sw = rx2 - lx;
+      ctx.fillStyle = 'rgba(138,106,58,.09)'; U.rr(ctx, lx - 6, sy, sw + 12, 64, 8); ctx.fill();
+      ctx.strokeStyle = 'rgba(138,106,58,.24)'; ctx.lineWidth = 1.2; ctx.stroke();
+      var topSold = Object.keys(r.sold || {}).sort(function (a, b) { return r.sold[b] - r.sold[a]; }).slice(0, 3);
+      var soldTxt = topSold.length ? topSold.map(function (id) { return (D.byId[id] ? D.byId[id].name : id) + '×' + r.sold[id]; }).join(' · ') : '今日暂无售出';
+      U.text(ctx, '出餐手艺 ' + Math.round((r.q || 0.7) * 100) + '分' + (r.walked + r.balked ? ' · 走掉 ' + (r.walked + r.balked) + ' 位' : ' · 零丢客'), lx + 6, sy + 24, { size: 15, bold: true, color: INK });
+      U.text(ctx, (s.flags.ge_books ? '老葛细账：' : '卖得最多：') + soldTxt, lx + 6, sy + 49, { size: 15, color: s.flags.ge_books ? BLUE : MUTE, maxW: sw - 54 });
+      // 油色小样
+      var okk = Math.min(1, (r.oilAge || 0) / 5);
+      ctx.fillStyle = 'rgb(' + Math.round(236 - 132 * okk) + ',' + Math.round(184 - 120 * okk) + ',' + Math.round(74 - 50 * okk) + ')';
+      U.rr(ctx, rx2 - 36, sy + 12, 28, 28, 6); ctx.fill(); ctx.strokeStyle = '#5a3418'; ctx.lineWidth = 1.5; ctx.stroke();
+      U.text(ctx, '油' + (Math.floor(r.oilAge || 0) + 1) + '日', rx2 - 22, sy + 55, { size: 12, align: 'center', color: MUTE });
+    }
+    if (n.zhou) U.para(ctx, n.zhou, lx, y + h - 28, rx2 - lx, { size: 16, color: MUTE });
     // 右页：街坊的话、剩下的、明天
     var px = mid + 36, pr = x + w - 30; yy = y + 52;
     U.text(ctx, '街坊的话', px, yy, { size: 24, bold: true, color: INK }); yy += 22;
@@ -102,14 +122,14 @@ BSX.define('ui/s_night', function (require) {
     n.later.forEach(function (l) { todo.push({ text: l }); });
     if (s.closeNext) todo.push({ text: '明天停业整改一天' });
     if (!todo.length) todo.push({ text: s.day >= s.days ? '明天，没有明天的进货单了。' : '明天还是五点半。' });
-    todo.slice(0, 5).forEach(function (td) { U.text(ctx, '· ' + td.text, px, yy + 26, { size: 17, color: INK, maxW: pr - px }); yy += 30; if (td.bar != null) { ctx.fillStyle = 'rgba(60,40,20,.15)'; U.rr(ctx, px + 14, yy + 2, 260, 10, 5); ctx.fill(); ctx.fillStyle = td.bar >= 1 ? '#5a9a56' : '#e0a030'; U.rr(ctx, px + 14, yy + 2, 260 * Math.min(1, td.bar), 10, 5); ctx.fill(); yy += 18; } });
+    todo.slice(0, 5).forEach(function (td) { U.text(ctx, '· ' + td.text, px, yy + 24, { size: 17, color: INK, maxW: pr - px }); yy += 28; if (td.bar != null) { ctx.fillStyle = 'rgba(60,40,20,.15)'; U.rr(ctx, px + 14, yy + 2, 240, 12, 6); ctx.fill(); ctx.fillStyle = td.bar >= 1 ? '#4f8f4b' : '#e0a030'; U.rr(ctx, px + 14, yy + 2, 240 * Math.min(1, td.bar), 12, 6); ctx.fill(); U.text(ctx, K.yuan(Math.max(0, s.cash)) + ' / ' + K.yuan(s.deposit), px + 266, yy + 13, { size: 14, bold: true, color: td.bar >= 1 ? '#3a7538' : MUTE }); yy += 20; } });
     ctx.restore();
-    // 底部
+    // 底部（抬高至 y=616，留足手机底部安全区）
     if (this.out > 0) return;
-    var f = Run.features(s), by = 652;
-    if (f.upgrades) { var can = Cast.upgrades.some(function (u) { return Run.canBuy(s, u.id); }); K.tag(ctx, 'upg', 132, by, 190, 56, '添置', { kind: 'wood', sub: can ? '有买得起的' : '旧货单', onTap: function () { self.shop = true; Au.play('page'); } }); }
-    K.tag(ctx, 'book', 334, by, 170, 56, '小本子', { kind: 'wood', onTap: function () { app.openOverlay(require('ui/s_book').Book, {}); } });
-    K.tag(ctx, 'sleep', 868, by, 280, 56, s.day >= s.days ? '熄灯' : '熄灯 · 明天见', { kind: 'teal', size: 25, onTap: function () { if (self.out > 0) return; self.out = 0.01; Au.play('switch'); Au.setScene({ music: null }); } });
+    var f = Run.features(s), by = 616;
+    if (f.upgrades) { var can = Cast.upgrades.some(function (u) { return Run.canBuy(s, u.id); }); K.tag(ctx, 'upg', 132, by, 198, 58, '添置', { kind: 'wood', sub: can ? '有买得起的！' : '旧货单', onTap: function () { self.shop = true; Au.play('page'); } }); }
+    K.tag(ctx, 'book', 344, by, 176, 58, '小本子', { kind: 'wood', onTap: function () { app.openOverlay(require('ui/s_book').Book, {}); } });
+    K.tag(ctx, 'sleep', 860, by, 288, 58, s.day >= s.days ? '熄灯' : '熄灯 · 明天见', { kind: 'teal', size: 25, onTap: function () { if (self.out > 0) return; self.out = 0.01; Au.play('switch'); Au.setScene({ music: null }); } });
     if (this.shop) this.drawShop(ctx);
   };
   P.drawShop = function (ctx) {

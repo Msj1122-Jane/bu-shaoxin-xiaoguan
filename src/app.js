@@ -27,7 +27,7 @@ BSX.define('app', function (require) {
     P.onInput(function (type, px, py, id) { app.input(type, px, py, id); });
     if (P.onGesture) P.onGesture(function () { if (P.audioSession) P.audioSession(); Au.unlock(); });
     P.onKey(function (key, e) { app.key(key, e); });
-    P.onHide(function () { app.hidden = true; if (app.screen && app.screen.onHide) app.screen.onHide(); app.pause(true); Au.pause(); });
+    P.onHide(function () { app.hidden = true; app.pid = null; app.capture = null; app.pressHit = null; U.pressed = null; if (app.screen && app.screen.onHide) app.screen.onHide(); app.pause(true); Au.pause(); });
     P.onShow(function () { app.hidden = false; Au.resume(); app.lastNow = P.now(); });
     P.onResize(function () { app.layout(); });
     this.layout();
@@ -101,8 +101,14 @@ BSX.define('app', function (require) {
   // ───────── 输入（单指：其余手指忽略）
   Ap.input = function (type, px, py, id) {
     Au.unlock();
-    if (type === 'down') { if (this.pid != null && id !== this.pid) return; this.pid = id; }
-    else if (type !== 'hover' && this.pid != null && id != null && id !== this.pid) return;
+    if (type === 'down') {
+      if (this.pid != null && id !== this.pid && this.t - (this.pidT || 0) < 0.8) return;
+      if (this.pid != null && id !== this.pid && this.capture) { try { this.capture('cancel', 0, 0); } catch (e) {} this.capture = null; U.pressed = null; }
+      this.pid = id; this.pidT = this.t;
+    } else if (type === 'move') {
+      if (this.pid != null && id != null && id !== this.pid) return;
+      this.pidT = this.t;
+    } else if (type !== 'hover' && this.pid != null && id != null && id !== this.pid) return;
     if (type === 'up' || type === 'cancel') this.pid = null;
     var p = this.toLogical(px, py), x = p.x, y = p.y;
     this.lastPointer = { type: type, x: x, y: y, t: this.t };
@@ -176,12 +182,20 @@ BSX.define('app', function (require) {
   };
   Ap.drawChrome = function (ctx) {
     if (this.cards.length) {
-      var c = this.cards[0], k = c.t < 0.3 ? Fx.ease.back(c.t / 0.3) : c.t > 2.8 ? Math.max(0, (3.1 - c.t) / 0.3) : 1, w = 400, x = 640 - w / 2, y = -96 + k * 104;
-      ctx.save(); ctx.fillStyle = 'rgba(30,18,8,.35)'; U.rr(ctx, x + 3, y + 6, w, 84, 12); ctx.fill();
-      ctx.fillStyle = '#fbf5e4'; U.rr(ctx, x, y, w, 84, 12); ctx.fill(); ctx.strokeStyle = '#7d5a35'; ctx.lineWidth = 3; ctx.stroke();
-      if (c.dish) A.food(ctx, c.dish, x + 12, y + 10, 64, {}); else if (c.memento) { ctx.save(); ctx.translate(x + 44, y + 58); ctx.scale(1.5, 1.5); Shop.drawMemento(ctx, c.memento, 0, 0, 2); ctx.restore(); } else { ctx.fillStyle = '#2f6f66'; U.rr(ctx, x + 22, y + 20, 40, 48, 4); ctx.fill(); ctx.fillStyle = '#fbf5e4'; ctx.fillRect(x + 28, y + 28, 22, 8); }
-      U.text(ctx, c.title, x + 92, y + 36, { size: 23, bold: true, color: '#3b2a1a', maxW: w - 108 });
-      U.text(ctx, c.text || '', x + 92, y + 64, { size: 17, color: '#8a6a3a', maxW: w - 108 });
+      var c = this.cards[0], k = c.t < 0.32 ? Fx.ease.back(c.t / 0.32) : c.t > 2.75 ? Math.max(0, (3.1 - c.t) / 0.35) : 1;
+      var w = 344, h = 76, x = 1280 - k * (w + 16), y = (this.screen && this.screen.name === 'town') ? 132 : 78;
+      ctx.save();
+      ctx.fillStyle = 'rgba(24,14,6,.38)'; U.rr(ctx, x + 3, y + 5, w, h, 10); ctx.fill();
+      var cg = ctx.createLinearGradient(0, y, 0, y + h); cg.addColorStop(0, '#fdf8ec'); cg.addColorStop(1, '#f3e7cb');
+      ctx.fillStyle = cg; U.rr(ctx, x, y, w, h, 10); ctx.fill();
+      ctx.strokeStyle = '#8a683a'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = c.dish ? '#e8b54a' : c.memento ? '#b8432f' : '#2f6f66';
+      U.rr(ctx, x + 2, y + 2, 7, h - 4, 4); ctx.fill();
+      if (c.dish) A.food(ctx, c.dish, x + 16, y + 9, 58, {});
+      else if (c.memento) { ctx.save(); ctx.translate(x + 44, y + 50); ctx.scale(1.3, 1.3); Shop.drawMemento(ctx, c.memento, 0, 0, 2); ctx.restore(); }
+      else { ctx.fillStyle = '#2f6f66'; U.rr(ctx, x + 22, y + 17, 36, 42, 4); ctx.fill(); ctx.fillStyle = '#fbf5e4'; ctx.fillRect(x + 28, y + 25, 20, 7); }
+      U.text(ctx, c.title, x + 82, y + 32, { size: 20, bold: true, color: '#3b2a1a', maxW: w - 96 });
+      U.text(ctx, c.text || '', x + 82, y + 58, { size: 15, color: '#7d684c', maxW: w - 96 });
       ctx.restore();
     }
     if (this.stamp > 0 && this.lastSave && this.lastSave.ok) { ctx.save(); ctx.globalAlpha = Math.min(1, this.stamp * 2) * 0.8; ctx.translate(40, 690); ctx.rotate(-0.12); ctx.strokeStyle = '#b8432f'; ctx.lineWidth = 2.5; ctx.strokeRect(-24, -14, 48, 28); U.text(ctx, '已存', 0, 7, { size: 16, color: '#b8432f', align: 'center', bold: true }); ctx.restore(); }

@@ -4,3 +4,5 @@ dist/
 output/e2e/
 output/v2/
 output/v3/
+# 归档的闲置音频与未引用素材（不进入发布包与 git）
+assets/archive/

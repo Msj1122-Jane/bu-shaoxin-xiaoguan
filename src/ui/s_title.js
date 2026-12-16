@@ -95,8 +95,13 @@ BSX.define('ui/s_title', function (require) {
     this.leaves.forEach(function (l) { ctx.save(); ctx.translate(Math.round(l.x), Math.round(l.y)); ctx.rotate(l.r); ctx.fillStyle = l.c; ctx.fillRect(-l.s / 2, -l.s / 3, l.s, l.s * 0.66); ctx.restore(); });
     this.birds.forEach(function (b) { var w = Math.sin(b.t * 14) > 0 ? 4 : -2; ctx.fillStyle = '#4a3a30'; ctx.fillRect(b.x, b.y, 8, 4); ctx.fillRect(b.x - 6, b.y - w, 6, 3); ctx.fillRect(b.x + 6, b.y - w, 6, 3); });
     ctx.restore();
-    // 斜进来的晨光
-    if (!Fx.lowFx) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (i = 0; i < 3; i++) { var sx = 560 + i * 190 + Math.sin(t * 0.2 + i) * 12; ctx.fillStyle = 'rgba(255,236,190,' + (0.045 + Math.sin(t * 0.5 + i * 2) * 0.012).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(sx + 300, 0); ctx.lineTo(sx + 390, 0); ctx.lineTo(sx - 150, 720); ctx.lineTo(sx - 300, 720); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+    // 斜进来的晨光 + 浮尘光点
+    if (!Fx.lowFx) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < 3; i++) { var sx = 560 + i * 190 + Math.sin(t * 0.2 + i) * 12; ctx.fillStyle = 'rgba(255,236,190,' + (0.045 + Math.sin(t * 0.5 + i * 2) * 0.012).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(sx + 300, 0); ctx.lineTo(sx + 390, 0); ctx.lineTo(sx - 150, 720); ctx.lineTo(sx - 300, 720); ctx.closePath(); ctx.fill(); }
+      for (i = 0; i < 14; i++) { var mx = (i * 97 + t * 8) % 900 + 80, my = (i * 53 + Math.sin(t * 0.8 + i) * 28 + 500) % 520 + 60, ma = 0.16 + Math.sin(t * 2 + i * 1.7) * 0.12; ctx.fillStyle = 'rgba(255,238,188,' + ma.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(mx, my, 1.5 + (i % 3) * 0.8, 0, 7); ctx.fill(); }
+      ctx.restore();
+    }
     // 四角压暗
     var vg = ctx.createRadialGradient(560, 340, 300, 640, 360, 820); vg.addColorStop(0, 'rgba(24,14,6,0)'); vg.addColorStop(1, 'rgba(24,14,6,.5)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, 1280, 720);
     var a = Math.max(0, 1 - this.lit * 1.8); if (a <= 0) return;
@@ -142,22 +147,23 @@ BSX.define('ui/s_title', function (require) {
   };
 
   T.drawMenu = function (ctx) {
-    var app = this.app, self = this, L = app.legacy, x = 900, w = 344, y = 386, k = Fx.ease.out3(Math.min(1, this.mt * 2.2));
-    ctx.save(); ctx.translate((1 - k) * 60, 0); ctx.globalAlpha *= k;
-    if (this.has && this.saved) { K.tag(ctx, 'continue', x, y, w, 66, '接着开店', { sub: '第 ' + this.saved.state.day + ' 天 · ' + K.yuan(this.saved.state.cash), kind: 'teal', size: 27, onTap: function () { self.start(function () { app.continueRun(); }); } }); y += 78; }
-    else y += 18;
-    K.tag(ctx, 'new', x, y, w, this.has ? 58 : 70, this.has ? '新的一个月' : '开张', { sub: this.has ? '从第一天重新来' : '五点半，拉起卷帘门', kind: this.has ? 'wood' : 'teal', size: this.has ? 24 : 30, onTap: function () { self.setMode('new'); } }); y += this.has ? 70 : 84;
-    var hw = (w - 12) / 2;
-    K.tag(ctx, 'book', x, y, hw, 54, '小本子', { sub: '街坊 · 菜谱', kind: 'wood', size: 21, onTap: function () { app.openOverlay(require('ui/s_book').Book, { legacy: true }); } });
-    K.tag(ctx, 'wall', x + hw + 12, y, hw, 54, '招牌墙', { sub: Object.keys(L.endings || {}).length + ' / 8', kind: 'wood', size: 21, onTap: function () { self.setMode('wall'); } }); y += 66;
-    K.tag(ctx, 'settings', x, y, hw, 54, '设置', { sub: '声音 · 字号', kind: 'wood', size: 21, onTap: function () { app.openOverlay(require('ui/s_basic').Pause, { settings: true }); } });
-    K.tag(ctx, 'about', x + hw + 12, y, hw, 54, '关于', { sub: '怎么玩 · 谁做的', kind: 'wood', size: 21, onTap: function () { self.setMode('about'); } });
+    var app = this.app, self = this, L = app.legacy, x = 898, w = 346, y = this.has && this.saved ? 404 : 422, k = Fx.ease.out3(Math.min(1, this.mt * 2.2));
+    ctx.save(); ctx.translate((1 - k) * 50, 0); ctx.globalAlpha *= k;
+    // 主按钮背后微暖光晕
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; Shop.glow(ctx, x + w / 2, y + 36, 170, '255,214,132', (0.14 + Math.sin(this.t * 2.4) * 0.04).toFixed(3)); ctx.restore();
+    if (this.has && this.saved) { K.tag(ctx, 'continue', x, y, w, 68, '接着开店', { sub: '第 ' + this.saved.state.day + ' 天 · ' + K.yuan(this.saved.state.cash), kind: 'teal', size: 27, onTap: function () { self.start(function () { app.continueRun(); }); } }); y += 80; }
+    K.tag(ctx, 'new', x, y, w, this.has ? 58 : 72, this.has ? '新的一个月' : '开张', { sub: this.has ? '从第一天重新来' : '五点半，拉起卷帘门', kind: this.has ? 'wood' : 'teal', size: this.has ? 24 : 30, onTap: function () { if (!self.has && !L.runs) self.launch({ pace: 1 }); else self.setMode('new'); } }); y += this.has ? 70 : 86;
+    var hw = (w - 14) / 2;
+    K.tag(ctx, 'book', x, y, hw, 56, '小本子', { sub: '街坊 · 菜谱', kind: 'wood', size: 21, onTap: function () { app.openOverlay(require('ui/s_book').Book, { legacy: true }); } });
+    K.tag(ctx, 'wall', x + hw + 14, y, hw, 56, '招牌墙', { sub: Object.keys(L.endings || {}).length + ' / 8', kind: 'wood', size: 21, onTap: function () { self.setMode('wall'); } }); y += 68;
+    K.tag(ctx, 'settings', x, y, hw, 56, '设置', { sub: '声音 · 字号', kind: 'wood', size: 21, onTap: function () { app.openOverlay(require('ui/s_basic').Pause, { settings: true }); } });
+    K.tag(ctx, 'about', x + hw + 14, y, hw, 56, '关于', { sub: '怎么玩 · 谁做的', kind: 'wood', size: 21, onTap: function () { self.setMode('about'); } });
     ctx.restore();
   };
 
   T.sheet = function (ctx, title, w, h) {
-    var k = Fx.ease.out3(Math.min(1, this.mt * 3)), x = 640 - w / 2 - 60, y = 360 - h / 2 + (1 - k) * 26;
-    K.dim(ctx, 0.42 * k);
+    var k = Fx.ease.out3(Math.min(1, this.mt * 3)), x = 640 - w / 2, y = 360 - h / 2 + (1 - k) * 26;
+    K.dim(ctx, 0.58 * k);
     U.hit('sheet_bg', 0, 0, 1280, 720, { label: '遮罩', minSize: 0 });
     ctx.globalAlpha *= k;
     K.paper(ctx, x, y, w, h, { pin: K.col.red });
@@ -213,10 +219,10 @@ BSX.define('ui/s_title', function (require) {
   T.drawAbout = function (ctx) {
     var self = this, r = this.sheet(ctx, '关于这间铺子', 760, 560), x = r.x + 40, y = r.y + 116, w = r.w - 80;
     var rows = [
-      ['你是谁', '老周，四十八岁。在食品厂食堂管了二十年后勤，下岗，拿补偿金盘下柳河街一间十平米的早餐铺，短租二十八天。'],
-      ['早上', '整个早市都站在柜台后面。点＝顺手递给最急的那位；拖＝指定给谁，或先搁出餐台；按住＝接豆浆、磨豆、拉卷帘门。'],
-      ['下午', '收了摊，可以出门：去批发市场验货，去桥头、总站、校门口走走。货好不好，人熟不熟，都在这半天。'],
-      ['月底', '油换不换、料买谁的、价怎么定、话怎么回——这些加起来，是月底写在空招牌上的字。']
+      ['你是谁', '老周，四十八岁。盘下柳河街一间十平米老早餐铺，短租二十八天，还要查清前任老板何姨为何一夜失踪。'],
+      ['早上', '点锅或青花瓷碟下料，点熟出锅，拖可指定给谁，按住接豆浆。右上角可「多加一勺」稳耐心，或冒险「撒增香粉」。'],
+      ['下午', '收摊后在柳河街走动：批发市场验货、桥头听天气、7 路总站接包餐、顺路和街坊搭话拼出线索。'],
+      ['本心', '献给现实里所有凌晨五点先替整条街亮灯的人：每一口不烧心的早饭背后，都有普通人在替陌生人扛着成本。']
     ];
     rows.forEach(function (rw) { U.text(ctx, rw[0], x, y, { size: 19, bold: true, kai: true, color: K.col.red }); y += U.para(ctx, rw[1], x + 70, y, w - 70, { size: 18, lh: 27, color: K.col.ink }) + 14; });
     U.para(ctx, '第三版。画面与文字含 AI 辅助创作；人物与店铺均为虚构。"烧心"在这里是街坊的说法，不是医学诊断。', x, r.y + r.h - 100, w - 190, { size: 14, lh: 21, color: K.col.mute });

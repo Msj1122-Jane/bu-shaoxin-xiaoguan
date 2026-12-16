@@ -10,20 +10,118 @@ BSX.define('ui/s_basic', function (require) {
   var Story = require('content/story');
 
   function Loading(app) {
-    var self = this; this.app = app; this.name = 'loading'; this.p = 0; this.t = 0;
-    // 先只等标题图，标题一出来就能看；其余的图在后台接着下（网络慢时不至于卡在加载页）
+    var self = this; this.app = app; this.name = 'loading'; this.p = 0; this.t = 0; this.skip = false;
+    this.motes = [];
+    for (var i = 0; i < 24; i++) this.motes.push({ x: (i * 57) % 1280, y: 120 + (i * 89) % 520, r: 1.5 + (i % 3) * 0.9, ph: i * 1.1, sp: 10 + (i % 4) * 5 });
+    Au.setScene({ place: 'title', rain: 0, crowd: 0.15, dawn: 0.5, music: 'dawn' });
     A.loadGroup('title', function (p) { self.p = p; }, function () { self.p = 1; A.loadGroup('boot', null, function () { A.loadGroup('chars', null, function () { A.loadGroup('late', null, null); }); }); });
   }
-  Loading.prototype.update = function (dt) { this.t += dt; if (this.p >= 1 && this.t > 0.3) this.app.go(Title, {}, false); };
+  Loading.prototype.pointer = function (type) { if (type === 'down' && this.p >= 1 && this.t > 0.4) { this.skip = true; Au.play('shutter', { vol: 0.45 }); } return null; };
+  Loading.prototype.key = function (k) { if ((k === ' ' || k === 'Enter') && this.p >= 1) this.skip = true; };
+  Loading.prototype.update = function (dt) {
+    this.t += dt;
+    var ready = this.p >= 1;
+    if (ready && (this.skip || (this.app.manual && this.t > 0.3) || this.t > 4.4)) this.app.go(Title, {}, true);
+  };
   Loading.prototype.draw = function (ctx) {
-    ctx.fillStyle = '#1f1812'; ctx.fillRect(0, 0, 1280, 720);
-    var cx = 640, cy = 330;
-    ctx.fillStyle = '#f2ead8'; ctx.beginPath(); ctx.ellipse(cx, cy + 30, 70, 26, 0, 0, Math.PI); ctx.fill(); ctx.fillRect(cx - 70, cy + 22, 140, 10);
-    ctx.fillStyle = '#2f6f66'; ctx.fillRect(cx - 70, cy + 30, 140, 6);
-    ctx.strokeStyle = 'rgba(255,248,232,.5)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    for (var i = -1; i <= 1; i++) { ctx.beginPath(); for (var k = 0; k <= 10; k++) { var yy = cy + 10 - k * 6, xx = cx + i * 30 + Math.sin(this.t * 3 + k * 0.7 + i) * 6; if (k) ctx.lineTo(xx, yy); else ctx.moveTo(xx, yy); } ctx.stroke(); }
-    U.text(ctx, '灶上的水快开了…', cx, cy + 110, { size: 22, align: 'center', color: '#d8c8a8' });
-    ctx.fillStyle = 'rgba(255,248,232,.15)'; U.rr(ctx, cx - 160, cy + 132, 320, 8, 4); ctx.fill(); ctx.fillStyle = '#e8b54a'; U.rr(ctx, cx - 160, cy + 132, 320 * this.p, 8, 4); ctx.fill();
+    var t = this.t, cx = 640;
+    var bg = A.img('bg_intro_dawn') || A.img('bg_title');
+    // 1. 电影级缓推镜头：凌晨五点半柳河街江南巷口像素插画
+    ctx.fillStyle = '#19141d'; ctx.fillRect(0, 0, 1280, 720);
+    var reveal = Fx.ease.out3(Math.min(1, t / 1.1));
+    if (bg) {
+      var zoom = 1.09 - Math.min(1, t / 4.4) * 0.07;
+      var panX = (1 - Math.min(1, t / 4.4)) * -18;
+      ctx.save();
+      ctx.globalAlpha = reveal;
+      ctx.translate(640 + panX, 360); ctx.scale(zoom, zoom); ctx.translate(-640, -360);
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(bg, 0, 0, 1280, 720);
+      ctx.imageSmoothingEnabled = true;
+      ctx.restore();
+    }
+    // 2. 暖灯与红灯笼呼吸光晕 + 蒸笼/油锅袅袅升腾的晨雾热气
+    if (reveal > 0.1) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      var pulse = 0.88 + Math.sin(t * 2.4) * 0.12;
+      Shop.glow(ctx, 344, 294, 150, '255,112,56', (0.28 * pulse * reveal).toFixed(2));
+      Shop.glow(ctx, 442, 368, 220, '255,198,112', (0.24 * pulse * reveal).toFixed(2));
+      Shop.glow(ctx, 636, 336, 115, '255,118,58', (0.22 * pulse * reveal).toFixed(2));
+      Shop.glow(ctx, 1020, 560, 200, '255,210,136', (0.14 * pulse * reveal).toFixed(2));
+      ctx.restore();
+      // 铺子里飘出来的白色热气团
+      for (var s = 0; s < 6; s++) {
+        var sp = (t * 0.42 + s * 0.17) % 1;
+        var sx = 395 + (s % 3) * 44 + Math.sin(t * 1.8 + s * 2) * 10;
+        var sy = 450 - sp * 110;
+        ctx.fillStyle = 'rgba(255,248,234,' + (Math.sin(sp * Math.PI) * 0.24 * reveal).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(sx, sy, 12 + sp * 22, 0, 7); ctx.fill();
+      }
+      // 飘浮的晨光微尘
+      this.motes.forEach(function (m) {
+        var mx = (m.x + t * m.sp) % 1280, my = m.y + Math.sin(t * 1.4 + m.ph) * 14;
+        var ma = (0.18 + Math.sin(t * 2.5 + m.ph) * 0.14) * reveal;
+        ctx.fillStyle = 'rgba(255,236,184,' + ma.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(mx, my, m.r, 0, 7); ctx.fill();
+      });
+    }
+    // 3. 电影宽银幕上下暗角 + 右侧中式水墨留白渐变
+    var vg = ctx.createRadialGradient(540, 360, 260, 640, 360, 860);
+    vg.addColorStop(0, 'rgba(18,12,16,0)'); vg.addColorStop(1, 'rgba(14,10,12,.58)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, 1280, 720);
+    var botG = ctx.createLinearGradient(0, 560, 0, 720);
+    botG.addColorStop(0, 'rgba(16,10,8,0)'); botG.addColorStop(1, 'rgba(14,9,6,.82)');
+    ctx.fillStyle = botG; ctx.fillRect(0, 560, 1280, 160);
+
+    // 4. 右上方中式竖排卷轴招牌 + 朱红篆印（雅致、清晰、留足观赏时间）
+    var cardK = t > 0.45 ? Fx.ease.out3(Math.min(1, (t - 0.45) / 0.85)) : 0;
+    if (cardK > 0) {
+      var sx0 = 1042, sy0 = 64, sw = 124, sh = 356;
+      ctx.save(); ctx.globalAlpha = cardK;
+      ctx.translate(0, (1 - cardK) * -20);
+      // 宣纸卷轴底 + 复古青釉上下轴头与回纹细框
+      ctx.fillStyle = 'rgba(14,8,4,.44)'; U.rr(ctx, sx0 + 6, sy0 + 8, sw, sh, 8); ctx.fill();
+      var pg = ctx.createLinearGradient(0, sy0, 0, sy0 + sh);
+      pg.addColorStop(0, '#fcf6e4'); pg.addColorStop(1, '#efe1be');
+      ctx.fillStyle = pg; U.rr(ctx, sx0, sy0, sw, sh, 8); ctx.fill();
+      ctx.strokeStyle = '#7d5630'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.strokeStyle = 'rgba(47,111,102,.48)'; ctx.lineWidth = 1.5; U.rr(ctx, sx0 + 8, sy0 + 8, sw - 16, sh - 16, 4); ctx.stroke();
+      // 上下深木卷轴木杆 + 铜端头
+      ctx.fillStyle = '#5a361a'; U.rr(ctx, sx0 - 12, sy0 - 6, sw + 24, 14, 5); ctx.fill();
+      ctx.fillStyle = '#5a361a'; U.rr(ctx, sx0 - 12, sy0 + sh - 8, sw + 24, 14, 5); ctx.fill();
+      ctx.fillStyle = '#d4a252'; ctx.fillRect(sx0 - 10, sy0 - 4, 8, 10); ctx.fillRect(sx0 + sw + 2, sy0 - 4, 8, 10);
+      ctx.fillRect(sx0 - 10, sy0 + sh - 6, 8, 10); ctx.fillRect(sx0 + sw + 2, sy0 + sh - 6, 8, 10);
+      // 竖排楷书店名
+      '不烧心小馆'.split('').forEach(function (ch, idx) {
+        U.text(ctx, ch, sx0 + sw / 2, sy0 + 68 + idx * 54, { size: 46, bold: true, kai: true, align: 'center', color: '#243e38' });
+      });
+      // 朱红小印章（1.1s 时落印弹跳）
+      if (t > 1.05) {
+        var sk = Fx.ease.back(Math.min(1, (t - 1.05) / 0.35));
+        ctx.save(); ctx.translate(sx0 + sw - 30, sy0 + sh - 46); ctx.scale(sk, sk); ctx.rotate(-0.08);
+        ctx.fillStyle = '#b83c2a'; U.rr(ctx, -17, -17, 34, 34, 5); ctx.fill();
+        ctx.strokeStyle = '#f6d8b4'; ctx.lineWidth = 1.5; U.rr(ctx, -14, -14, 28, 28, 3); ctx.stroke();
+        U.text(ctx, '早', 0, 7, { size: 21, bold: true, kai: true, align: 'center', color: '#fff3de' });
+        ctx.restore();
+      }
+      // 卷轴旁一行竖排小字：柳河街 · 五点半
+      '柳河街·五点半'.split('').forEach(function (ch, idx) {
+        U.text(ctx, ch, sx0 - 30, sy0 + 54 + idx * 28, { size: 20, bold: true, kai: true, align: 'center', color: '#fcefd0', stroke: 'rgba(24,14,8,.88)', strokeW: 4 });
+      });
+      ctx.restore();
+    }
+
+    // 5. 底部诗意导语 + 雅致细金进度条 + 轻点跳过提示
+    var quoteK = t > 0.9 ? Math.min(1, (t - 0.9) / 0.8) : 0;
+    if (quoteK > 0) {
+      U.text(ctx, '“天还没亮，先替这条街把第一口热乎气点着。”', cx, 622, { size: 24, bold: true, kai: true, align: 'center', color: '#fff2d2', stroke: 'rgba(22,12,6,.9)', strokeW: 5, alpha: quoteK });
+    }
+    var barW = 360, barY = 656, showP = Math.min(1, Math.max(this.p * 0.55, t / 3.8));
+    ctx.fillStyle = 'rgba(255,244,218,.18)'; U.rr(ctx, cx - barW / 2, barY, barW, 6, 3); ctx.fill();
+    var bg2 = ctx.createLinearGradient(cx - barW / 2, 0, cx + barW / 2, 0); bg2.addColorStop(0, '#c88432'); bg2.addColorStop(1, '#ffe492');
+    ctx.fillStyle = bg2; U.rr(ctx, cx - barW / 2, barY, Math.max(8, barW * showP), 6, 3); ctx.fill();
+    var hint = this.p >= 1 ? '轻点任意处 · 推门开张' : '正在生火备料…';
+    U.text(ctx, hint, cx, 690, { size: 15, align: 'center', color: '#e6d2a8', alpha: this.p >= 1 ? 0.65 + Math.sin(t * 4) * 0.3 : 0.75 });
   };
   Loading.prototype.describe = function () { return { p: this.p }; };
 
