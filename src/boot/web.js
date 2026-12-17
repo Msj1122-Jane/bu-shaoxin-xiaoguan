@@ -3,6 +3,8 @@
   function boot() {
     var P = BSX.require('platform/web').create();
     var App = BSX.require('app').App;
+    // 发布包把清单直接写进脚本（BSX_MANIFEST），少一次请求，断网双击打开也能玩
+    if (window.BSX_MANIFEST) { window.__app = new App(P, window.BSX_MANIFEST); return; }
     fetch('assets/runtime/manifest.json', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (m) { window.__app = new App(P, m); })
       .catch(function (e) {
