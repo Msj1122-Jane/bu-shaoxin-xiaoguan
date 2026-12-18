@@ -1535,7 +1535,273 @@
    "use": "中式开场与灶台操作美术素材",
    "license": "项目自研生成素材",
    "placeholder": false
+  },
+  {
+   "id": "spr_guifen",
+   "path": "sprites/spr_guifen.png",
+   "bytes": 12908,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "雇工桂芬全身立绘",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    180,
+    37,
+    332,
+    497
+   ]
+  },
+  {
+   "id": "walk_student",
+   "path": "sprites/walk_student.png",
+   "bytes": 23493,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "散客·学生",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    158,
+    37,
+    354,
+    497
+   ]
+  },
+  {
+   "id": "walk_office",
+   "path": "sprites/walk_office.png",
+   "bytes": 22849,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "散客·上班族",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    140,
+    37,
+    372,
+    497
+   ]
+  },
+  {
+   "id": "walk_worker",
+   "path": "sprites/walk_worker.png",
+   "bytes": 21690,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "散客·干活的",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    145,
+    37,
+    366,
+    497
+   ]
+  },
+  {
+   "id": "walk_elder",
+   "path": "sprites/walk_elder.png",
+   "bytes": 23711,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "散客·老人",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    131,
+    37,
+    380,
+    497
+   ]
+  },
+  {
+   "id": "walk_parent",
+   "path": "sprites/walk_parent.png",
+   "bytes": 24067,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "散客·带娃的",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    145,
+    37,
+    365,
+    497
+   ]
+  },
+  {
+   "id": "walk_rider",
+   "path": "sprites/walk_rider.png",
+   "bytes": 23715,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "散客·骑手",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    138,
+    37,
+    375,
+    497
+   ]
+  },
+  {
+   "id": "spr_vlogger",
+   "path": "sprites/spr_vlogger.png",
+   "bytes": 25395,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "late",
+   "use": "配角·探店博主",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    110,
+    38,
+    401,
+    496
+   ]
+  },
+  {
+   "id": "spr_powder",
+   "path": "sprites/spr_powder.png",
+   "bytes": 20788,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "late",
+   "use": "配角·推销员",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    128,
+    38,
+    383,
+    496
+   ]
+  },
+  {
+   "id": "spr_recycler",
+   "path": "sprites/spr_recycler.png",
+   "bytes": 24930,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "late",
+   "use": "配角·收油的",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    134,
+    38,
+    377,
+    496
+   ]
+  },
+  {
+   "id": "spr_tv",
+   "path": "sprites/spr_tv.png",
+   "bytes": 21815,
+   "w": 512,
+   "h": 512,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "late",
+   "use": "配角·记者",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    158,
+    38,
+    353,
+    496
+   ]
+  },
+  {
+   "id": "oil_fresh",
+   "path": "sprites/oil_fresh.png",
+   "bytes": 17833,
+   "w": 256,
+   "h": 256,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "晨备油卡·新油（油龄0–1天）",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    13,
+    13,
+    243,
+    243
+   ]
+  },
+  {
+   "id": "oil_mid",
+   "path": "sprites/oil_mid.png",
+   "bytes": 20920,
+   "w": 256,
+   "h": 256,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "晨备油卡·琥珀旧油（2–3天）",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    13,
+    13,
+    243,
+    243
+   ]
+  },
+  {
+   "id": "oil_old",
+   "path": "sprites/oil_old.png",
+   "bytes": 19079,
+   "w": 256,
+   "h": 256,
+   "source": "Gemini 出图并切图量化（2026-12-17，见 docs/GEMINI_TO_CLAUDE_HANDOFF.md）",
+   "alpha": true,
+   "group": "chars",
+   "use": "晨备油卡·浑浊老油（≥4天）",
+   "license": "待核对：AI 生成素材，上线前确认授权",
+   "placeholder": false,
+   "trim": [
+    13,
+    13,
+    243,
+    243
+   ]
   }
  ],
- "totalBytes": 7524726
+ "totalBytes": 7734094
 }

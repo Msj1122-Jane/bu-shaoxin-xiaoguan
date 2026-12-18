@@ -1,5 +1,5 @@
 (function(){if(window.BSX_OLD)return;
-window.BSX_MANIFEST={"version":1,"cell":256,"entries":[{"id":"bg_room_main","path":"bg/bg_room_main.jpg","w":1280,"h":720,"alpha":false,"group":"boot"},{"id":"bg_room_rain","path":"bg/bg_room_rain.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_room_night","path":"bg/bg_room_night.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_morning","path":"bg/bg_ext_morning.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_rain","path":"bg/bg_ext_rain.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_dusk","path":"bg/bg_ext_dusk.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_kitchen_closeup","path":"bg/bg_kitchen_closeup.jpg","w":768,"h":768,"alpha":false,"group":"late"},{"id":"bg_ending_poster","path":"bg/bg_ending_poster.jpg","w":544,"h":960,"alpha":false,"group":"late"},{"id":"atlas_zhou","path":"atlas/atlas_zhou.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[73,29,203,256],[59,29,186,256],[37,29,177,256],[28,29,182,256],[62,0,213,256],[43,0,194,256],[34,0,171,256],[28,0,174,256],[52,0,207,256],[38,0,205,256],[29,0,205,256],[22,0,164,232],[56,0,215,213],[58,0,172,213],[37,0,182,213],[14,1,134,213]]},{"id":"atlas_regulars","path":"atlas/atlas_regulars.png","w":1024,"h":768,"cols":4,"rows":2,"cellW":256,"cellH":384,"alpha":true,"group":"boot","cellTrim":[[32,20,229,331],[0,8,240,331],[0,31,237,331],[4,15,233,331],[6,45,256,376],[13,54,243,376],[0,58,229,375],[0,77,251,375]]},{"id":"atlas_food","path":"atlas/atlas_food.png","w":1280,"h":1040,"cols":5,"rows":4,"cellW":256,"cellH":260,"alpha":true,"group":"boot","cellTrim":[[34,8,254,211],[27,8,246,211],[14,8,233,211],[4,8,224,211],[0,8,213,211],[41,4,249,215],[19,16,248,209],[9,4,228,215],[0,16,229,213],[0,18,209,214],[53,9,224,237],[15,20,241,233],[9,20,231,233],[4,20,226,233],[0,20,217,233],[31,52,249,252],[22,51,234,252],[8,52,230,253],[4,52,224,252],[0,53,216,253]]},{"id":"atlas_equipment","path":"atlas/atlas_equipment.png","w":768,"h":768,"cols":3,"rows":3,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[26,64,236,245],[26,64,233,245],[13,62,241,248],[53,23,194,219],[0,60,223,212],[0,67,232,206],[40,10,196,191],[0,67,230,202],[16,12,214,214]]},{"id":"atlas_vfx","path":"atlas/atlas_vfx.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[137,174,138,176],[68,81,205,223],[38,71,195,232],[27,71,160,226],[70,64,232,205],[72,69,215,211],[41,72,191,208],[2,40,191,230],[66,35,240,184],[59,40,205,190],[44,43,183,195],[39,61,168,184],[72,25,235,171],[72,34,202,165],[42,28,200,172],[27,25,163,169]]},{"id":"atlas_ui","path":"atlas/atlas_ui.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[58,58,238,240],[49,58,229,240],[38,58,214,240],[12,49,209,248],[51,39,228,256],[36,32,220,219],[30,35,200,232],[13,42,211,221],[68,0,227,218],[18,22,233,217],[20,28,206,256],[24,5,195,223],[64,12,220,175],[31,1,218,187],[19,0,210,194],[18,7,191,184]]},{"id":"spr_xiaosong","path":"sprites/spr_xiaosong.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[41,17,474,503]},{"id":"spr_laoge","path":"sprites/spr_laoge.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[132,47,362,481]},{"id":"spr_ali","path":"sprites/spr_ali.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[99,47,441,478]},{"id":"spr_gong","path":"sprites/spr_gong.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[118,30,375,494]},{"id":"spr_xiaoman","path":"sprites/spr_xiaoman.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[172,28,336,492]},{"id":"spr_xiaozheng","path":"sprites/spr_xiaozheng.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[173,48,345,485]},{"id":"spr_laoqin","path":"sprites/spr_laoqin.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[48,74,472,464]},{"id":"spr_grandpa","path":"sprites/spr_grandpa.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[62,48,434,481]},{"id":"spr_zhou_legacy","path":"sprites/spr_zhou_legacy.png","w":512,"h":512,"alpha":true,"cols":5,"rows":4,"group":"late","trim":[10,7,507,512]},{"id":"icons_resource","path":"sprites/icons_resource.png","w":512,"h":512,"alpha":true,"cols":3,"rows":3,"group":"late"},{"id":"zhou_portraits","path":"sprites/zhou_portraits.png","w":1280,"h":256,"cols":5,"rows":1,"cellW":256,"cellH":256,"alpha":true,"group":"boot"},{"id":"food_icons_6","path":"sprites/food_icons_6.png","w":1086,"h":362,"cols":6,"rows":1,"alpha":true,"group":"late"},{"id":"bg_title","path":"bg/bg_title.jpg","w":1280,"h":720,"alpha":false,"group":"title"},{"id":"bg_street","path":"bg/bg_street.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"map_liuhe","path":"map/map_liuhe.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_tailor","path":"bg/bg_tailor.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_depot","path":"bg/bg_depot.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_lane","path":"bg/bg_lane.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_school","path":"bg/bg_school.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_veg","path":"bg/bg_veg.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_whole","path":"bg/bg_whole.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_park","path":"bg/bg_park.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_hospital","path":"bg/bg_hospital.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_talent","path":"bg/bg_talent.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_wharf_dusk","path":"bg/bg_wharf_dusk.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_wharf_night","path":"bg/bg_wharf_night.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_heyi","path":"bg/bg_heyi.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"spr_heyi","path":"sprites/spr_heyi.png","w":512,"h":512,"alpha":true,"group":"late","trim":[168,46,350,491]},{"id":"spr_landlord","path":"sprites/spr_landlord.png","w":512,"h":512,"alpha":true,"group":"late","trim":[139,22,362,498]},{"id":"spr_hu","path":"sprites/spr_hu.png","w":512,"h":512,"alpha":true,"group":"late","trim":[133,22,379,496]},{"id":"spr_wu","path":"sprites/spr_wu.png","w":512,"h":512,"alpha":true,"group":"late","trim":[153,42,338,482]},{"id":"spr_tangtang","path":"sprites/spr_tangtang.png","w":512,"h":512,"alpha":true,"group":"late","trim":[157,30,350,487]},{"id":"spr_doudou","path":"sprites/spr_doudou.png","w":512,"h":512,"alpha":true,"group":"late","trim":[144,14,341,499]},{"id":"spr_wang","path":"sprites/spr_wang.png","w":512,"h":512,"alpha":true,"group":"late","trim":[81,31,424,487]},{"id":"spr_peer","path":"sprites/spr_peer.png","w":512,"h":512,"alpha":true,"group":"late","trim":[49,25,487,486]},{"id":"spr_inspector","path":"sprites/spr_inspector.png","w":512,"h":512,"alpha":true,"group":"late","trim":[172,8,359,504]},{"id":"map_pins","path":"atlas/map_pins.png","w":512,"h":384,"cols":4,"rows":3,"cellW":128,"cellH":128,"alpha":true,"group":"late"},{"id":"map_marks","path":"atlas/map_marks.png","w":384,"h":128,"cols":3,"rows":1,"cellW":128,"cellH":128,"alpha":true,"group":"late"},{"id":"map_zhou","path":"atlas/map_zhou.png","w":300,"h":480,"cols":4,"rows":4,"cellW":75,"cellH":120,"alpha":true,"group":"late"},{"id":"bg_intro_dawn","path":"bg/bg_intro_dawn.jpg","w":1280,"h":720,"alpha":false,"group":"title"},{"id":"counter_cn","path":"bg/counter_cn.jpg","w":1280,"h":326,"alpha":false,"group":"boot"},{"id":"cn_pot","path":"sprites/cn_pot.png","w":321,"h":340,"alpha":true,"group":"boot"},{"id":"cn_fryer","path":"sprites/cn_fryer.png","w":267,"h":340,"alpha":true,"group":"boot"},{"id":"cn_griddle","path":"sprites/cn_griddle.png","w":318,"h":340,"alpha":true,"group":"boot"},{"id":"cn_boil","path":"sprites/cn_boil.png","w":304,"h":340,"alpha":true,"group":"boot"},{"id":"cn_soy","path":"sprites/cn_soy.png","w":201,"h":280,"alpha":true,"group":"boot"},{"id":"cn_mill","path":"sprites/cn_mill.png","w":179,"h":163,"alpha":true,"group":"boot"},{"id":"cn_sack","path":"sprites/cn_sack.png","w":134,"h":160,"alpha":true,"group":"boot"},{"id":"cn_teaegg","path":"sprites/cn_teaegg.png","w":200,"h":150,"alpha":true,"group":"boot"},{"id":"cn_steamer","path":"sprites/cn_steamer.png","w":191,"h":199,"alpha":true,"group":"boot"},{"id":"cn_plate","path":"sprites/cn_plate.png","w":160,"h":95,"alpha":true,"group":"boot"},{"id":"cn_jar","path":"sprites/cn_jar.png","w":143,"h":160,"alpha":true,"group":"boot"}]};
+window.BSX_MANIFEST={"version":1,"cell":256,"entries":[{"id":"bg_room_main","path":"bg/bg_room_main.jpg","w":1280,"h":720,"alpha":false,"group":"boot"},{"id":"bg_room_rain","path":"bg/bg_room_rain.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_room_night","path":"bg/bg_room_night.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_morning","path":"bg/bg_ext_morning.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_rain","path":"bg/bg_ext_rain.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_ext_dusk","path":"bg/bg_ext_dusk.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_kitchen_closeup","path":"bg/bg_kitchen_closeup.jpg","w":768,"h":768,"alpha":false,"group":"late"},{"id":"bg_ending_poster","path":"bg/bg_ending_poster.jpg","w":544,"h":960,"alpha":false,"group":"late"},{"id":"atlas_zhou","path":"atlas/atlas_zhou.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[73,29,203,256],[59,29,186,256],[37,29,177,256],[28,29,182,256],[62,0,213,256],[43,0,194,256],[34,0,171,256],[28,0,174,256],[52,0,207,256],[38,0,205,256],[29,0,205,256],[22,0,164,232],[56,0,215,213],[58,0,172,213],[37,0,182,213],[14,1,134,213]]},{"id":"atlas_regulars","path":"atlas/atlas_regulars.png","w":1024,"h":768,"cols":4,"rows":2,"cellW":256,"cellH":384,"alpha":true,"group":"boot","cellTrim":[[32,20,229,331],[0,8,240,331],[0,31,237,331],[4,15,233,331],[6,45,256,376],[13,54,243,376],[0,58,229,375],[0,77,251,375]]},{"id":"atlas_food","path":"atlas/atlas_food.png","w":1280,"h":1040,"cols":5,"rows":4,"cellW":256,"cellH":260,"alpha":true,"group":"boot","cellTrim":[[34,8,254,211],[27,8,246,211],[14,8,233,211],[4,8,224,211],[0,8,213,211],[41,4,249,215],[19,16,248,209],[9,4,228,215],[0,16,229,213],[0,18,209,214],[53,9,224,237],[15,20,241,233],[9,20,231,233],[4,20,226,233],[0,20,217,233],[31,52,249,252],[22,51,234,252],[8,52,230,253],[4,52,224,252],[0,53,216,253]]},{"id":"atlas_equipment","path":"atlas/atlas_equipment.png","w":768,"h":768,"cols":3,"rows":3,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[26,64,236,245],[26,64,233,245],[13,62,241,248],[53,23,194,219],[0,60,223,212],[0,67,232,206],[40,10,196,191],[0,67,230,202],[16,12,214,214]]},{"id":"atlas_vfx","path":"atlas/atlas_vfx.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[137,174,138,176],[68,81,205,223],[38,71,195,232],[27,71,160,226],[70,64,232,205],[72,69,215,211],[41,72,191,208],[2,40,191,230],[66,35,240,184],[59,40,205,190],[44,43,183,195],[39,61,168,184],[72,25,235,171],[72,34,202,165],[42,28,200,172],[27,25,163,169]]},{"id":"atlas_ui","path":"atlas/atlas_ui.png","w":1024,"h":1024,"cols":4,"rows":4,"cellW":256,"cellH":256,"alpha":true,"group":"boot","cellTrim":[[58,58,238,240],[49,58,229,240],[38,58,214,240],[12,49,209,248],[51,39,228,256],[36,32,220,219],[30,35,200,232],[13,42,211,221],[68,0,227,218],[18,22,233,217],[20,28,206,256],[24,5,195,223],[64,12,220,175],[31,1,218,187],[19,0,210,194],[18,7,191,184]]},{"id":"spr_xiaosong","path":"sprites/spr_xiaosong.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[41,17,474,503]},{"id":"spr_laoge","path":"sprites/spr_laoge.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[132,47,362,481]},{"id":"spr_ali","path":"sprites/spr_ali.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[99,47,441,478]},{"id":"spr_gong","path":"sprites/spr_gong.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[118,30,375,494]},{"id":"spr_xiaoman","path":"sprites/spr_xiaoman.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[172,28,336,492]},{"id":"spr_xiaozheng","path":"sprites/spr_xiaozheng.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[173,48,345,485]},{"id":"spr_laoqin","path":"sprites/spr_laoqin.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[48,74,472,464]},{"id":"spr_grandpa","path":"sprites/spr_grandpa.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[62,48,434,481]},{"id":"spr_zhou_legacy","path":"sprites/spr_zhou_legacy.png","w":512,"h":512,"alpha":true,"cols":5,"rows":4,"group":"late","trim":[10,7,507,512]},{"id":"icons_resource","path":"sprites/icons_resource.png","w":512,"h":512,"alpha":true,"cols":3,"rows":3,"group":"late"},{"id":"zhou_portraits","path":"sprites/zhou_portraits.png","w":1280,"h":256,"cols":5,"rows":1,"cellW":256,"cellH":256,"alpha":true,"group":"boot"},{"id":"food_icons_6","path":"sprites/food_icons_6.png","w":1086,"h":362,"cols":6,"rows":1,"alpha":true,"group":"late"},{"id":"bg_title","path":"bg/bg_title.jpg","w":1280,"h":720,"alpha":false,"group":"title"},{"id":"bg_street","path":"bg/bg_street.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"map_liuhe","path":"map/map_liuhe.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_tailor","path":"bg/bg_tailor.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_depot","path":"bg/bg_depot.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_lane","path":"bg/bg_lane.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_school","path":"bg/bg_school.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_veg","path":"bg/bg_veg.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_whole","path":"bg/bg_whole.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_park","path":"bg/bg_park.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_hospital","path":"bg/bg_hospital.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_talent","path":"bg/bg_talent.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_wharf_dusk","path":"bg/bg_wharf_dusk.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_wharf_night","path":"bg/bg_wharf_night.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"bg_heyi","path":"bg/bg_heyi.jpg","w":1280,"h":720,"alpha":false,"group":"late"},{"id":"spr_heyi","path":"sprites/spr_heyi.png","w":512,"h":512,"alpha":true,"group":"late","trim":[168,46,350,491]},{"id":"spr_landlord","path":"sprites/spr_landlord.png","w":512,"h":512,"alpha":true,"group":"late","trim":[139,22,362,498]},{"id":"spr_hu","path":"sprites/spr_hu.png","w":512,"h":512,"alpha":true,"group":"late","trim":[133,22,379,496]},{"id":"spr_wu","path":"sprites/spr_wu.png","w":512,"h":512,"alpha":true,"group":"late","trim":[153,42,338,482]},{"id":"spr_tangtang","path":"sprites/spr_tangtang.png","w":512,"h":512,"alpha":true,"group":"late","trim":[157,30,350,487]},{"id":"spr_doudou","path":"sprites/spr_doudou.png","w":512,"h":512,"alpha":true,"group":"late","trim":[144,14,341,499]},{"id":"spr_wang","path":"sprites/spr_wang.png","w":512,"h":512,"alpha":true,"group":"late","trim":[81,31,424,487]},{"id":"spr_peer","path":"sprites/spr_peer.png","w":512,"h":512,"alpha":true,"group":"late","trim":[49,25,487,486]},{"id":"spr_inspector","path":"sprites/spr_inspector.png","w":512,"h":512,"alpha":true,"group":"late","trim":[172,8,359,504]},{"id":"map_pins","path":"atlas/map_pins.png","w":512,"h":384,"cols":4,"rows":3,"cellW":128,"cellH":128,"alpha":true,"group":"late"},{"id":"map_marks","path":"atlas/map_marks.png","w":384,"h":128,"cols":3,"rows":1,"cellW":128,"cellH":128,"alpha":true,"group":"late"},{"id":"map_zhou","path":"atlas/map_zhou.png","w":300,"h":480,"cols":4,"rows":4,"cellW":75,"cellH":120,"alpha":true,"group":"late"},{"id":"bg_intro_dawn","path":"bg/bg_intro_dawn.jpg","w":1280,"h":720,"alpha":false,"group":"title"},{"id":"counter_cn","path":"bg/counter_cn.jpg","w":1280,"h":326,"alpha":false,"group":"boot"},{"id":"cn_pot","path":"sprites/cn_pot.png","w":321,"h":340,"alpha":true,"group":"boot"},{"id":"cn_fryer","path":"sprites/cn_fryer.png","w":267,"h":340,"alpha":true,"group":"boot"},{"id":"cn_griddle","path":"sprites/cn_griddle.png","w":318,"h":340,"alpha":true,"group":"boot"},{"id":"cn_boil","path":"sprites/cn_boil.png","w":304,"h":340,"alpha":true,"group":"boot"},{"id":"cn_soy","path":"sprites/cn_soy.png","w":201,"h":280,"alpha":true,"group":"boot"},{"id":"cn_mill","path":"sprites/cn_mill.png","w":179,"h":163,"alpha":true,"group":"boot"},{"id":"cn_sack","path":"sprites/cn_sack.png","w":134,"h":160,"alpha":true,"group":"boot"},{"id":"cn_teaegg","path":"sprites/cn_teaegg.png","w":200,"h":150,"alpha":true,"group":"boot"},{"id":"cn_steamer","path":"sprites/cn_steamer.png","w":191,"h":199,"alpha":true,"group":"boot"},{"id":"cn_plate","path":"sprites/cn_plate.png","w":160,"h":95,"alpha":true,"group":"boot"},{"id":"cn_jar","path":"sprites/cn_jar.png","w":143,"h":160,"alpha":true,"group":"boot"},{"id":"spr_guifen","path":"sprites/spr_guifen.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[180,37,332,497]},{"id":"walk_student","path":"sprites/walk_student.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[158,37,354,497]},{"id":"walk_office","path":"sprites/walk_office.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[140,37,372,497]},{"id":"walk_worker","path":"sprites/walk_worker.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[145,37,366,497]},{"id":"walk_elder","path":"sprites/walk_elder.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[131,37,380,497]},{"id":"walk_parent","path":"sprites/walk_parent.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[145,37,365,497]},{"id":"walk_rider","path":"sprites/walk_rider.png","w":512,"h":512,"alpha":true,"group":"chars","trim":[138,37,375,497]},{"id":"spr_vlogger","path":"sprites/spr_vlogger.png","w":512,"h":512,"alpha":true,"group":"late","trim":[110,38,401,496]},{"id":"spr_powder","path":"sprites/spr_powder.png","w":512,"h":512,"alpha":true,"group":"late","trim":[128,38,383,496]},{"id":"spr_recycler","path":"sprites/spr_recycler.png","w":512,"h":512,"alpha":true,"group":"late","trim":[134,38,377,496]},{"id":"spr_tv","path":"sprites/spr_tv.png","w":512,"h":512,"alpha":true,"group":"late","trim":[158,38,353,496]},{"id":"oil_fresh","path":"sprites/oil_fresh.png","w":256,"h":256,"alpha":true,"group":"chars","trim":[13,13,243,243]},{"id":"oil_mid","path":"sprites/oil_mid.png","w":256,"h":256,"alpha":true,"group":"chars","trim":[13,13,243,243]},{"id":"oil_old","path":"sprites/oil_old.png","w":256,"h":256,"alpha":true,"group":"chars","trim":[13,13,243,243]}]};
 /* modules.js */
 (function (g) {
   var BSX = g.BSX || (g.BSX = {});
@@ -68,7 +68,24 @@ BSX.define('content/config', function () {
     costUp: { from: 9, to: 16, mul: 1.2 },
     crisis: { rectify: { cash: -40000, burnTo: 35, rep: 6 }, refund: { cash: -26000, rep: -8, burn: -55, laterRep: 5 }, hold: { rep: -3 } },
     rescue: { sell: 30000, borrow: 25000, repay: 30000 },
-    viralFlow: { good: 1.6, plain: 1.25, bad: 1.15 }
+    viralFlow: { good: 1.6, plain: 1.25, bad: 1.15 },
+    generous: { cd: 12, q: 0.12, patience: 4.5 },
+    snapshots: { days: [8, 15, 22] },      // 周快照：这几天的早上自动存一份，通关任一结局后可在招牌墙「翻回这一周」
+    poster: { oilDays: 3, rentPct: 15 },   // 营业志海报：最长一锅油 ≥3 天就对照国标；否则房租占营收 ≥15% 就对照房租；都没有就说老周的工钱
+    goals: {
+      streak3: { text: '连出 3 份正好', need: 3, perk: { rep: 0.3 }, done: '手艺传开了 · 口碑+' },
+      clean6: { text: '不碰偏方出 6 份', need: 6, perk: { rep: 0.3 }, done: '锅里干净 · 口碑+' },
+      nowait4: { text: '4 位客人没久等', need: 4, perk: { rep: 0.3 }, done: '出餐利索 · 口碑+' },
+      gen2: { text: '多加一勺 2 次', need: 2, perk: { flowNext: 1.05 }, done: '街坊记住了 · 明早人多些' }
+    },
+    flash: {
+      rain_crew: { flowNext: 1.06 },
+      rival_spy: { rep: 0.3 },
+      hu_wink: {},
+      kid_coins: { flags: ['kid_coins'], later: { days: 2, fx: { flowNext: 1.04 }, note: '数硬币的那个娃领着他妈来了，说一人一碗。' } },
+      vlog: { rep: 0.3, flowNext: 1.06 },
+      critic: { rep: 0.4 }
+    }
   };
 });
 ;
@@ -142,17 +159,17 @@ BSX.define('content/cast', function () {
   var npcs = {
     landlord: { name: '汪姐', sprite: 'spr_landlord', body: '#8a5a6e', pants: '#3b3440', hair: 'bob', hairCol: '#4a3028', acc: 'keys', skin: 0 },
     hu: { name: '老胡', sprite: 'spr_hu', body: '#3f6a8a', pants: '#2d3440', hair: 'cap', hairCol: '#27323c', acc: 'vest', skin: 1 },
-    powder: { name: '推销员', body: '#c9b037', pants: '#3a3a44', hair: 'short', hairCol: '#1f1712', acc: 'tie', skin: 0 },
+    powder: { name: '推销员', sprite: 'spr_powder', body: '#c9b037', pants: '#3a3a44', hair: 'short', hairCol: '#1f1712', acc: 'tie', skin: 0 },
     inspector: { name: '小陈', sprite: 'spr_inspector', body: '#2f4f7a', pants: '#26303d', hair: 'short', hairCol: '#1f1712', acc: 'clip', skin: 0 },
-    vlogger: { name: '探店博主', body: '#e07a5f', pants: '#3b3b58', hair: 'pony', hairCol: '#5a3020', acc: 'phone', skin: 0 },
-    recycler: { name: '收油的', body: '#5c6b3c', pants: '#3e3a2c', hair: 'cap', hairCol: '#3a3a2a', acc: null, skin: 2 },
-    guifen: { name: '桂芬', body: '#8a6aa0', pants: '#3e3348', hair: 'bun', hairCol: '#2a1a14', acc: 'apron', skin: 1 },
+    vlogger: { name: '探店博主', sprite: 'spr_vlogger', body: '#e07a5f', pants: '#3b3b58', hair: 'pony', hairCol: '#5a3020', acc: 'phone', skin: 0 },
+    recycler: { name: '收油的', sprite: 'spr_recycler', body: '#5c6b3c', pants: '#3e3a2c', hair: 'cap', hairCol: '#3a3a2a', acc: null, skin: 2 },
+    guifen: { name: '桂芬', sprite: 'spr_guifen', body: '#8a6aa0', pants: '#3e3348', hair: 'bun', hairCol: '#2a1a14', acc: 'apron', skin: 1 },
     heyi: { name: '何姨', sprite: 'spr_heyi', body: '#a05a4a', pants: '#4a3a34', hair: 'gray', hairCol: '#c8c2b8', acc: 'apron', skin: 1 },
     peer: { name: '早餐车老板', sprite: 'spr_peer', body: '#a8423a', pants: '#3a2f2a', hair: 'short', hairCol: '#1a1410', acc: 'apron', skin: 2 },
     doudou: { name: '豆豆', sprite: 'spr_doudou', body: '#f0ede4', pants: '#2f4a7a', hair: 'short', hairCol: '#3a2418', acc: 'scarf', skin: 0, kid: true },
     tangtang: { name: '糖糖', sprite: 'spr_tangtang', body: '#f2c6cf', pants: '#6a4a7a', hair: 'pony', hairCol: '#3a2418', acc: null, skin: 0, kid: true },
     aunty: { name: '刘姐', body: '#c86a8a', pants: '#3a3440', hair: 'bob', hairCol: '#3a2018', acc: 'phone', skin: 0 },
-    tv: { name: '记者', body: '#4a5a6a', pants: '#2a2a30', hair: 'bob', hairCol: '#2a1a14', acc: 'cam', skin: 0 },
+    tv: { name: '记者', sprite: 'spr_tv', body: '#4a5a6a', pants: '#2a2a30', hair: 'bob', hairCol: '#2a1a14', acc: 'cam', skin: 0 },
     wu: { name: '吴奶奶', sprite: 'spr_wu', body: '#8a6a7a', pants: '#4a3a34', hair: 'gray', hairCol: '#d8d2c8', acc: 'cane', skin: 1, h: 0.86 },
     wang: { name: '王阿姨', sprite: 'spr_wang', body: '#a05a5a', pants: '#3a3030', hair: 'bun', hairCol: '#a8a29a', acc: null, skin: 1 },
     neighbor: { name: '街坊', body: '#6e8a6a', pants: '#3a3a3a', hair: 'gray', hairCol: '#b8b0a4', acc: null, skin: 1 },
@@ -1420,11 +1437,12 @@ BSX.define('content/scenes', function () {
     { shutter: 'up' }, { sfx: 'shutter' },
     { prop: 'paper', label: '前任的红字条' },
     ['n', '盘下这间短租二十八天的铺子，灶边压着前任老板何姨留下的油渍红字条：'],
-    ['z', '“油三天一换，别省。谁害我关的门，别着了他的道。”——人却一夜没了影。'],
+    ['z', '“油三天一换，别省。别图便宜，着了别个的道。”字写得凶。'],
+    ['n', '干了十一年、口碑这么好的老铺，咋连最宝贝的煎锅都没带走，一夜就撑不住了？'],
     { prop: 'paper', off: true },
     { enter: 'zhao', slot: 1 },
     ['zhao', '哟，新老板？先来碗热粥两根油条——敢用老油我一口就吃得出！'],
-    ['z', '您瞧好！头一锅新油刚滚，现点现炸，保证不烧心！'],
+    ['z', '要得！头一锅新油刚滚，现点现炸，保证不烧心！'],
     { exit: 'zhao' },
     { sfx: 'bell' }
   ] };
@@ -1435,7 +1453,7 @@ BSX.define('content/scenes', function () {
     { prop: 'notebook', label: '何姨的粥谱' },
     ['n', '抽屉最里头藏着本蓝皮粥谱，还夹着张被撕掉半截的散装油送货单。'],
     ['z', '“米一水十二，顺一个方向搅”……背面咋还用红笔圈了个“胡”字？'],
-    ['n', '何姨这么爱惜锅的人，怎么会突然收摊跑路？这铺子水不浅。'],
+    ['n', '账一笔一笔记得清清楚楚，锅擦得照得见人。这么仔细的人，咋就说关就关了？'],
     { fx: { memento: 'm_heyi_note' } },
     { fx: { memento: 'm_recipe' } },
     { do: 'tap', label: '把红字条贴在油锅边' },
@@ -1471,7 +1489,7 @@ BSX.define('content/scenes', function () {
     { do: 'tap', label: '把续租单压在账本底下' },
     { prop: 'lease', off: true }, { sfx: 'page' },
     { fx: { memento: 'm_lease' } },
-    ['n', '钥匙串叮当走远。何姨刚走就有人高价抢门脸，这巧合也太悬了。'],
+    ['n', '钥匙串叮当走远。何姨前脚走，卤菜店后脚就来问。十平米的门脸，盯着的人不少。'],
     { light: 'night' }
   ] };
   main.m09_open = { id: 'm09_open', title: '都涨了', when: 'open', light: 'dawn',
@@ -1520,6 +1538,7 @@ BSX.define('content/scenes', function () {
     ['peer', '周老板，打个招呼。我的车停公交站那头，豆浆一块，油条买一送一。'],
     ['z', '一块？我算过，一杯光豆子就是八毛的本。你从哪儿找补？'],
     ['peer', '先把人拢过来嘛，亏的后头再找补。混口饭，莫见怪。'],
+    ['n', '他说完从兜里摸出个冷馒头啃。自家车上的豆浆，他一口没喝。'],
     ['n', '老葛站在街对面，看看那边红招牌，又看看我这边。'],
     { choice: [
       { label: '不跟', hint: '今天客人少一成半',
@@ -1600,11 +1619,12 @@ BSX.define('content/scenes', function () {
     ['wang', '去外地替小儿子带娃咯。这铺子的粥，我从何姨那阵喝了整整十一年。'],
     ['z', '打听一句，何姨走前抽屉里压着张撕烂的散装油单子，她到底是咋关的门？'],
     ['wang', '先是外头低价车抢客，又有油贩子天天磨她换便宜油。她死倔，宁可多熬两小时硬扛。'],
+    ['wang', '汪姐那头也背着房贷，说卤菜店出得起价，租子要往上走。一碗粥两块五，咋个跟卤菜比？'],
     ['wang', '结果去年冬天膝盖彻底站不住咯，城北女儿连夜把人硬架走的，锅都没来得及收。'],
     ['wang', '你这粥米油厚，喝下去胃里平，跟她有七分像。火候再稳点就全像了。'],
     { prop: 'paper', label: '粥谱一页' },
     ['z', '照何姨的本子抄了一页，您带上，想喝了在儿子家自己熬。'],
-    ['wang', '哟，有心了！铺子守起哈，莫让那些黑心低价把这条街搅浑咯。'],
+    ['wang', '哟，有心了！铺子守起哈。她一个人扛了十一年，你莫也一个人硬扛。'],
     { prop: 'paper', off: true },
     { exit: 'wang' },
     { fx: { set: ['he2'] } }
@@ -1873,6 +1893,7 @@ BSX.define('content/scenes', function () {
     { prop: 'oilcan', label: '散装油' },
     ['hu', '十桶散装油、两箱没票冻肉，半价！货拉进来，明早一开张就净落三百块！'],
     ['z', '……散装白桶？连个厂名和日期都没有。'],
+    ['hu', '我也不瞒你，这批货压我仓库一个月了，冷库电费天天烧，我也等钱回笼。'],
     ['hu', '老哥，明天汪姐可不看你油桶上有没有字，她只认一千二！过了这村没这店咯。'],
     ['n', '我捏了捏围裙兜里那板胃药。二十年前厂里食堂换油，库管也是这么跟我说的。'],
     { if: { cash: [-100000, 1199] },
@@ -2059,8 +2080,10 @@ BSX.define('content/scenes', function () {
     ['z', '黑亮着呢，老秦手把手教我养的。今早现炸了两根油条，还热乎，您给打个分。'],
     ['heyi', '不用咬，隔着油纸闻起就清亮！看来抽屉里那张“胡”字破单子，你真看懂了？'],
     ['z', '正想问您！那个红圈圈着的“胡”字，是批发市场那个老胡？'],
-    ['heyi', '就是他！去年连着三天劝我换没票散装油，我当面撕了单子圈了个字压抽屉底。'],
-    ['heyi', '我膝盖撑不住被迫关门，就怕接手的人被低价晃花眼。你没着他的道，要得！'],
+    ['heyi', '就是他。去年连劝我三天换散装油，我撕了单子圈个字，提醒自己莫松口。'],
+    ['heyi', '他也难，一仓库货压着等钱。关门不怪哪一个人，是好几股劲一起压的。'],
+    ['heyi', '车子抢价、油贩子磨、房租往上走，我这膝盖也不争气。'],
+    ['heyi', '我就怕接手的人一个人硬扛，扛成我这样。你没松口，还有街坊帮衬，要得！'],
     ['n', '她掰了小截油条慢慢嚼着，眼角笑出深纹，像又闻见了柳河街五点半的早风。'],
     { fx: { set: ['he_met'] } }
   ] };
@@ -2584,12 +2607,12 @@ BSX.define('content/scenes', function () {
 /* content/endings.js */
 BSX.define('content/endings', function () {
   var list = [
-    { id: 'E_HONEST', title: '贵是贵点，吃了不烧心', sign: '不烧心小馆',
+    { id: 'E_HONEST', persona: '死磕新油的倔老板', title: '贵是贵点，吃了不烧心', sign: '不烧心小馆',
       mood: '良心正道，凭本事活下来。',
       text: [
-        '写到“心”字那一点，我手抖了一下，漆落得重，在木板上晕开一小圈。',
-        '灶台边何姨那张牛皮纸条已经卷了边，油还是三天一换，进货单贴了一沓又一沓。',
-        '兜里那板揣了一个月的胃药，过了期才想起来扔。'
+        '入冬以后，招牌上“心”字底下那圈晕开的漆早干透了，摸上去有点硌手。',
+        '油还是三天一换。后门的空油桶攒到第五个，收旧货的来拉，说你家的桶干净。',
+        '早上五点半拉门，街上还黑着，头一锅油已经滚了。'
       ],
       letter: { from: 'best', text: '吃完一上午，胃里是平的。明早，老样子。' },
       last: '水开了。我去下米。',
@@ -2605,12 +2628,12 @@ BSX.define('content/endings', function () {
         heyiMet: '小龚带她坐新并线的公交回来喝了一碗粥，她摸了摸老煎锅说“比我养得还亮”。',
         heyiNot: '听老秦说，何姨托人捎话，那口老煎锅归你了。'
       } },
-    { id: 'E_CANTEEN', title: '街坊食堂', sign: '柳河街坊食堂',
+    { id: 'E_CANTEEN', persona: '把铺子开成食堂的人', title: '街坊食堂', sign: '柳河街坊食堂',
       mood: '挣得薄。凳子不够坐。',
       text: [
-        '招牌是粉笔写的，好几个人的笔迹。“堂”字少的那一横是豆豆写的，我踩着凳子添上。',
-        '铁皮盒子里攒不下大钱，可每天六点半，屋里屋外七八张小板凳永远不够坐。',
-        '落一场雨，粉笔字要描一回；街坊们路过，总有人顺手替我把歪掉的凳子扶正。'
+        '入冬以后，粉笔字描到第六回，“堂”字那一横越描越粗，豆豆说那是他的功劳。',
+        '铁皮盒里还是攒不下大钱。凳子又多了三张，各家搬来的，没一张一样高。',
+        '早上六点半照样坐不下，有人端着碗站在门口吃，哈出来的气比粥还白。'
       ],
       letter: { from: 'best', text: '明早我早点来摆凳子。莫给我免单，该收好多收好多。' },
       last: '隔壁的缝纫机还在响。',
@@ -2626,12 +2649,12 @@ BSX.define('content/endings', function () {
         heyiMet: '听说全街凑钱留你，她让女儿转了两百块托老秦送来，说算她一份。',
         heyiNot: '王阿姨打电话告诉她，那间十平米铺子比以前还热闹。'
       } },
-    { id: 'E_PRIVATE', title: '只做熟客的私房小馆', sign: '周记·熟客',
+    { id: 'E_PRIVATE', persona: '记得每个人老样子的掌勺', title: '只做熟客的私房小馆', sign: '周记·熟客',
       mood: '人少了。名字我都叫得出。',
       text: [
-        '门口不排队了，来的人也不看价牌，推门坐下只说三个字：老样子。',
-        '油锅清亮，煎锅养得照得出人影，十平米的小屋里不再手忙脚乱，倒有了摆龙门阵的工夫。',
-        '七点过后街上就静了，夜里我泡米，水刚没过米面，正好泡六个老熟人的份。'
+        '入冬以后，价牌没再改过。来的还是那几张脸，推门带进来一股冷风。',
+        '小本子记满一本，又换了一本。谁的粥要晾温，谁的油条要老一点，不用翻也记得。',
+        '七点过后我能坐下来，跟熟客摆一会儿龙门阵，再去泡明天的米。'
       ],
       letter: { from: 'best', text: '礼拜三给我留个位子。不用问我吃啥子，你记得的。' },
       last: '小本子合上了。',
@@ -2647,12 +2670,12 @@ BSX.define('content/endings', function () {
         heyiMet: '她听完直笑：“我当年图人多累坏了腰，你这样反倒做得长久。”',
         heyiNot: '托龚师傅带话，说这间小铺子终于不用从早站到晚了。'
       } },
-    { id: 'E_REOPEN', title: '整改之后，重新开张', sign: '不烧心小馆',
+    { id: 'E_REOPEN', persona: '跌一跤又把门拉开的人', title: '整改之后，重新开张', sign: '不烧心小馆',
       mood: '关过一回门。又拉起来了。',
       text: [
-        '整改单我没撕，还贴在门里侧；出事那天的日子，我用红笔添在了何姨那张条子底下。',
-        '重开头一个钟头冷清得很，只来了三个人，油锅滋滋响着，像在等一个判词。',
-        '第四个在门口站了一阵，抬头看了看新写上去的招牌，伸手推开了门。'
+        '入冬以后，门里侧那张整改单褪了色。我没撕，旁边又贴满了进货单。',
+        '有些老客再没回来，我也不去打听，每天照样把空油桶摆在后门。',
+        '重开那天在门口站了半天的那个人，现在是常客了，坐靠里那张桌子。'
       ],
       letter: { from: 'best', text: '重新开张那天我来了。粥跟头几天一个味。往后我还来。' },
       last: '门上的铃响了一下。',
@@ -2668,12 +2691,12 @@ BSX.define('content/endings', function () {
         heyiMet: '她拍拍你的手背：“省下来的都要还，还好你还了。”',
         heyiNot: '没人跟她提那场风波，只说新老板油换得很勤。'
       } },
-    { id: 'E_PILLS', title: '胃药和账单', sign: '周记早点',
+    { id: 'E_PILLS', persona: '账本与良心走钢丝的人', title: '胃药和账单', sign: '周记早点',
       mood: '钱还在。门口没人等。',
       text: [
-        '收银台上三盒胃药空了一盒，零钱盒换成了带锁的铁皮箱。',
-        '“周记早点”四个字很正，挂到哪条街都行。',
-        '六点整头班车进站，没人下车，我抠出两颗胃药干咽了。'
+        '入冬以后，铁皮箱里的票子越来越整，门口排队的人越来越少。',
+        '胃药换成了大盒的，搁在收银台底下，客人看不见。',
+        '早上六点，头班车进站又开走。我站在灶台边，等第一个推门的人。'
       ],
       letter: { from: 'song', text: '周叔，护士站小黑板上你家的电话，我擦了。哪天换了油，你说一声，我再写上。' },
       last: '药盒没合上，搁在手边。',
@@ -2689,12 +2712,12 @@ BSX.define('content/endings', function () {
         heyiMet: '听龚师傅说你换了老胡的散装油，她把那罐没送出去的泡菜收进了柜底。',
         heyiNot: '城北小区安静如常，她再也没打听过柳河街的事。'
       } },
-    { id: 'E_FAREWELL', title: '搬走那天，常客来送行', sign: '',
+    { id: 'E_FAREWELL', persona: '被一条街送出门的人', title: '搬走那天，常客来送行', sign: '',
       mood: '店没留住。板子背面写满了。',
       text: [
-        '招牌正面到底没写字，翻过来背面签满了名字，圆珠笔的、蜡笔的，最底下是茶缸底印的一个圈。',
-        '我解下洗发白的围裙把白板包了两层，夹在胳膊底下，回头看了一眼擦得锃亮的灶台。',
-        '二十八天不算长，没留住这间十平米的铺子，可整条柳河街送了我半条巷子。'
+        '入冬以后，那块白板一直立在出租屋门后，签名那面朝里。',
+        '我在城那头一个菜市场门口找了份帮工，早上四点起，熬别人家的粥。',
+        '搅锅的时候，我还是照何姨本子上写的，顺一个方向搅。'
       ],
       letter: { from: 'best', text: '板子你带走。哪天在别处开张了，翻过来接着签。' },
       last: '白板背面朝里，捆在车上。',
@@ -2710,11 +2733,11 @@ BSX.define('content/endings', function () {
         heyiMet: '她让人带话：“铺子租期有头，手艺带在身上没头。”',
         heyiNot: '那口老煎锅被你用旧报纸包好带走了，粥谱夹在里头。'
       } },
-    { id: 'E_TRANSFER', title: '转让', sign: '',
+    { id: 'E_TRANSFER', persona: '没扛过房租的手艺人', title: '转让', sign: '',
       mood: '账本停在那一页。',
       text: [
-        '钥匙在兜里揣了一上午，交出去时是温的。招牌一个字没写，汪姐说倒省得接手卖卤菜的铲。',
-        '煎锅没带走，扣在灶台底下，卷帘门拉下来，锁舌“咔哒”一声。'
+        '入冬以后，那间铺子挂上了卤菜店的招牌，门口支起一口大卤锅。',
+        '有一回坐 7 路车路过，我没下车。卷帘门拉着，上头贴着“今日卤味”。'
       ],
       letter: { from: 'qin', text: '锅我看见了，还在灶台底下。新来的要是不会养，我教他。' },
       last: '招牌还是白的。',
@@ -2730,12 +2753,12 @@ BSX.define('content/endings', function () {
         heyiMet: '柳河街十平米的早饭香断了，只有抽屉里那张字写得凶的条子还压在角落。',
         heyiNot: '柳河街十平米的早饭香断了，只有抽屉里那张字写得凶的条子还压在角落。'
       } },
-    { id: 'E_SOMEONE', title: '月底那天，还是有人来了', sign: '小馆',
+    { id: 'E_SOMEONE', persona: '熬到月底还有人等的人', title: '月底那天，还是有人来了', sign: '小馆',
       mood: '平常的一个月。月底那天也平常。',
       text: [
-        '招牌先写了“小馆”两个字，前头空着三个字的地方，风一吹，新漆还带着点松节油味。',
-        '这二十八天没发大财，也没惹大祸，算盘打来打去，日子就像一锅不咸不淡的白粥。',
-        '有人问前头空的写啥子，我说再想想。明天的油是新的，这个我晓得。'
+        '入冬以后，招牌前头那三个字的地方还空着，落了层灰，我拿抹布擦过两回。',
+        '账算下来不赔不赚，日子像一锅不咸不淡的白粥，喝下去胃里是平的。',
+        '又有人问前头空的写啥子。我说等我想好。油是今早新换的。'
       ],
       letter: { from: 'best', text: '也没啥子特别的。就是早上走到这儿，脚自己就拐进来了。' },
       last: '“老样子。”',
@@ -2770,6 +2793,7 @@ BSX.define('content/endings', function () {
     { need: { flags: ['s_curtain_open'] }, text: '后厨的帘子拉开过一回，后来就没再拉上。' },
     { need: { flags: ['man_curtain'] }, text: '门口那幅帘子是小满缝的，针脚比买的密。' },
     { need: { flags: ['ge_credit'] }, text: '账本从月中起换了笔迹。一笔一笔，对得上。' },
+    { need: { flags: ['kid_coins'] }, text: '数硬币的那个娃画了张画塞进门缝：一碗冒白气的粥，碗边写着“周爷爷”。' },
     { need: { flags: ['e_leftover_give'] }, text: '头几天剩的粥挂在门把上。第二天，袋子总是空的。' },
     { need: { flags: ['hood'] }, text: '排烟罩装上以后，隔壁的后窗又开了。' },
     { need: { flags: ['returned_extra'] }, text: '赵爷爷多给的钱，你追出去还了。是豆豆伸手接的。' },
@@ -2782,7 +2806,28 @@ BSX.define('content/endings', function () {
     { need: { affSum: [40] }, text: '小本子上记了八个人的老样子。有几条划了重写。' },
     { need: { burn: [0, 45] }, text: '何姨的条子还贴在灶台边。油，大体是照它换的。' }
   ];
-  return { list: list, echoes: echoes };
+  var reality = {
+    title: '附录 · 现实对照',
+    note: '上面是这一局的账，下面是现实。行业数取调研餐企均值，只作对照。',
+    rows: {
+      oil: { label: '换油', real: '国标：煎炸中的油，极性组分 ≤27%、酸价 ≤5 mg/g', src: 1 },
+      goods: { label: '食材占营收', real: '餐饮企业均值 42.1%', src: 2 },
+      labor: { label: '人工占营收', real: '餐饮企业均值 22.2%', src: 2 },
+      rent: { label: '房租占营收', real: '餐饮企业均值 9.7%（含物业）', src: 2 },
+      life: { label: '这间铺子', real: '2024 年餐饮店平均寿命约 16.9 个月', src: 3 }
+    },
+    poster: {
+      oil: ['最长一锅油，用了 {n} 天', '国标：煎炸中的油，极性组分 ≤27% · GB 2716-2018'],
+      rent: ['房租吃掉营收的 {n}%', '餐饮企业均值 9.7% · 中国饭店协会 2024'],
+      labor: ['老周自己的工钱：¥0', '餐饮企业人工成本均值占营收 22.2% · 中国饭店协会 2024']
+    },
+    sources: [
+      '① GB 2716-2018《食品安全国家标准 植物油》表 2',
+      '② 中国饭店协会 2024 年餐饮企业成本均值，转引自勤策消费研究《2026 年中国餐饮行业报告》',
+      '③ 红餐网 2025-11-15 报道，红餐网联合创始人樊宁所述'
+    ]
+  };
+  return { list: list, echoes: echoes, reality: reality };
 });
 ;
 /* content/ambient.js */
@@ -3209,7 +3254,7 @@ BSX.define('content/story', function (require) {
   END_IDS.forEach(function (id) { if (!endById[id]) endById[id] = { id: id, title: endTitles[id], sign: id === 'E_HONEST' ? '不烧心小馆' : '', mood: '', text: [endTitles[id] + '。'], letter: { from: 'best', text: '明天还开吧？' }, last: '' }; });
   return {
     regs: regs, regIds: Cast.regIds, scenes: scenes, events: sc.events || [], mainBy: mainBy, pressure: pressure, autoClose: autoClose, townScenes: townScenes, idle: idle, mementos: mementos, facts: facts,
-    endings: endById, endIds: END_IDS, echoes: endings.echoes || [], ambient: ambient,
+    endings: endById, endIds: END_IDS, echoes: endings.echoes || [], reality: endings.reality || null, ambient: ambient,
     scene: function (id) { return scenes[id] || null; },
     memento: function (id) { return mementos[id] || { name: id, text: '', kind: 'paper' }; },
     who: function (id) { return regs[id] ? regs[id].name : Cast.npcs[id] ? Cast.npcs[id].name : id === 'z' ? '老周' : id; }
@@ -3566,6 +3611,23 @@ BSX.define('core/run', function (require) {
   }
   function satisfaction(qAvg, waitFrac, bonus) { return clamp(qAvg * (waitFrac < 0.5 ? 1 : 1 - (waitFrac - 0.5) * 0.5) + (bonus || 0), 0, 1.1); }
   function grade(sat) { return sat >= C.delight ? 'delight' : sat >= C.fine ? 'fine' : 'meh'; }
+  function powderOn(s) { return !!(s.flags.powder_used && !s.flags.e_powder_admit); }
+  function goalKind(s) { var g = s.day % 3; return g === 1 ? 'streak3' : g === 2 ? (powderOn(s) ? 'clean6' : 'nowait4') : 'gen2'; }
+  function flashKind(s) {
+    var rainy = s.today && s.today.weather === 'rain', fk = s.day % 6;
+    if (rainy && s.day % 2 === 0) return 'rain_crew';
+    if (s.day >= 9 && fk === 0) return 'rival_spy';
+    if (s.day >= 4 && powderOn(s) && (fk === 4 || (s.oil.age >= 2 && fk === 2))) return 'hu_wink';
+    if (fk === 3) return 'kid_coins';
+    if (fk === 1) return 'vlog';
+    if (fk === 2) return 'critic';
+    return 'cheer';
+  }
+  function addPerk(res, pk) {
+    if (!pk) return; var r = res.perk || (res.perk = { rep: 0, flowNext: 1, flags: [] });
+    if (pk.rep) r.rep += pk.rep; if (pk.flowNext) r.flowNext *= pk.flowNext; if (pk.flags) r.flags = r.flags.concat(pk.flags);
+    if (pk.later) (r.later || (r.later = [])).push(pk.later);
+  }
   function finishService(s, res) {
     var t = s.today, p = s.plan, st = s.stats, k;
     var fixed = C.utilities + (s.helper ? C.helperWage : 0);
@@ -3574,6 +3636,12 @@ BSX.define('core/run', function (require) {
     if (p.post) rd += t.oilAge <= 1 && p.mat >= 1 ? 0.3 : t.oilAge >= 3 ? -0.5 : 0.1;
     if (s.flags.e_leftover_give && res.leftover >= 3) { rd += 0.15; st.given += res.leftover; }
     if (s.crisis === 'hold') rd -= 0.55;
+    var pk = res.perk || {};
+    if (pk.rep) rd += pk.rep;
+    if (pk.flowNext && pk.flowNext !== 1) s.nextFlow = (s.nextFlow || 1) * pk.flowNext;
+    var fresh = (pk.flags || []).filter(function (f) { return !s.flags[f]; });
+    fresh.forEach(function (f) { s.flags[f] = s.day; });
+    if (fresh.length) (pk.later || []).forEach(function (l) { Cond.apply(s, { later: l }); });
     if (rd > 0 && s.rep > 80) rd *= 0.45;
     rd = clamp(rd, -C.repDayCap, C.repDayCap);
     s.rep = clamp(s.rep + rd, 0, 100);
@@ -3693,6 +3761,16 @@ BSX.define('core/run', function (require) {
     var save = s.early; if (s.day < s.days && !s.early) return;
     s.flags['end_' + ending(s).slice(2)] = s.day; s.early = save;
   }
+  function ledger(s) {
+    var rev = 0, goods = 0, labor = 0, rent = 0, oilMax = 0, days = 0;
+    s.hist.forEach(function (h) {
+      rev += (h.rev || 0) + (h.tips || 0) + (h.pre ? h.pre.rev || 0 : 0); goods += (h.goods || 0) + (h.oil || 0);
+      labor += Math.max(0, (h.fixed || 0) - C.utilities); rent += h.rent || 0;
+      if (!h.closed) { days++; oilMax = Math.max(oilMax, h.oilAge || 0); }
+    });
+    function pct(v) { return rev > 0 ? Math.round(v / rev * 1000) / 10 : 0; }
+    return { rev: rev, goods: goods, labor: labor, rent: rent, goodsPct: pct(goods), laborPct: pct(labor), rentPct: pct(rent), oilMax: oilMax, oilChanges: s.stats.oilChanges || 0, days: days };
+  }
   function best(s) { var b = null, v = -1; Cast.regIds.forEach(function (id) { if (s.reg[id].met && s.reg[id].aff > v) { v = s.reg[id].aff; b = id; } }); return b || 'zhao'; }
   function epilogue(s) {
     var out = { echoes: [], people: [] }, h = Cond.read(s);
@@ -3731,7 +3809,7 @@ BSX.define('core/run', function (require) {
     SCHEMA: SCHEMA, create: create, beginDay: beginDay, openShop: openShop, buildService: buildService, finishService: finishService, closedDay: closedDay, sceneDone: sceneDone, toNight: toNight, toTown: toTown, nextDay: nextDay,
     price: price, unitCost: unitCost, available: available, menuChoices: menuChoices, setsOn: setsOn, usesOil: usesOil, stationsToday: stationsToday, hotCount: hotCount, skillLv: skillLv, features: features,
     planCost: planCost, setMenu: setMenu, whyNot: whyNot, suggest: suggest, setStock: setStock, setMat: setMat, canBuy: canBuy, buy: buy, rentDue: rentDue,
-    satisfaction: satisfaction, grade: grade, expand: expand, parseItem: parseItem, ending: ending, stats: stats, best: best, epilogue: epilogue, addLog: addLog, costUpNow: costUpNow,
+    satisfaction: satisfaction, grade: grade, powderOn: powderOn, goalKind: goalKind, flashKind: flashKind, addPerk: addPerk, expand: expand, parseItem: parseItem, ending: ending, stats: stats, best: best, ledger: ledger, epilogue: epilogue, addLog: addLog, costUpNow: costUpNow,
     newLegacy: newLegacy, record: record
   };
 });
@@ -3739,7 +3817,8 @@ BSX.define('core/run', function (require) {
 /* core/save.js */
 BSX.define('core/save', function (require) {
   var Run = require('core/run');
-  var KEYS = { run: 'bsx.run.v4', runBak: 'bsx.run.v4.bak', legacy: 'bsx.legacy.v2', legacyBak: 'bsx.legacy.v2.bak', settings: 'bsx.settings.v2', old: ['bsx-seven-day-v1', 'bsx-seven-day-v1-backup', 'bsx.run.v2', 'bsx.run.v3'] };
+  var C = require('content/config');
+  var KEYS = { run: 'bsx.run.v4', runBak: 'bsx.run.v4.bak', snaps: 'bsx.snaps.v1', legacy: 'bsx.legacy.v2', legacyBak: 'bsx.legacy.v2.bak', settings: 'bsx.settings.v2', old: ['bsx-seven-day-v1', 'bsx-seven-day-v1-backup', 'bsx.run.v2', 'bsx.run.v3'] };
   function checksum(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
   function wrap(obj) { var body = JSON.stringify(obj); return JSON.stringify({ c: checksum(body), b: body, at: Date.now() }); }
   function unwrap(str) {
@@ -3756,6 +3835,7 @@ BSX.define('core/save', function (require) {
   function migrate(s) { return s; }
   function Store(storage) { this.st = storage; this.notice = null; }
   Store.prototype.saveRun = function (s) {
+    this.snapshot(s);
     var str = wrap(s);
     var prev = this.st.get(KEYS.run);
     try { if (prev) this.st.set(KEYS.runBak, prev); this.st.set(KEYS.run, str); return true; }
@@ -3773,6 +3853,22 @@ BSX.define('core/save', function (require) {
   };
   Store.prototype.hasRun = function () { var r = this.loadRun(); return !!(r && r.state.phase !== 'ended'); };
   Store.prototype.clearRun = function () { this.st.remove(KEYS.run); this.st.remove(KEYS.runBak); };
+  Store.prototype.readSnaps = function () { var a = unwrap(this.st.get(KEYS.snaps)); return a.ok && a.data && typeof a.data === 'object' ? a.data : {}; };
+  Store.prototype.snapshot = function (s) {
+    if (!s || s.phase !== 'prep' || C.snapshots.days.indexOf(s.day) < 0) return false;
+    s.snapped = s.snapped || {}; if (s.snapped[s.day]) return false;
+    s.snapped[s.day] = true;
+    var all = this.readSnaps(); all[s.day] = { at: Date.now(), gen: s.gen, seed: s.seed, cash: s.cash, rep: s.rep, burn: s.burn, b: JSON.stringify(s) };
+    try { this.st.set(KEYS.snaps, wrap(all)); return true; } catch (e) { delete s.snapped[s.day]; return false; }
+  };
+  Store.prototype.listSnaps = function () {
+    var all = this.readSnaps();
+    return C.snapshots.days.filter(function (d) { return all[d] && typeof all[d].b === 'string'; }).map(function (d) { var x = all[d]; return { day: d, gen: x.gen, cash: x.cash, rep: x.rep, burn: x.burn, at: x.at }; });
+  };
+  Store.prototype.loadSnap = function (day) {
+    var x = this.readSnaps()[day]; if (!x) return null;
+    try { var s = migrate(JSON.parse(x.b)); return validRun(s) ? s : null; } catch (e) { return null; }
+  };
   Store.prototype.saveLegacy = function (l) { var prev = this.st.get(KEYS.legacy); try { if (prev) this.st.set(KEYS.legacyBak, prev); this.st.set(KEYS.legacy, wrap(l)); return true; } catch (e) { this.notice = '店史写入失败'; return false; } };
   Store.prototype.loadLegacy = function () {
     var a = unwrap(this.st.get(KEYS.legacy)); if (a.ok) return a.data;
@@ -3819,10 +3915,14 @@ BSX.define('core/sim', function (require) {
     for (var k in sets) { var n = Math.floor(sets[k] / D.byId[k].set.length); if (n > 0) { var parts = 0; D.byId[k].set.forEach(function (p) { parts += Run.price(s, p); }); sum -= n * (parts - Run.price(s, k)); } }
     return sum;
   }
-  function service(s, plan, prof) {
+  function service(s, plan, prof, pol) {
+    pol = pol || {};
     var h = { rng: (plan.seed ^ 0x51ed) >>> 0 }, res = { revenue: 0, tips: 0, served: 0, walked: 0, balked: 0, soldout: 0, delighted: 0, fine: 0, meh: 0, qSum: 0, qN: 0, waitSum: 0, waitN: 0, sold: {}, cooked: {}, want: {}, wasted: 0, burnAdd: 0, regs: {}, log: [], quotes: [], creditSum: 0 };
     var stock = {}, k; s.plan.menu.forEach(function (id) { stock[id] = s.plan.stock[id] || 0; });
     var queue = [], counter = [], ai = 0, t = 0, dt = 0.25, work = 0, arr = plan.arrivals, treat = false;
+    var G = C.generous, lastGen = -99, genUsed = 0, streak = 0, gid = Run.goalKind(s), goal = { def: C.goals[gid], cur: 0, done: false };
+    var fk = Run.flashKind(s), FN = { rain_crew: [2, 0.75], rival_spy: [1, 0.9], hu_wink: [2, 0.78], kid_coins: [1, 0], vlog: [1, 0.9], critic: [2, 0.8] }[fk], flash = FN ? { need: FN[0], minQ: FN[1], cur: 0, t0: plan.len * 0.34, dur: fk === 'vlog' ? 18 : fk === 'rival_spy' ? 20 : fk === 'kid_coins' ? 24 : 22, done: false } : null;
+    function goalTick(n) { if (goal.done) return; goal.cur = n == null ? goal.cur + 1 : Math.max(goal.cur, n); if (goal.cur >= goal.def.need) { goal.done = true; Run.addPerk(res, goal.def.perk); } }
     var rate = prof.rate * (s.helper ? 1.18 : 1) * (1 + 0.04 * (Run.skillLv(s, 'fryer') + Run.skillLv(s, 'pot')));
     function pickDish(l) { if (l.d) return s.plan.menu.indexOf(l.d) >= 0 && stock[l.d] > 0 ? l.d : null; var c = s.plan.menu.filter(function (id) { return D.byId[id].tags.indexOf(l.wish) >= 0 && stock[id] > 0; }); return c[0] || null; }
     function open(c) { return c.lines.filter(function (l) { return !l.got && !l.dead; }); }
@@ -3836,6 +3936,7 @@ BSX.define('core/sim', function (require) {
       var sat = Run.satisfaction(qa, wf, remembered ? 0.04 : 0) - dead * 0.07 - (timedOut ? 0.22 : 0) - (c.lines.length - got.length - dead) * 0.1 + (c.treated ? 0.1 : 0), g = Run.grade(sat);
       res.served++; res.waitSum += wf; res.waitN++;
       if (g === 'delight') res.delighted++; else if (g === 'fine') res.fine++; else res.meh++;
+      if (gid === 'nowait4' && !timedOut && wf < 0.5) goalTick();
       var pay = priceOf(s, c.lines), tip = 0;
       if (c.treated) pay = 0;
       if (g === 'delight' && !c.treated && R.rand(h) < c.tip * 0.6) tip = C.tip.delight;
@@ -3868,7 +3969,12 @@ BSX.define('core/sim', function (require) {
         stock[dish]--; res.cooked[dish] = (res.cooked[dish] || 0) + 1;
         var qv = clamp(prof.q + (R.rand(h) - 0.5) * (prof.qVar || 0.2) + C.matQ[s.plan.mat] + (s.today.pantryQ || 0) + (d.oil ? C.oilQ(s.oil.age) : 0) - (l.mod ? (1 - prof.q) * 0.5 : 0), 0.2, 1);
         if (d.cook && R.rand(h) < (1 - prof.q) * 0.25) { res.wasted++; work -= d.cook ? 1.15 : 0.8; continue; }
+        var gen = false;
+        if (pol.gen && t - lastGen >= G.cd && stock[dish] > 2 && (counter.some(function (o) { return o !== cc && !o.peek && o.patience / o.pmax < 0.4; }) || (gid === 'gen2' && !goal.done) || (fk === 'kid_coins' && flash && !flash.done && t >= flash.t0))) { stock[dish]--; lastGen = t; genUsed++; gen = true; qv = Math.min(1, qv + G.q); counter.forEach(function (o) { if (o !== cc) o.patience = Math.min(o.pmax, o.patience + G.patience); }); }
         l.got = true; l.q = qv; l.gave = dish; res.qSum += qv; res.qN++;
+        if (qv >= 0.9) streak++; else if (qv < 0.72) streak = 0;
+        if (gid === 'streak3') goalTick(streak); else if (gid === 'gen2' && gen) goalTick(); else if (gid === 'clean6' && !pol.powder) goalTick();
+        if (flash && !flash.done && t >= flash.t0 && t <= flash.t0 + flash.dur && (fk === 'kid_coins' ? gen : qv >= flash.minQ)) { if (++flash.cur >= flash.need) { flash.done = true; Run.addPerk(res, C.flash[fk]); } }
         if (d.oil) res.burnAdd += C.oilBurn(s.oil.age, s.oil.bulk);
         work -= d.cook ? 1.15 : 0.8;
         if (!open(cc).length) finish(cc, false);
@@ -3882,7 +3988,7 @@ BSX.define('core/sim', function (require) {
       if (t >= plan.len && ai >= arr.length && !queue.length && !counter.length) break;
     }
     var left = {}, n = 0; for (k in stock) if (stock[k] > 0) { left[k] = stock[k]; n += stock[k]; }
-    res.leftovers = left; res.leftover = n;
+    res.leftovers = left; res.leftover = n; res.genUsed = genUsed;
     return res;
   }
   function prep(s, pol) {
@@ -3906,7 +4012,7 @@ BSX.define('core/sim', function (require) {
       if (t.open && !t.openDone) { scene(s, t.open, pol.choose); t.openDone = true; }
       if (s.day > 1) prep(s, pol);
       Run.openShop(s);
-      var plan = Run.buildService(s), res = service(s, plan, pol.skill);
+      var plan = Run.buildService(s), res = service(s, plan, pol.skill, pol);
       Run.finishService(s, res);
       (t.found || []).forEach(function (f) { Cond.apply(s, { memento: f.memento }); });
       (t.closeList || []).forEach(function (id) { scene(s, id, pol.choose); });
@@ -3923,14 +4029,14 @@ BSX.define('core/sim', function (require) {
   var RENEW = [/续租/, /凑/];
   function pol(o, pats) { o.choose = byLabel.apply(null, pats); return o; }
   var policies = {
-    average: pol({ skill: SK.ok, price: 1, mat: 1, buy: ['shelf', 'burner'] }, RENEW.concat([/推回去涨五毛|照常|照价|只要有票|自己扛|等修完|接十五|再等等|正规|回收站|自己当/])),
-    honest: pol({ skill: SK.good, price: 2, mat: 2, post: true, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['hood', 'shelf', 'burner'] }, RENEW.concat([/推回去涨五毛|拒绝|只要有票|贴出|认了|公开|整改|先问|回收站|照价|不拍|买桶装|自己扛|等修完|明早来|留给/])),
-    canteen: pol({ skill: SK.good, price: 0, mat: 1, stockMul: 1.15, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['bigpot', 'awning', 'shelf'] }, RENEW.concat([/硬扛不涨价|自己扛|加量|不收钱|留给|全接|明早来|先问|只收皮|只要有票|拒绝|回收站/])),
-    private_: pol({ skill: SK.good, price: 2, mat: 2, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['shelf', 'burner', 'hood'] }, RENEW.concat([/推回去涨五毛|只要有票|拒绝|涨价|照价|不接|不拍|回收站|照牌价/])),
-    cheapskate: pol({ skill: SK.sloppy, price: 0, mat: 0, oil: function (s) { return s.oil.age >= 6 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/硬扛不涨价|收下|别声张|卖给|换老胡|新米|不理|退赔|照常|烧开/])),
-    pills: pol({ skill: { rate: 0.44, q: 0.92, qVar: 0.14, chat: 0.1, remember: 0.3, returnExtra: false }, price: 1, mat: 0, oil: function (s) { return s.oil.age >= 7 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/收下这批货|收下|别声张|卖给|换老胡|新米|不理|硬撑|照常|烧开/])),
+    average: pol({ gen: true, skill: SK.ok, price: 1, mat: 1, buy: ['shelf', 'burner'] }, RENEW.concat([/推回去涨五毛|照常|照价|只要有票|自己扛|等修完|接十五|再等等|正规|回收站|自己当/])),
+    honest: pol({ gen: true, skill: SK.good, price: 2, mat: 2, post: true, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['hood', 'shelf', 'burner'] }, RENEW.concat([/推回去涨五毛|拒绝|只要有票|贴出|认了|公开|整改|先问|回收站|照价|不拍|买桶装|自己扛|等修完|明早来|留给/])),
+    canteen: pol({ gen: true, skill: SK.good, price: 0, mat: 1, stockMul: 1.15, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['bigpot', 'awning', 'shelf'] }, RENEW.concat([/硬扛不涨价|自己扛|加量|不收钱|留给|全接|明早来|先问|只收皮|只要有票|拒绝|回收站/])),
+    private_: pol({ gen: true, skill: SK.good, price: 2, mat: 2, oil: function (s) { return s.oil.age >= 2 ? 'new' : 'keep'; }, buy: ['shelf', 'burner', 'hood'] }, RENEW.concat([/推回去涨五毛|只要有票|拒绝|涨价|照价|不接|不拍|回收站|照牌价/])),
+    cheapskate: pol({ powder: true, skill: SK.sloppy, price: 0, mat: 0, oil: function (s) { return s.oil.age >= 6 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/硬扛不涨价|收下|别声张|卖给|换老胡|新米|不理|退赔|照常|烧开/])),
+    pills: pol({ powder: true, skill: { rate: 0.44, q: 0.92, qVar: 0.14, chat: 0.1, remember: 0.3, returnExtra: false }, price: 1, mat: 0, oil: function (s) { return s.oil.age >= 7 ? 'bulk' : 'keep'; }, buy: ['fryer'] }, RENEW.concat([/收下这批货|收下|别声张|卖给|换老胡|新米|不理|硬撑|照常|烧开/])),
     reopen: pol({ skill: SK.ok, price: 1, mat: 0, oil: function (s) { return s.crisis && s.crisis !== 'pending' ? (s.oil.age >= 2 ? 'new' : 'keep') : 'keep'; }, buy: [] }, RENEW.concat([/推回去涨五毛|收下|别声张|卖给|换老胡|整改|认了|公开/])),
-    leave: pol({ skill: SK.good, price: 1, mat: 1, buy: ['shelf'] }, [/不签/]),
+    leave: pol({ gen: true, skill: SK.good, price: 1, mat: 1, buy: ['shelf'] }, [/不签/]),
     broke: pol({ skill: SK.slow, price: 2, mat: 2, stockMul: 2.2, oil: function () { return 'new'; }, buy: ['burner', 'hood', 'shelf', 'bigpot', 'awning', 'fryer', 'board'], reckless: true }, [/不签|免单|自己扛|不收钱|买桶装|再撑/])
   };
   var reopenPre = policies.reopen.choose;
@@ -4157,7 +4263,7 @@ BSX.define('game/assets', function (require) {
         cb(err, img);
       });
     }
-    list.forEach(function (e) {
+    function each(e) {
       load(e, 0, function (err, img) {
         n++;
         if (err) { A.errors.push({ id: e.id, path: e.path, msg: String(err.message || err) }); A.imgs[e.id] = A.P.devMode ? placeholder(e) : null; A.failed[e.id] = true; }
@@ -4166,8 +4272,14 @@ BSX.define('game/assets', function (require) {
         onProgress && onProgress(n / list.length, e.id);
         if (--left === 0) { A.groupState[g] = 'done'; done && done(); }
       });
-    });
+    }
+    var subs = [];
+    list.forEach(function (e) { var d = e.path.split('/')[0]; if (A.SUBS[d] && subs.indexOf(d) < 0) subs.push(d); });
+    if (!subs.length || !A.P.loadSub) { list.forEach(each); return; }
+    var k = subs.length;
+    subs.forEach(function (d) { A.P.loadSub(d, function () { if (--k === 0) list.forEach(each); }); });
   };
+  A.SUBS = { bg: 1, sprites: 1 };
   function placeholder(e) {
     var c = A.P.createCanvas(e.w || 256, e.h || 256), x = c.getContext('2d');
     for (var i = 0; i < c.width; i += 32) for (var j = 0; j < c.height; j += 32) { x.fillStyle = ((i + j) / 32) % 2 ? '#ff00ff' : '#222'; x.fillRect(i, j, 32, 32); }
@@ -4254,11 +4366,11 @@ BSX.define('game/assets', function (require) {
 /* game/audio.js */
 BSX.define('game/audio', function (require) {
   'use strict';
-  var Au = { ctx: null, P: null, vol: { music: 0.5, sfx: 0.8 }, muted: false, mood: null, log: [] };
+  var Au = { ctx: null, P: null, vol: { music: 0.5, sfx: 0.8, voice: 0.6 }, muted: false, mood: null, log: [] };
   var ctx = null, nyq = 22050, live = 0, paused = false, duck = false, tries = 0, E = {};
   var bus = {}, bufs = {}, rms = { w: 0.577, p: 0.3, c: 1 };
   var pools = { sfx: [], mus: [], amb: [], lp: [] }, CAP = { sfx: 14, mus: 14, amb: 9, lp: 6 };
-  var lastAt = {}, mx = { s: -1, m: -1, a: -1, l: -1 };
+  var lastAt = {}, mx = { s: -1, m: -1, a: -1, l: -1 }, hushK = 1, hushTo = 0, hushCue = null;
   var scene = { place: null, rain: 0, crowd: 0, dawn: 0, music: null };
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v, d) { return v === true ? 1 : v === false ? 0 : (typeof v === 'number' && v === v ? v : d); }
@@ -4330,8 +4442,8 @@ BSX.define('game/audio', function (require) {
     }
     try { sh = c.createBiquadFilter(); sh.type = 'highshelf'; sh.frequency.value = 7200; sh.gain.value = -3.5; sh.connect(tail); tail = sh; } catch (e2) {}
     bus.master = bg(1); bus.master.connect(tail);
-    bus.sfx = bg(0); bus.mus = bg(0); bus.bgm = bg(0); bus.amb = bg(0);
-    bus.sfx.connect(bus.master); bus.mus.connect(bus.master); bus.bgm.connect(bus.master); bus.amb.connect(bus.master);
+    bus.sfx = bg(0); bus.mus = bg(0); bus.bgm = bg(0); bus.amb = bg(0); bus.voice = bg(0);
+    bus.sfx.connect(bus.master); bus.mus.connect(bus.master); bus.bgm.connect(bus.master); bus.amb.connect(bus.master); bus.voice.connect(bus.master);
     bus.one = bg(1); bus.loop = bg(1); bus.one.connect(bus.sfx); bus.loop.connect(bus.sfx);
     if (c.createDelay) { // 小店的"屋子"：两条带低通的短反馈延时，不用卷积
       try {
@@ -4347,16 +4459,18 @@ BSX.define('game/audio', function (require) {
         bus.sendM = bg(0.2); bus.mus.connect(bus.sendM); bus.sendM.connect(bus.room);
       } catch (e3) {}
     }
-    Au.ctx = c; mx.s = mx.m = mx.a = mx.l = -1;
+    Au.ctx = c; mx.s = mx.m = mx.a = mx.l = mx.v = -1;
     mix(c.currentTime || 0, true);
   }
   function mix(now, force) {
     var sum = 0, k, s, m, bm, a, l, d = duck ? 0.45 : 1;
     for (k in loops) sum += Math.pow(loops[k].cur, loops[k].shape);
-    s = Au.muted ? 0 : Au.vol.sfx; a = s * d * 0.9;
-    m = Au.muted ? 0 : Au.vol.music * d * (1 - 0.22 * Math.min(1, sum)); // 灶上热闹时音乐让一步
-    bm = m * 0.88;                                                       // 成品 Lovart 配乐总线电平
-    l = 1 / (1 + 0.4 * Math.max(0, sum - 1));                                  // 多层同时响时整体收一点
+    s = Au.muted ? 0 : Au.vol.sfx; a = s * d * 0.9 * hushK;
+    m = Au.muted ? 0 : Au.vol.music * d * (1 - 0.22 * Math.min(1, sum)) * hushK; // 灶上热闹时音乐让一步；停电留白时整体抽空
+    bm = m * 0.4;                                                        // 成品配乐总线：实测 MP3 比程序化五声响约 10dB，压到与之相当
+    l = hushK / (1 + 0.4 * Math.max(0, sum - 1));                              // 多层同时响时整体收一点
+    var vo = Au.muted ? 0 : Au.vol.voice;
+    if (bus.voice && Math.abs(vo - (mx.v == null ? -1 : mx.v)) > 0.003) { if (force) bus.voice.gain.value = vo; else setT(bus.voice.gain, vo, 0.05, now); mx.v = vo; }
     if (force) { bus.sfx.gain.value = s; bus.mus.gain.value = m; if (bus.bgm) bus.bgm.gain.value = bm; bus.amb.gain.value = a; bus.loop.gain.value = l; mx.s = s; mx.m = m; mx.a = a; mx.l = l; return; }
     if (Math.abs(s - mx.s) > 0.003) { setT(bus.sfx.gain, s, 0.04, now); mx.s = s; }
     if (Math.abs(m - mx.m) > 0.003) { setT(bus.mus.gain, m, 0.12, now); if (bus.bgm) setT(bus.bgm.gain, bm, 0.12, now); mx.m = m; }
@@ -4672,6 +4786,10 @@ BSX.define('game/audio', function (require) {
     nz(v, t + 0.02, 0.3, 0.4, { buf: 'c', rate: 2.6, f: 4200, q: 0.8, a: 0.02 });
   };
   CUE.good = function (v, t) { I.marimba(v, t, mf(69), 1); };
+  var PENTA = [0, 2, 4, 7, 9, 12];
+  Au.streakPitch = function (n) { return Math.pow(2, PENTA[Math.max(0, Math.min(PENTA.length - 1, (n | 0) - 1))] / 12); };
+  CUE.fever = function (v, t) { I.marimba(v, t + 0.23, mf(81), 0.5); I.marimba(v, t + 0.23, mf(86), 0.42); tone(v, t + 0.23, mf(93), 0.6, 0.02, { a: 0.01 }); };
+  CUE.warn_tick = function (v, t) { nz(v, t, 0.05, 0.05, { f: 5200, q: 3, a: 0.002 }); tone(v, t, 2900, 0.035, 0.03, { a: 0.002 }); };
   CUE.perfect = function (v, t) { I.marimba(v, t, mf(69), 0.9); I.marimba(v, t + 0.115, mf(74), 1); tone(v, t + 0.115, mf(86), 0.5, 0.028, { a: 0.006 }); };
   CUE.meh = function (v, t) { wood(v, t, 230, 0.2); tone(v, t, 175, 0.09, 0.1, { to: 150 }); };
   CUE.wrong = function (v, t) { for (var i = 0; i < 2; i++) { tone(v, t + i * 0.13, 150, 0.09, 0.19, { to: 118, a: 0.003 }); wood(v, t + i * 0.13, 270, 0.1 - i * 0.02); } };
@@ -4811,8 +4929,15 @@ BSX.define('game/audio', function (require) {
   Layer.prototype.band = function (src, kind, type, f, q, level) {
     var b = this.filt(type, f, q), g = this.g(gl(kind, type, f, q, level)); src.connect(b); b.connect(g); g.connect(this.out); return { f: b, g: g, v: g.gain.value };
   };
+  Layer.prototype.setPan = function (p) {
+    if (Math.abs(p - (this.pan || 0)) < 0.01) return; this.pan = p;
+    if (this.pn && ctx) setT(this.pn.pan, p, 0.08, ctx.currentTime);
+  };
   Layer.prototype.open = function () {
-    try { this.out = this.g(0); this.out.connect(bus[this.dest]); this.tune = null; this.build(this); this.on = true; this.app = -1; this.appx = -1; this.idle = 0; }
+    try {
+      this.out = this.g(0); this.pn = null;
+      if (this.pan && ctx.createStereoPanner) { try { this.pn = this.mk(ctx.createStereoPanner()); this.pn.pan.value = this.pan; this.out.connect(this.pn); this.pn.connect(bus[this.dest]); } catch (e0) { this.pn = null; } }
+      if (!this.pn) this.out.connect(bus[this.dest]); this.tune = null; this.build(this); this.on = true; this.app = -1; this.appx = -1; this.idle = 0; }
     catch (e) { this.close(); this.dead = true; }
   };
   Layer.prototype.close = function () {
@@ -4848,6 +4973,9 @@ BSX.define('game/audio', function (require) {
       var g = L.g(0.027 / (rms.w * Math.sqrt(5200 / nyq))), bp = L.filt('bandpass', 3900, 0.7), g2 = L.g(0.42), b = L.band(p, 'p', 'bandpass', 380, 1.1, 0.013);
       s.connect(hp); hp.connect(lp); lp.connect(g); g.connect(L.out); c.connect(bp); bp.connect(g2); g2.connect(L.out);
       L.lfo(21, b.v * 0.55, b.g.gain);
+      var mud = L.band(p, 'p', 'bandpass', 520, 0.8, 0.014);
+      L.oil = function (now) { setT(lp.frequency, 7800 - 4200 * oilK, 0.4, now); setT(bp.frequency, 3900 - 1300 * oilK, 0.4, now); setT(mud.g.gain, mud.v * oilK, 0.4, now); };
+      L.oil(ctx.currentTime);
       L.tune = function (lv, x, now) { setT(c.playbackRate, 0.85 + 0.75 * lv, 0.1, now); };
     }),
     griddle: new Layer('loop', 0.12, 0, 0.8, function (L) {
@@ -5021,8 +5149,11 @@ BSX.define('game/audio', function (require) {
     ending_bad: { bpm: 50, lead_in: 0.6, gen: genNight },
     ending_farewell: { bpm: 58, lead_in: 0.5, gen: function () { return genCN('dawn', 74, GONG, 'guzheng', false, 0.54); } }
   };
-  var USE_MP3 = false;
-  var TRACK_OF = { dawn: 'bgm_dawn', open: 'bgm_intro', rush: 'bgm_rush', lull: 'bgm_dawn', close: 'bgm_night', night: 'bgm_night', story: 'bgm_memory', tense: 'bgm_tense', ending: 'bgm_good', ending_bad: 'bgm_bad', ending_farewell: 'bgm_memory' };
+  var USE_MP3 = true;
+  var TRACK_OF = { dawn: 'bgm_dawn', rush: 'bgm_rush', lull: 'bgm_dawn', close: 'bgm_night', night: 'bgm_night', story: 'bgm_night', tense: 'bgm_tense', ending_bad: 'bgm_tense', ending_farewell: 'bgm_night' };
+  var LOOP = { bgm_dawn: 36, bgm_rush: 36, bgm_night: 51.2, bgm_tense: 25.6 };
+  var GAIN = { bgm_rush: 0.8 }; // 单曲电平微调（实测 rush 比其余三首响约 3dB）
+  var KEEP = 3; // 最多留几首解码好的曲子在内存里（单声道，每首约 7–10MB）
   var bgm = { want: null, cur: null, bufs: {}, loading: {}, failed: {}, recent: [] };
   function loopEnd(buf) {
     if (buf.__end) return buf.__end;
@@ -5043,12 +5174,19 @@ BSX.define('game/audio', function (require) {
     }
     setTimeout(function () { try { old.s.stop(); } catch (e) {} try { old.s.disconnect(); old.g.disconnect(); } catch (e2) {} }, ((fade || 0.35) * 4 + 0.3) * 1000);
   }
-  function playLoop(name, fadeIn) {
+  function playLoop(name, fadeIn, offset) {
     var buf = bgm.bufs[name]; if (!ctx || !buf || !bus.bgm) return null;
     var now = ctx.currentTime, XF = 2.5;
     var s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = buf; g.gain.value = 0; g.gain.setTargetAtTime(1, now, fadeIn || 0.4);
-    s.connect(g); g.connect(bus.bgm); s.start();
+    s.buffer = buf; g.gain.value = 0; g.gain.setTargetAtTime(GAIN[name] || 1, now, fadeIn || 0.4);
+    s.connect(g); g.connect(bus.bgm);
+    var len = LOOP[name] && LOOP[name] <= buf.duration ? LOOP[name] : 0;
+    if (len) { // 整小节原生循环：没有交叉淡化造成的错拍
+      s.loop = true; s.loopStart = 0; s.loopEnd = len; offset = ((offset || 0) % len + len) % len;
+      s.start(now, offset);
+      return { name: name, s: s, g: g, len: len, t0: now - offset };
+    }
+    s.start();
     var cur = { name: name, s: s, g: g }, end = loopEnd(buf);
     cur.timer = setTimeout(function () {
       if (bgm.cur !== cur || !bgm.bufs[name] || !ctx) return;
@@ -5068,22 +5206,25 @@ BSX.define('game/audio', function (require) {
     if (!bgm.bufs[name]) {
       if (bgm.loading[name] || !Au.P || !Au.P.loadBytes) return;
       bgm.loading[name] = true;
-      Au.P.loadBytes('assets/runtime/audio/' + name + '.mp3', function (err, data) {
+      var sub = Au.P.loadSub || function (n, cb) { cb(null); }; // 微信：配乐在 audio 分包里，用到才下载
+      sub('audio', function () { Au.P.loadBytes('assets/runtime/audio/' + name + '.mp3', function (err, data) {
         bgm.loading[name] = false;
         if (err || !data || !ctx) { bgm.failed[name] = true; return; }
         var done = function (buf) { bgm.bufs[name] = buf; if (bgm.want === name) startTrack(); };
         var fail = function () { bgm.failed[name] = true; };
         try { var pr = ctx.decodeAudioData(data, done, fail); if (pr && pr.then) pr.then(done, fail); } catch (e) { fail(); }
-      });
+      }); });
       return;
     }
-    stopTrack(0.4);
-    bgm.cur = playLoop(name, 0.45);
+    var old = bgm.cur, off = 0, same = old && old.len && LOOP[name] === old.len;
+    if (same) off = (ctx.currentTime - old.t0) % old.len;
+    stopTrack(same ? 0.3 : 0.4);
+    bgm.cur = playLoop(name, same ? 0.3 : 0.45, off);
     bgm.recent = bgm.recent.filter(function (n) { return n !== name; }); bgm.recent.unshift(name);
-    bgm.recent.slice(2).forEach(function (n) { delete bgm.bufs[n]; bgm.loading[n] = false; });
-    bgm.recent = bgm.recent.slice(0, 2);
+    bgm.recent.slice(KEEP).forEach(function (n) { delete bgm.bufs[n]; bgm.loading[n] = false; });
+    bgm.recent = bgm.recent.slice(0, KEEP);
   }
-  var seq = { mood: null, ev: [], i: 0, t0: 0, sd: 0.3, len: 0, done: false, sections: 0, notes: 0 }, mem = { k: 0 }, seed = 20261029, humz = 0.01;
+  var seq = { mood: null, ev: [], i: 0, t0: 0, sd: 0.3, len: 0, done: false, sections: 0, notes: 0, sw: 0 }, mem = { k: 0 }, seed = 20261029, humz = 0.01;
   function mr() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function pick(a) { return a[Math.floor(mr() * a.length)]; }
   function deg(root, sc, d) { var o = Math.floor(d / 5); return root + 12 * o + sc[d - 5 * o]; }
@@ -5180,19 +5321,27 @@ BSX.define('game/audio', function (require) {
     if (bgm.cur) return; // Lovart 成品配乐正在播，不叠加程序化五声
     var hz = now + 0.22, guard = 0, e, te, end;
     if (seq.mood !== scene.music) {
-      seq.mood = scene.music; seq.done = false; seq.ev = []; seq.i = 0; seq.len = 0; mem = { k: 0 };
-      if (seq.mood) { seq.sd = 30 / M[seq.mood].bpm; seq.t0 = now + (M[seq.mood].lead_in || 0.3); section(); }
-    }
+      if (seq.mood && !seq.done && seq.ev.length && !seq.sw) {
+        var pos = (now - seq.t0) / seq.sd, bar = Math.ceil((pos + 0.01) / 8) * 8;
+        seq.sw = Math.min(seq.t0 + bar * seq.sd, now + 2.5);
+      }
+      if (!seq.mood || seq.done || !seq.ev.length || hz >= seq.sw) {
+        var at = Math.max(seq.sw || 0, now);
+        seq.mood = scene.music; seq.done = false; seq.ev = []; seq.i = 0; seq.len = 0; seq.sw = 0; mem = { k: 0 };
+        if (seq.mood) { seq.sd = 30 / M[seq.mood].bpm; seq.t0 = at + (M[seq.mood].lead_in || 0.3); section(); }
+      }
+    } else seq.sw = 0;
     if (!seq.mood || seq.done) return;
     while (guard++ < 48) {
       if (seq.i >= seq.ev.length) {
         end = seq.t0 + seq.len * seq.sd;
         if (end > hz) break;
+        if (seq.sw) { seq.sw = Math.min(seq.sw, Math.max(end, now)); break; } // 这一段弹完了正好换
         if (M[seq.mood].once) { seq.done = true; break; }
         seq.t0 = Math.max(end, now + 0.05); section(); continue;
       }
       e = seq.ev[seq.i]; te = seq.t0 + e.s * seq.sd + e.o;
-      if (te > hz) break;
+      if (te > hz || (seq.sw && te >= seq.sw)) break;
       seq.i++;
       if (te < now - 0.12) continue; // 掉帧/切后台回来：过期的音不补
       note(e, Math.max(te, now + 0.004));
@@ -5200,7 +5349,7 @@ BSX.define('game/audio', function (require) {
   }
   Au.init = function (P, settings) { Au.P = P || null; if (settings && typeof settings.seed === 'number') seed = settings.seed | 0; Au.setVolumes(settings); };
   Au.setVolumes = function (st) {
-    if (st && typeof st === 'object') { Au.vol.music = clamp(num(st.music, Au.vol.music), 0, 1); Au.vol.sfx = clamp(num(st.sfx, Au.vol.sfx), 0, 1); }
+    if (st && typeof st === 'object') { Au.vol.music = clamp(num(st.music, Au.vol.music), 0, 1); Au.vol.sfx = clamp(num(st.sfx, Au.vol.sfx), 0, 1); Au.vol.voice = clamp(num(st.voice, Au.vol.voice), 0, 1); }
     if (ctx) { try { mix(ctx.currentTime, false); } catch (e) {} }
   };
   Au.unlock = function () {
@@ -5220,6 +5369,54 @@ BSX.define('game/audio', function (require) {
       else startTrack();
     } catch (e3) {}
   };
+  var VOICE = {
+    z: [165, 215, 'triangle', 1000, 0.045, 2],            // 老周
+    zhao: [150, 195, 'triangle', 850, 0.05, 3],           // 赵爷爷：低、暖、慢
+    song: [330, 430, 'sine', 2400, 0.034, 2],             // 小松：清脆轻快
+    ge: [190, 250, 'triangle', 1100, 0.046, 3],           // 老葛：稳，话少
+    ali: [270, 360, 'sawtooth', 1400, 0.028, 2],          // 阿力：快，带点颗粒
+    gong: [150, 190, 'triangle', 900, 0.05, 2],           // 龚师傅
+    man: [300, 380, 'triangle', 2200, 0.035, 2],          // 小满
+    zheng: [280, 360, 'sine', 2000, 0.032, 2],            // 小郑
+    qin: [170, 220, 'triangle', 950, 0.046, 2],           // 老秦
+    landlord: [260, 330, 'triangle', 1500, 0.036, 2],     // 汪姐
+    hu: [160, 210, 'sawtooth', 800, 0.04, 2],             // 老胡：粗
+    heyi: [240, 300, 'triangle', 1200, 0.044, 2],         // 何姨
+    guifen: [250, 320, 'triangle', 1300, 0.04, 2],        // 桂芬
+    peer: [190, 240, 'triangle', 1100, 0.04, 2],          // 早餐车老板
+    powder: [210, 280, 'square', 1100, 0.03, 2],          // 推销员：滑、快
+    inspector: [200, 250, 'square', 800, 0.045, 2],       // 小陈（检查）：硬一点
+    vlogger: [320, 420, 'sine', 2600, 0.03, 2],           // 探店博主
+    tv: [270, 340, 'triangle', 1800, 0.034, 2],           // 记者
+    recycler: [160, 200, 'sawtooth', 750, 0.044, 2],      // 收油的
+    wang: [230, 290, 'triangle', 1200, 0.044, 3],         // 王阿姨
+    wu: [220, 270, 'triangle', 1000, 0.05, 3],            // 吴奶奶
+    aunty: [270, 340, 'triangle', 1700, 0.034, 2],        // 刘姐
+    doudou: [480, 640, 'sine', 3200, 0.026, 2], tangtang: [500, 650, 'sine', 3200, 0.026, 2], kid: [470, 620, 'sine', 3200, 0.026, 2],
+    neighbor: [210, 280, 'triangle', 1300, 0.04, 2]
+  };
+  var DEF_VOICE = [220, 300, 'triangle', 1400, 0.04, 2], voiceAt = 0;
+  Au.voiceEvery = function (who) { return (VOICE[who] || DEF_VOICE)[5]; };
+  Au.voice = function (who, o) {
+    try {
+      if (!ctx || paused || Au.muted || !(Au.vol.voice > 0) || !bus.voice || ctx.state !== 'running') return;
+      var now = ctx.currentTime; if (now - voiceAt < 0.055) return; voiceAt = now;
+      var vc = VOICE[who] || DEF_VOICE; o = o || E;
+      var f = vc[0] + Math.random() * (vc[1] - vc[0]), pk = 0.07, dec = vc[4], bend = 0.97;
+      if (o.ex) { f *= 1.08; pk *= 1.15; }
+      if (o.trail) { f *= 0.8; dec *= 1.6; bend = 0.9; }
+      if (o.q) bend = 1.12;
+      if ((vc[2] === 'sawtooth' || vc[2] === 'square') && vc[3] >= 1000) pk *= 0.6; // 富泛音、低通又开得高的波形听着更响，收一点
+      spawn('sfx', bus.voice, function (v, t) { var lp = flt(v, 'lowpass', vc[3], 0.9); lp.connect(v.out); tone(v, t, f, dec, pk, { type: vc[2], bend: bend, a: 0.004, dest: lp }); }, 1, 1, 0);
+    } catch (e) {}
+  };
+  Au.blackout = function (sec, cue) {
+    if (!ctx) return;
+    var now = ctx.currentTime; hushK = 0; hushTo = now + (sec || 1.5); hushCue = cue || null;
+    ['mus', 'bgm', 'amb', 'loop'].forEach(function (n) { if (bus[n]) setT(bus[n].gain, 0, 0.04, now); });
+    mx.m = mx.a = mx.l = 0;
+  };
+  Au.buses = function () { return bus; }; // 调试用：回放脚本测各总线电平
   Au.music = function (trackName) { bgm.want = trackName || null; startTrack(); };
   Au.pause = function () { paused = true; if (ctx && ctx.suspend) { try { var p = ctx.suspend(); if (p && p['catch']) p['catch'](noop); } catch (e) {} } };
   Au.resume = function () { paused = false; if (ctx && ctx.resume) { try { var p = ctx.resume(); if (p && p.then) p.then(startTrack, noop); } catch (e) {} } };
@@ -5232,9 +5429,17 @@ BSX.define('game/audio', function (require) {
       var now = ctx.currentTime, o = opts || E;
       if (lastAt[name] !== undefined && now >= lastAt[name] && now - lastAt[name] < 0.04) return; // 同名音效至少隔 40ms
       lastAt[name] = now;
-      spawn('sfx', bus.one, CUE[name], clamp(num(o.vol, 1), 0, 2) * (TRIM[name] || 1), clamp(num(o.pitch, 1), 0.25, 4), clamp(num(o.pan, 0), -1, 1), WANT_PAN[name]);
+      var pn = o.pan != null ? num(o.pan, 0) : o.x != null ? xpan(num(o.x, 640)) : 0; // o.x：声源在 1280 宽画面里的横坐标
+      spawn('sfx', bus.one, CUE[name], clamp(num(o.vol, 1), 0, 2) * (TRIM[name] || 1), clamp(num(o.pitch, 1), 0.25, 4), clamp(pn, -1, 1), WANT_PAN[name]);
     } catch (e) {}
   };
+  var oilK = 0;
+  Au.oilAge = function (age) {
+    var k = clamp((num(age, 0) - 1) / 4, 0, 1); if (Math.abs(k - oilK) < 0.02) return; oilK = k;
+    if (ctx && loops.sizzle.on && loops.sizzle.oil) { try { loops.sizzle.oil(ctx.currentTime); } catch (e) {} }
+  };
+  function xpan(x) { return clamp((x - 640) / 640 * 0.8, -0.7, 0.7); }
+  Au.loopAt = function (name, x) { if (has(loops, name)) loops[name].setPan(xpan(num(x, 640))); };
   Au.loop = function (name, level, x) {
     if (!has(loops, name)) return;
     loops[name].target = clamp(num(level, 0), 0, 1);
@@ -5262,6 +5467,7 @@ BSX.define('game/audio', function (require) {
       reap(now);
       for (k in loops) loops[k].step(dt, now);
       for (k in beds) beds[k].step(dt, now);
+      if (hushTo) { if (now >= hushTo) { hushTo = 0; if (hushCue) Au.play(hushCue); hushCue = null; } } else if (hushK < 1) hushK = Math.min(1, hushK + dt / 2.2);
       mix(now, false);
       events(dt);
       sequencer(now);
@@ -5276,7 +5482,7 @@ BSX.define('game/audio', function (require) {
       voices: pools.sfx.length, musicVoices: pools.mus.length, ambVoices: pools.amb.length + pools.lp.length, layers: n, nodes: live,
       scene: { place: scene.place, rain: scene.rain, crowd: scene.crowd, dawn: scene.dawn, music: scene.music },
       music: { mood: seq.mood, done: seq.done, sections: seq.sections, notes: seq.notes }, loops: lv,
-      vol: { music: Au.vol.music, sfx: Au.vol.sfx }, last: Au.log.slice(-6)
+      vol: { music: Au.vol.music, sfx: Au.vol.sfx, voice: Au.vol.voice }, last: Au.log.slice(-6)
     };
   };
   Au.cues = (function () { var a = [], k; for (k in CUE) a.push(k); return a; })();
@@ -5578,6 +5784,7 @@ BSX.define('game/fx', function (require) {
   var KIND = {
     steam: { life: [1.1, 1.9], vx: [-8, 8], vy: [-34, -18], g: -6, r: [7, 13], col: '255,252,244', a: 0.34, grow: 14 },
     smoke: { life: [1.2, 2.2], vx: [-10, 14], vy: [-40, -22], g: -4, r: [8, 14], col: '70,62,56', a: 0.3, grow: 16 },
+    oilsmoke: { life: [1.8, 3.0], vx: [-8, 10], vy: [-24, -12], g: -2, r: [10, 16], col: '128,104,58', a: 0.32, grow: 24 },  // 老油：发黄、发浊、飘得慢
     spark: { life: [0.35, 0.6], vx: [-90, 90], vy: [-130, -40], g: 320, r: [2, 3.5], col: '255,214,120', a: 0.95, grow: 0 },
     oil: { life: [0.3, 0.55], vx: [-70, 70], vy: [-120, -50], g: 380, r: [1.6, 3], col: '244,196,90', a: 0.9, grow: 0 },
     splash: { life: [0.35, 0.6], vx: [-80, 80], vy: [-140, -60], g: 420, r: [2, 3.5], col: '250,246,232', a: 0.9, grow: 0 },
@@ -5838,6 +6045,30 @@ BSX.define('game/shop', function (require) {
     ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
   }
   Shop.glow = glow;
+  var BEAMS = [[540, 70], [716, 84], [880, 64]];
+  function drawAir(ctx) {
+    var c = Shop.col, l = lum(), cool = Math.max(0, Math.min(1, (c[2] - c[0]) / 46));   // 晨光偏蓝的程度
+    var sun = Shop.candles ? 0 : Math.max(0, Math.min(1, (l - 0.62) / 0.3)) * (1 - Shop.rain * 0.8) * (1 - Shop.shutter);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    var warm = (0.1 + 0.16 * cool) * (1 - Shop.shutter * 0.6);
+    glow(ctx, 330, 560, 300, '255,168,92', warm.toFixed(3)); glow(ctx, 720, 580, 320, '255,176,100', (warm * 0.85).toFixed(3));
+    if (sun > 0.02) {
+      BEAMS.forEach(function (b, i) {
+        var x0 = b[0], w0 = b[1], a = (0.075 + 0.025 * Math.sin(Shop.t * 0.4 + i * 1.7)) * sun;
+        var g = ctx.createLinearGradient(0, 76, 0, 600); g.addColorStop(0, 'rgba(255,238,204,' + a.toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,238,204,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x0, 76); ctx.lineTo(x0 + w0, 76); ctx.lineTo(x0 + w0 - 230, 600); ctx.lineTo(x0 - 250, 600); ctx.closePath(); ctx.fill();
+      });
+      if (!Shop.lowFx) {
+        for (var i = 0; i < 26; i++) {
+          var b = BEAMS[i % 3], fy = ((i * 97.3 + Shop.t * (5 + (i % 5) * 1.6)) % 500), y = 90 + fy, tx = b[0] + b[1] * 0.5 - (fy / 524) * 240;
+          var x = tx + Math.sin(Shop.t * 0.35 + i * 2.1) * (b[1] * 0.45), tw = 0.5 + 0.5 * Math.sin(Shop.t * 1.3 + i * 3.7);
+          ctx.fillStyle = 'rgba(255,246,222,' + (0.5 * tw * sun * (1 - fy / 560)).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(x, y, 1.2 + (i % 3) * 0.55, 0, 6.2832); ctx.fill();
+        }
+      }
+    }
+    ctx.restore();
+  }
   Shop.drawLight = function (ctx) {
     var c = Shop.col, l = lum();
     if (l < 0.985) {
@@ -5853,6 +6084,7 @@ BSX.define('game/shop', function (require) {
         if (Shop.candles) [[330, 440], [640, 436], [960, 440]].forEach(function (p) { ctx.fillStyle = '#f4ead0'; ctx.fillRect(p[0] - 5, p[1] - 6, 10, 22); ctx.fillStyle = '#ffd27a'; ctx.beginPath(); ctx.ellipse(p[0], p[1] - 14 + Math.sin(Shop.t * 11 + p[0]) * 1.2, 4, 8, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff6d0'; ctx.beginPath(); ctx.ellipse(p[0], p[1] - 12, 1.8, 4, 0, 0, 7); ctx.fill(); });
       }
     }
+    drawAir(ctx);
   };
   Shop.drawShutter = function (ctx) {
     var v = Shop.shutter; if (v < 0.01) return;
@@ -5951,6 +6183,10 @@ BSX.define('game/people', function (require) {
     if (reg) { A.sprite(ctx, reg.sprite, x, footY + bob, h, { flip: o.flip, squash: sq }); ctx.restore(); return; }
     var np = !o.look && Cast.npcs[who];
     if (np && np.sprite && A.img(np.sprite)) { A.sprite(ctx, np.sprite, x, footY + bob, h * (np.kid ? 0.66 : np.h || 0.94), { flip: o.flip, squash: sq }); ctx.restore(); return; }
+    if (o.look && A.img('walk_' + o.look.arch)) {
+      var hk = 0.9 + ((hash(o.look.seed | 0) >>> 3) % 9) * 0.01;
+      A.sprite(ctx, 'walk_' + o.look.arch, x, footY + bob, h * hk, { flip: o.flip, squash: sq }); ctx.restore(); return;
+    }
     var c = canvasFor(who, o.look), kid = !o.look && Cast.npcs[who] && Cast.npcs[who].kid, hh = kid ? h * 0.7 : h * 0.84, s = hh / c.height, w = c.width * s;
     ctx.imageSmoothingEnabled = false;
     ctx.translate(x, footY + bob); ctx.scale((o.flip ? -1 : 1) * (1 + sq), 1 - sq);
@@ -6083,10 +6319,21 @@ BSX.define('game/stations', function (require) {
       ctx.fillStyle = want && n > 0 ? '#fffbe6' : '#f4efe2'; ell(ctx, x, y + 16, 40, 15); ctx.fill();
       ctx.strokeStyle = want && n > 0 ? '#e8a828' : '#2f6f66'; ctx.lineWidth = want && n > 0 ? 3 : 2.2; ctx.stroke();
     }
-    ctx.save(); if (n <= 0) ctx.globalAlpha = 0.32;
-    A.food(ctx, dish, x - 33, y - 34 + bob, 66, {});
-    ctx.restore();
+    if (n > 0) A.food(ctx, dish, x - 33, y - 34 + bob, 66, {});
+    else emptyPlate(ctx, x, y + 12, dish);
     badge(ctx, x + 32, y + 20, n, n <= 0);
+  }
+  var CRUMB = [[-18, -2, 2.4], [-7, 4, 1.8], [4, -4, 2.2], [14, 3, 1.6], [-2, 7, 1.4], [20, -3, 1.3], [-24, 5, 1.2]];
+  function emptyPlate(ctx, x, y, dish) {
+    var oily = dish === 'youtiao' || dish === 'scallion' || dish === 'egg';
+    ctx.save();
+    ctx.fillStyle = oily ? 'rgba(214,160,70,.22)' : 'rgba(255,250,236,.4)'; ell(ctx, x - 4, y, 22, 7); ctx.fill();
+    ctx.fillStyle = oily ? '#b98340' : '#e9dcc0';
+    CRUMB.forEach(function (c) { ctx.beginPath(); ctx.arc(x + c[0], y + c[1], c[2], 0, 6.2832); ctx.fill(); });
+    ctx.translate(x - 2, y - 20); ctx.rotate(-0.12);
+    ctx.strokeStyle = 'rgba(184,67,47,.85)'; ctx.lineWidth = 2.2; U.rr(ctx, -24, -13, 48, 26, 5); ctx.stroke();
+    U.text(ctx, '卖完', 0, 1, { size: 16, bold: true, kai: true, align: 'center', base: 'middle', color: 'rgba(184,67,47,.9)' });
+    ctx.restore();
   }
   function windowOf(it, env) {
     var d = D.byId[it.dish], lv = env.lv[d.st] || 0, a = 0.78 - lv * C.skillWindow, b = 1.0 + lv * 0.02;
@@ -6151,28 +6398,28 @@ BSX.define('game/stations', function (require) {
   };
   SP.add = function (dish) {
     var env = this.env, i = this.free();
-    if ((env.stock[dish] || 0) <= 0) { env.svc.say(this.cx, this.r.y + 40, '备的卖完了'); Au.play('wrong'); return false; }
-    if (i < 0) { env.svc.say(this.cx, this.cy - 40, '锅里满了'); Au.play('wrong'); return false; }
+    if ((env.stock[dish] || 0) <= 0) { env.svc.say(this.cx, this.r.y + 40, '备的卖完了'); Au.play('wrong', { x: this.cx }); return false; }
+    if (i < 0) { env.svc.say(this.cx, this.cy - 40, '锅里满了'); Au.play('wrong', { x: this.cx }); return false; }
     env.stock[dish]--; env.svc.cooked(dish); this.popT = 1;
     var pow = env.powderT > 0 && this.type !== 'boil';
     this.slots[i] = { dish: dish, d: 0, flips: 0, need: D.byId[dish].cook.flips, born: this.t, drop: 0, fa: 0, cued: 0, rdy: false, powdered: pow };
     var p = this.slotPos(i);
-    if (this.type === 'fryer') { Au.play('drop_oil'); Fx.burst(p.x, p.y, 'oil', 11, 12); }
-    else if (this.type === 'griddle') { Au.play(dish === 'egg' ? 'crack' : 'pan_in'); Fx.burst(p.x, p.y, 'steam', 4, 10); }
-    else { Au.play('noodle'); Fx.burst(p.x, p.y, 'splash', 8, 9); }
+    if (this.type === 'fryer') { Au.play('drop_oil', { x: p.x }); Fx.burst(p.x, p.y, 'oil', 11, 12); }
+    else if (this.type === 'griddle') { Au.play(dish === 'egg' ? 'crack' : 'pan_in', { x: p.x }); Fx.burst(p.x, p.y, 'steam', 4, 10); }
+    else { Au.play('noodle', { x: p.x }); Fx.burst(p.x, p.y, 'splash', 8, 9); }
     return true;
   };
   SP.flip = function (i) {
     var it = this.slots[i], p = this.slotPos(i), d = D.byId[it.dish]; it.flips++; it.fa = 1;
     var verb = d.cook.verb || '翻面';
-    if (verb === '点水' || verb === '加水') { Au.play('water'); Fx.burst(p.x, p.y, 'splash', 8, 8); Fx.burst(p.x, p.y - 8, 'steam', 5, 10); }
-    else if (verb === '翻炒') { Au.play('toss'); Fx.burst(p.x, p.y - 6, 'rice', 9, 10); }
-    else { Au.play('flip'); Fx.burst(p.x, p.y, this.type === 'fryer' ? 'oil' : 'steam', 6, 8); }
+    if (verb === '点水' || verb === '加水') { Au.play('water', { x: p.x }); Fx.burst(p.x, p.y, 'splash', 8, 8); Fx.burst(p.x, p.y - 8, 'steam', 5, 10); }
+    else if (verb === '翻炒') { Au.play('toss', { x: p.x }); Fx.burst(p.x, p.y - 6, 'rice', 9, 10); }
+    else { Au.play('flip', { x: p.x }); Fx.burst(p.x, p.y, this.type === 'fryer' ? 'oil' : 'steam', 6, 8); }
     this.env.svc.say(p.x, p.y - 34, verb, 16);
   };
   SP.take = function (i) {
     var it = this.slots[i]; this.slots[i] = null;
-    Au.play(this.type === 'fryer' ? 'fish' : this.type === 'boil' ? 'basket' : 'rack');
+    Au.play(this.type === 'fryer' ? 'fish' : this.type === 'boil' ? 'basket' : 'rack', { x: this.cx });
     return { dish: it.dish, d: it.d, miss: Math.max(0, it.need - it.flips), out: this.env.t, st: this.type, powdered: !!it.powdered };
   };
   SP.update = function (dt) {
@@ -6185,15 +6432,20 @@ BSX.define('game/stations', function (require) {
       var w = windowOf(it, env), sp = this.speed(it.dish), p = this.slotPos(i);
       if (it.d > w[1] && this.type === 'boil' && (env.lv.boil || 0) >= 2) sp *= 0.55;
       var before = it.d; it.d += dt * sp; it.drop = Math.min(1, it.drop + dt * 5); if (it.fa > 0) it.fa = Math.max(0, it.fa - dt * 3.2);
-      if (before < w[0] && it.d >= w[0]) { it.rdy = true; Fx.burst(p.x, p.y - 8, 'glint', 4, 12); Au.play('good', { vol: 0.55, pitch: 1.3 }); }
+      if (before < w[0] && it.d >= w[0]) { it.rdy = true; Fx.burst(p.x, p.y - 8, 'glint', 4, 12); Au.play('good', { x: p.x, vol: 0.55, pitch: 1.3 }); }
       var due = (it.flips + 1) / (it.need + 1) * w[0] * 0.92;
-      if (it.flips < it.need && it.d >= due && it.cued <= it.flips) { it.cued = it.flips + 1; if (this.type === 'griddle' && (env.lv.griddle || 0) >= 2) Au.play('spoon', { vol: 0.7 }); }
-      if (!it.burnt && it.d >= 1.5) { it.burnt = true; Au.play('burnt'); Fx.burst(p.x, p.y - 6, 'smoke', 8, 10); env.svc.wasted(it.dish); env.svc.say(p.x, p.y - 34, '糊了', 18, '#3a2a20'); }
+      if (it.flips < it.need && it.d >= due && it.cued <= it.flips) { it.cued = it.flips + 1; if (this.type === 'griddle' && (env.lv.griddle || 0) >= 2) Au.play('spoon', { x: this.cx, vol: 0.7 }); }
+      if (!it.burnt && this.type !== 'boil' && w[1] < 1.5) {
+        var ws = w[1] + (1.5 - w[1]) * 0.8;
+        if (it.d >= ws) { var wk = (it.d - ws) / (1.5 - ws); it.wt = (it.wt || 0) - dt; if (it.wt <= 0) { it.wt = 0.45 - 0.33 * wk; Au.play('warn_tick', { x: p.x, vol: 0.3 + 0.3 * wk, pitch: 1 + 0.25 * wk }); } }
+      }
+      if (!it.burnt && it.d >= 1.5) { it.burnt = true; Au.play('burnt', { x: p.x }); Fx.burst(p.x, p.y - 6, 'smoke', 8, 10); env.svc.wasted(it.dish); env.svc.say(p.x, p.y - 34, '糊了', 18, '#3a2a20'); }
       if (!Fx.lowFx && Math.random() < dt * (this.type === 'boil' ? 1.6 : 2.8)) Fx.burst(p.x + (Math.random() - 0.5) * 20, p.y - 4, this.type === 'boil' ? 'steam' : it.d > w[1] + 0.12 ? 'smoke' : this.type === 'fryer' ? 'oil' : 'steam', 1, 4);
     }
-    if ((old || (env.powderT > 0 && this.type !== 'boil')) && active) { this.smokeT -= dt; if (this.smokeT <= 0) { this.smokeT = env.s.upg.hood ? 0.85 : 0.34; Fx.burst(this.cx + (Math.random() - 0.5) * this.rx, this.cy - this.ry, env.powderT > 0 ? 'glint' : 'smoke', 1, 12); } }
+    if ((old || (env.powderT > 0 && this.type !== 'boil')) && active) { this.smokeT -= dt; if (this.smokeT <= 0) { this.smokeT = env.s.upg.hood ? 0.85 : 0.34; Fx.burst(this.cx + (Math.random() - 0.5) * this.rx, this.cy - this.ry, env.powderT > 0 ? 'glint' : old ? 'oilsmoke' : 'smoke', 1, 12); if (old && env.oilAge >= 5) this.smokeT *= 0.7; } }
     var lv = active / this.n;
-    if (this.type === 'fryer') { Au.loop('sizzle', lv); Au.loop('smoke', old && active ? 0.5 : 0); } else if (this.type === 'griddle') Au.loop('griddle', lv); else Au.loop('boil', 0.25 + lv * 0.6);
+    (this.type === 'fryer' ? ['sizzle', 'smoke'] : [this.type === 'griddle' ? 'griddle' : 'boil']).forEach(function (n) { Au.loopAt(n, this.cx); }, this); // 循环声跟着这口灶的位置走
+    if (this.type === 'fryer') { Au.oilAge(env.oilAge); Au.loop('sizzle', lv); Au.loop('smoke', old && active ? Math.min(0.8, 0.42 + 0.1 * (env.oilAge - 3)) : 0); } else if (this.type === 'griddle') Au.loop('griddle', lv); else Au.loop('boil', 0.25 + lv * 0.6);
   };
   SP.press = function (x, y) {
     var self = this, env = this.env, i, p;
@@ -6216,12 +6468,12 @@ BSX.define('game/stations', function (require) {
   };
   SP.slotAction = function (i) {
     var self = this, it = this.slots[i], env = this.env, p = this.slotPos(i);
-    if (it.burnt) return { tap: function () { self.slots[i] = null; Au.play('trash'); Fx.burst(p.x, p.y, 'dust', 6, 8); } };
+    if (it.burnt) return { tap: function () { self.slots[i] = null; Au.play('trash', { x: p.x }); Fx.burst(p.x, p.y, 'dust', 6, 8); } };
     var grab = { dish: it.dish, x: p.x, y: p.y, make: function () { return self.slots[i] === it ? self.take(i) : null; } };
     return { grab: grab, tap: function () {
       if (self.slots[i] !== it) return;
       if (it.flips < it.need) { self.flip(i); return; }
-      if (it.d < 0.45) { it.fa = 0.6; env.svc.say(p.x, p.y - 34, '还没熟', 16); Au.play('wrong', { vol: 0.5 }); return; }
+      if (it.d < 0.45) { it.fa = 0.6; env.svc.say(p.x, p.y - 34, '还没熟', 16); Au.play('wrong', { x: p.x, vol: 0.5 }); return; }
       env.svc.smart(grab);
     } };
   };
@@ -6359,25 +6611,25 @@ BSX.define('game/stations', function (require) {
     this.t += dt; var env = this.env;
     if (this.stirT > 0) this.stirT = Math.max(0, this.stirT - dt * 1.8);
     if (this.ladleT > 0) this.ladleT = Math.max(0, this.ladleT - dt * 3);
-    if (this.cookT > 0) { this.cookT -= dt; if (this.cookT <= 0) { this.servings += this.batch; this.batch = 0; Au.play('lid'); Fx.burst(this.cx, this.cy - 20, 'steam', 10, 30); env.svc.say(this.cx, this.cy - 50, '新的一锅好了', 18); } }
-    if (this.servings > 0) { this.stick += dt / (40 + (env.lv.pot || 0) * 14); if (this.stick >= 1 && !this.scorched) { this.scorched = true; Au.play('burnt', { vol: 0.6 }); env.svc.say(this.cx, this.cy - 50, '糊底了', 18, '#3a2a20'); } }
+    if (this.cookT > 0) { this.cookT -= dt; if (this.cookT <= 0) { this.servings += this.batch; this.batch = 0; Au.play('lid', { x: this.cx }); Fx.burst(this.cx, this.cy - 20, 'steam', 10, 30); env.svc.say(this.cx, this.cy - 50, '新的一锅好了', 18); } }
+    if (this.servings > 0) { this.stick += dt / (40 + (env.lv.pot || 0) * 14); if (this.stick >= 1 && !this.scorched) { this.scorched = true; Au.play('burnt', { x: this.cx, vol: 0.6 }); env.svc.say(this.cx, this.cy - 50, '糊底了', 18, '#3a2a20'); } }
     else { this.stick = 0; this.scorched = false; }
     if (!Fx.lowFx && this.servings > 0 && Math.random() < dt * 1.6) Fx.burst(this.cx + (Math.random() - 0.5) * this.rx, this.cy - 10, 'steam', 1, 6);
-    Au.loop('simmer', this.servings > 0 || this.cookT > 0 ? 0.6 : 0);
+    Au.loopAt('simmer', this.cx); Au.loop('simmer', this.servings > 0 || this.cookT > 0 ? 0.6 : 0);
   };
-  PP.stir = function () { this.stirT = 1; this.stick = Math.max(0, this.stick - 0.55); Au.play('stir'); Fx.burst(this.cx, this.cy - 14, 'steam', 4, 16); };
+  PP.stir = function () { this.stirT = 1; this.stick = Math.max(0, this.stick - 0.55); Au.play('stir', { x: this.cx }); Fx.burst(this.cx, this.cy - 14, 'steam', 4, 16); };
   PP.refill = function () {
     var env = this.env, n = Math.min(this.cap - this.servings, this.reserve());
     if (this.cookT > 0) { env.svc.say(this.cx, this.cy - 50, '这锅还在熬', 16); return; }
-    if (n <= 0) { env.svc.say(this.sack().x + 30, this.sack().y - 20, this.reserve() <= 0 ? '备的米用完了' : '锅还满着', 16); Au.play('wrong', { vol: 0.5 }); return; }
-    this.batch = n; this.cookT = 9; Au.play('rice'); Fx.burst(this.cx, this.cy - 8, 'rice', 12, 24);
+    if (n <= 0) { env.svc.say(this.sack().x + 30, this.sack().y - 20, this.reserve() <= 0 ? '备的米用完了' : '锅还满着', 16); Au.play('wrong', { x: this.cx, vol: 0.5 }); return; }
+    this.batch = n; this.cookT = 9; Au.play('rice', { x: this.cx }); Fx.burst(this.cx, this.cy - 8, 'rice', 12, 24);
     if (this.servings <= 0) { this.stick = 0; this.scorched = false; }
   };
   PP.grabFor = function (dish, x, y) {
     var self = this, env = this.env;
     return { dish: dish, x: x, y: y, make: function () {
-      if (self.servings < 1 || (env.stock[dish] || 0) < 1) { env.svc.say(self.cx, self.cy - 50, self.cookT > 0 ? '还在熬' : (env.stock[dish] || 0) < 1 ? '卖完了' : '锅空了，添米', 16); Au.play('wrong', { vol: 0.5 }); return null; }
-      self.servings--; env.stock[dish]--; env.svc.cooked(dish); self.ladleT = 1; Au.play('ladle'); Fx.burst(self.cx, self.cy - 10, 'drop', 5, 12);
+      if (self.servings < 1 || (env.stock[dish] || 0) < 1) { env.svc.say(self.cx, self.cy - 50, self.cookT > 0 ? '还在熬' : (env.stock[dish] || 0) < 1 ? '卖完了' : '锅空了，添米', 16); Au.play('wrong', { x: self.cx, vol: 0.5 }); return null; }
+      self.servings--; env.stock[dish]--; env.svc.cooked(dish); self.ladleT = 1; Au.play('ladle', { x: self.cx }); Fx.burst(self.cx, self.cy - 10, 'drop', 5, 12);
       return { dish: dish, q0: self.potQ(), out: env.t, st: 'pot' };
     } };
   };
@@ -6473,24 +6725,24 @@ BSX.define('game/stations', function (require) {
     if (this.cupPop > 0) this.cupPop = Math.max(0, this.cupPop - dt * 5);
     if (this.pouring) {
       var rate = 0.64, lo = 0.8 - lv * 0.025; if (this.fill > lo - 0.04) rate *= lv >= 2 ? 0.45 : 0.75;
-      var f0 = this.fill; this.fill += dt * rate; Au.loop('pour', 1, this.fill);
-      if (f0 < lo && this.fill >= lo) { Au.play('good', { vol: 0.75, pitch: 1.5 }); if (env.svc.buzz) env.svc.buzz(); }
+      var f0 = this.fill; this.fill += dt * rate; Au.loopAt('pour', this.cx); Au.loop('pour', 1, this.fill);
+      if (f0 < lo && this.fill >= lo) { Au.play('good', { x: this.cx, vol: 0.75, pitch: 1.5 }); if (env.svc.buzz) env.svc.buzz(); }
       if (this.fill >= 1.08) this.endPour(true);
     } else Au.loop('pour', 0, 0);
-    if (this.grinding) { this.grind += dt / 2.1; this.millA += dt * 7; Au.loop('grind', 1); if (this.grind >= 1) { var n = Math.min(this.cap - this.cups, this.reserve()); this.cups += n; this.grind = 0; this.grinding = false; Au.play('lid'); env.svc.say(this.mill().x + 20, this.mill().y - 40, '磨好 ' + n + ' 杯', 17); } }
+    if (this.grinding) { this.grind += dt / 2.1; this.millA += dt * 7; Au.loopAt('grind', this.cx); Au.loop('grind', 1); if (this.grind >= 1) { var n = Math.min(this.cap - this.cups, this.reserve()); this.cups += n; this.grind = 0; this.grinding = false; Au.play('lid', { x: this.cx }); env.svc.say(this.mill().x + 20, this.mill().y - 40, '磨好 ' + n + ' 杯', 17); } }
     else Au.loop('grind', 0);
   };
   YP.endPour = function (over) {
     if (!this.pouring) return; this.pouring = false;
     var f = this.fill, env = this.env, lv = env.lv.soy || 0, c = this.cupPos(), lo = 0.8 - lv * 0.025;
     if (f < 0.3) {
-      this.fill = 0; this.cupPop = 1; Au.play('cup', { vol: 0.45 });
+      this.fill = 0; this.cupPop = 1; Au.play('cup', { x: this.cx, vol: 0.45 });
       env.svc.say(c.x, c.y - 54, '按住不松，接到绿线！', 17, '#ffe57f');
       return;
     }
     var q = over ? 0.78 : f >= lo && f <= 1.0 ? 1 : f >= lo - 0.14 ? 0.84 : 0.62;
-    if (over) { this.spillT = 0.5; Au.play('spill'); Fx.burst(c.x, c.y - 10, 'splash', 10, 12); env.svc.say(c.x, c.y - 50, '溢了', 17); if (this.cups > 1 && Math.random() < 0.5) { this.cups--; env.stock.soy--; env.svc.wasted('soy'); } }
-    else { Au.play('cup'); env.svc.say(c.x, c.y - 50, q >= 1 ? '正好' : q >= 0.8 ? '差一点满' : '不满', 17, q >= 1 ? '#fff3b8' : null); }
+    if (over) { this.spillT = 0.5; Au.play('spill', { x: c.x }); Fx.burst(c.x, c.y - 10, 'splash', 10, 12); env.svc.say(c.x, c.y - 50, '溢了', 17); if (this.cups > 1 && Math.random() < 0.5) { this.cups--; env.stock.soy--; env.svc.wasted('soy'); } }
+    else { Au.play('cup', { x: c.x }); env.svc.say(c.x, c.y - 50, q >= 1 ? '正好' : q >= 0.8 ? '差一点满' : '不满', 17, q >= 1 ? '#fff3b8' : null); }
     this.cups--; env.stock.soy--; env.svc.cooked('soy');
     this.fill = 0;
     env.svc.produce({ dish: 'soy', q0: q, out: env.t, st: 'soy' }, c.x, c.y - 10);
@@ -6498,12 +6750,12 @@ BSX.define('game/stations', function (require) {
   YP.press = function (x, y) {
     var self = this, env = this.env, c = this.cupPos(), m = this.mill();
     if (Math.abs(x - m.x) < 46 && Math.abs(y - m.y) < 54) {
-      if (this.reserve() <= 0 || this.cups >= this.cap) { return { tap: function () { env.svc.say(m.x + 20, m.y - 40, self.reserve() <= 0 ? '豆子磨完了' : '桶还满着', 16); Au.play('wrong', { vol: 0.5 }); } }; }
+      if (this.reserve() <= 0 || this.cups >= this.cap) { return { tap: function () { env.svc.say(m.x + 20, m.y - 40, self.reserve() <= 0 ? '豆子磨完了' : '桶还满着', 16); Au.play('wrong', { x: m.x, vol: 0.5 }); } }; }
       this.grinding = true; return { hold: { end: function () { self.grinding = false; } } };
     }
     if (Math.abs(x - c.x) < 76 && y > this.r.y + 8 && y < this.r.y + this.r.h) {
-      if (this.cups <= 0) return { tap: function () { env.svc.say(c.x, c.y - 50, self.reserve() > 0 ? '桶空了，先磨豆' : '豆浆卖完了', 16); Au.play('wrong', { vol: 0.5 }); } };
-      if (!env.svc.canTake('soy')) return { tap: function () { env.svc.say(c.x, c.y - 50, '台面满了', 16); Au.play('wrong', { vol: 0.5 }); } };
+      if (this.cups <= 0) return { tap: function () { env.svc.say(c.x, c.y - 50, self.reserve() > 0 ? '桶空了，先磨豆' : '豆浆卖完了', 16); Au.play('wrong', { x: c.x, vol: 0.5 }); } };
+      if (!env.svc.canTake('soy')) return { tap: function () { env.svc.say(c.x, c.y - 50, '台面满了', 16); Au.play('wrong', { x: c.x, vol: 0.5 }); } };
       this.pouring = true; this.fill = Math.max(this.fill, 0.02);
       return { hold: { end: function () { self.endPour(false); } } };
     }
@@ -6631,7 +6883,7 @@ BSX.define('game/stations', function (require) {
   DP.update = function (dt) { this.t += dt; if (!Fx.lowFx && Math.random() < dt * 0.9) { var p = this.pos(0); Fx.burst(p.x + (Math.random() - 0.5) * 30, p.y - 20, 'steam', 1, 6); } };
   DP.press = function (x, y) {
     var self = this, env = this.env;
-    for (var i = 0; i < this.dishes.length; i++) { var p = this.pos(i); if (Math.abs(x - p.x) < 68 && Math.abs(y - p.y) < 60) return { grab: (function (dish, p2) { return { dish: dish, x: p2.x, y: p2.y, make: function () { if ((env.stock[dish] || 0) < 1) { env.svc.say(p2.x, p2.y - 50, '卖完了', 16); Au.play('wrong', { vol: 0.5 }); return null; } env.stock[dish]--; env.svc.cooked(dish); Au.play('spoon'); return { dish: dish, q0: 0.95, out: env.t, st: 'side' }; } }; })(this.dishes[i], p) }; }
+    for (var i = 0; i < this.dishes.length; i++) { var p = this.pos(i); if (Math.abs(x - p.x) < 68 && Math.abs(y - p.y) < 60) return { grab: (function (dish, p2) { return { dish: dish, x: p2.x, y: p2.y, make: function () { if ((env.stock[dish] || 0) < 1) { env.svc.say(p2.x, p2.y - 50, '卖完了', 16); Au.play('wrong', { x: p.x, vol: 0.5 }); return null; } env.stock[dish]--; env.svc.cooked(dish); Au.play('spoon', { x: p.x }); return { dish: dish, q0: 0.95, out: env.t, st: 'side' }; } }; })(this.dishes[i], p) }; }
     return null;
   };
   DP.points = function () { var o = {}, self = this; this.dishes.forEach(function (d, i) { var p = self.pos(i); o['src_' + d] = [p.x, p.y]; }); return o; };
@@ -6644,9 +6896,10 @@ BSX.define('game/stations', function (require) {
       ctx.fillStyle = 'rgba(14,8,2,.38)'; ell(ctx, p.x, p.y + 40, 56, 12); ctx.fill();
       if (img) {
         var w = d === 'teaegg' ? 128 : 114, h = Math.round(w * img.height / img.width);
-        ctx.save(); ctx.imageSmoothingEnabled = false;
+        ctx.save(); ctx.imageSmoothingEnabled = false; if (n <= 0) ctx.globalAlpha = 0.45;
         ctx.drawImage(img, p.x - w / 2, p.y - h / 2 + 4, w, h);
         ctx.imageSmoothingEnabled = true; ctx.restore();
+        if (n <= 0) { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(-0.12); ctx.strokeStyle = 'rgba(184,67,47,.85)'; ctx.lineWidth = 2.2; U.rr(ctx, -24, -13, 48, 26, 5); ctx.stroke(); U.text(ctx, '卖完', 0, 1, { size: 16, bold: true, kai: true, align: 'center', base: 'middle', color: 'rgba(184,67,47,.9)' }); ctx.restore(); }
       } else {
         ctx.fillStyle = d === 'teaegg' ? '#8a5a3a' : '#c99a5a'; U.rr(ctx, p.x - 50, p.y - 6, 100, 46, 14); ctx.fill(); ctx.strokeStyle = LINE; ctx.lineWidth = 3; ctx.stroke();
       }
@@ -6713,10 +6966,9 @@ BSX.define('game/service', function (require) {
     this.remarks = plan.remarks.slice(); this.chatterT = 9; this.checkT = 0; this.helperT = 3; this.treat = false; this.drag = null; this.zb = null; this.streak = 0;
     this.generous = false; this.genCD = 0; this.genUsed = 0; this.powderUsed = 0; this.hypeT = 0; this.flashT = 0; this.danmaku = [];
     this.flashEv = null; this.flashDone = false;
-    var gKind = s.day % 3;
-    this.goal = gKind === 1 ? { id: 'streak3', text: '连出 3 份正好', cur: 0, need: 3, reward: 1000, done: false }
-      : gKind === 2 ? { id: 'clean6', text: '不碰偏方出 6 份', cur: 0, need: 6, reward: 1200, done: false }
-      : { id: 'gen2', text: '暖心加料 2 次', cur: 0, need: 2, reward: 1000, done: false };
+    var gid = Run.goalKind(s), gdef = C.goals[gid];
+    this.goal = { id: gid, text: gdef.text, cur: 0, need: gdef.need, perk: gdef.perk, doneText: gdef.done, done: false };
+    this.powderOn = Run.powderOn(s);
     this.h = Cond.read(s);
     this.cash0 = s.cash;
   }
@@ -6786,31 +7038,22 @@ BSX.define('game/service', function (require) {
     for (i = this.danmaku.length - 1; i >= 0; i--) { var dm = this.danmaku[i]; dm.x -= dm.sp * dt; dm.t += dt; if (dm.x < -320) this.danmaku.splice(i, 1); }
     if (!this.flashDone && this.t >= this.len * 0.34 && this.cust.some(function (x) { return x.state === 'wait'; })) {
       this.flashDone = true;
-      var s0 = this.s, rainy = s0.today && s0.today.weather === 'rain', fk = s0.day % 6;
-      if (rainy && s0.day % 2 === 0) {
-        this.flashEv = { kind: 'rain_crew', title: '🌧️ 雨下大了，工地大叔扎堆躲雨！', sub: '连端 2 份热乎早饭，大叔们豪气凑赏 +¥14！', t: 0, dur: 22, need: 2, cur: 0, reward: 1400 };
-        Au.play('bell', { vol: 0.7, pitch: 1.08 });
-      } else if (s0.day >= 9 && fk === 0) {
-        this.flashEv = { kind: 'rival_spy', title: '👀 对面早餐车派人来打望油锅！', sub: s0.oil.age >= 3 ? '油色有点深！快端一份「正好」压压阵 +¥12！' : '清亮新油把对方看愣！下份做到「正好」赢赏 +¥14！', t: 0, dur: 20, need: 1, cur: 0, reward: s0.oil.age >= 3 ? 1200 : 1400 };
-        Au.play('bell', { vol: 0.7, pitch: 1.15 });
-      } else if (s0.day >= 4 && (fk === 4 || (s0.oil.age >= 2 && fk === 2))) {
-        this.flashEv = { kind: 'hu_wink', title: '😏 老胡扒着窗台朝你挤眼推销！', sub: '不碰增香粉稳出 2 份好菜，街坊暗夸打赏 +¥14！', t: 0, dur: 22, need: 2, cur: 0, reward: 1400 };
-        Au.play('bell', { vol: 0.7, pitch: 0.96 });
-      } else if (fk === 3) {
-        this.flashEv = { kind: 'kid_coins', title: '🪙 门口小学娃攥着一毛硬币数半天！', sub: '点右侧「多加一勺」暖心出餐，娃乐疯全街点赞 +¥12！', t: 0, dur: 24, need: 1, cur: 0, reward: 1200 };
-        Au.play('bell', { vol: 0.7, pitch: 1.25 });
-      } else if (fk === 1) {
-        this.flashEv = { kind: 'vlog', title: '📱 探店博主举手机拍灶台！', sub: s0.oil.age >= 3 ? '黑油快上镜了！下份做到「正好」救场 +¥12' : '下份出餐做到「正好」直接上热搜 +¥12！', t: 0, dur: 18, need: 1, cur: 0, reward: 1200 };
-        Au.play('bell', { vol: 0.7, pitch: 1.2 });
-      } else if (fk === 2) {
-        this.flashEv = { kind: 'critic', title: '🥢 挑嘴老饕在门口暗访！', sub: '连续 2 份出餐不错以上，老饕打赏 +¥15！', t: 0, dur: 22, need: 2, cur: 0, reward: 1500 };
-        Au.play('bell', { vol: 0.7, pitch: 1.15 });
-      } else {
-        this.flashEv = { kind: 'cheer', title: '📣 老街坊帮喊了一嗓子！', sub: '15 秒内全员耐心稳住 · 小费直接翻倍！', t: 0, dur: 15, need: 0, cur: 0, reward: 0 };
+      var s0 = this.s, oldOil = s0.oil.age >= 3, fk = Run.flashKind(s0);
+      var FL = {
+        rain_crew: { title: '🌧️ 雨下大了，工地大叔扎堆躲雨！', sub: '连端 2 份热乎的，大叔们说明早叫工友来', dur: 22, need: 2, pitch: 1.08 },
+        rival_spy: { title: '👀 对面早餐车派人来打望油锅！', sub: oldOil ? '油色有点深！下份做到「正好」稳住场子' : '下份做到「正好」，让他回去好交差', dur: 20, need: 1, pitch: 1.15 },
+        hu_wink: { title: '😏 老胡扒着窗台朝你挤眼睛', sub: '不碰增香粉，稳稳出 2 份好菜', dur: 22, need: 2, pitch: 0.96 },
+        kid_coins: { title: '🪙 门口小学娃攥着一毛硬币数半天', sub: '要不要点右侧「多加一勺」？那一勺是你的料', dur: 24, need: 1, pitch: 1.25 },
+        vlog: { title: '📱 探店博主举手机拍灶台！', sub: oldOil ? '黑油快上镜了！下份做到「正好」救场' : '下份出餐做到「正好」，好好上个镜', dur: 18, need: 1, pitch: 1.2 },
+        critic: { title: '🥢 挑嘴老饕在门口暗访', sub: '连续 2 份出餐不错以上', dur: 22, need: 2, pitch: 1.15 },
+        cheer: { title: '📣 老街坊帮喊了一嗓子！', sub: '15 秒内全员耐心稳住 · 小费翻倍', dur: 15, need: 0, pitch: 1 }
+      }[fk];
+      this.flashEv = { kind: fk, title: FL.title, sub: FL.sub, t: 0, dur: FL.dur, need: FL.need, cur: 0, perk: C.flash[fk] || null };
+      if (fk === 'cheer') {
         this.hypeT = 15;
         this.spawnDanmaku(['“老周家早饭不烧心！”', '“油条现炸的，香得很！”', '“我也排一碗！”']);
         Au.play('perfect', { vol: 0.8 });
-      }
+      } else Au.play('bell', { vol: 0.7, pitch: FL.pitch });
     }
     var arr = this.plan.arrivals;
     while (this.ai < arr.length && (arr[this.ai].t <= this.t || (this.t > this.len + 2 && !this.cust.length && !this.queue.length))) { this.queue.push(this.mkCust(arr[this.ai++])); }
@@ -6926,22 +7169,24 @@ BSX.define('game/service', function (require) {
   };
   P.awardGoal = function () {
     var g = this.goal; if (!g || g.done) return;
-    g.done = true; this.res.tips += g.reward;
-    this.coins(180, 120, g.reward);
-    Fx.float(210, 146, '悬赏达成 +' + U.yuan(g.reward), { size: 22, color: '#ffe57f' });
+    g.done = true; Run.addPerk(this.res, g.perk);
+    Fx.float(210, 146, g.doneText, { size: 20, color: '#c8f0d8' });
     Fx.burst(180, 110, 'glint', 10, 24);
     Au.play('perfect', { vol: 0.9, pitch: 1.2 });
   };
   P.deliver = function (item, c, l) {
     var q = Stn.quality(item, l.mod, this.env), d = D.byId[item.dish];
     var usedGen = false;
-    if (this.generous) {
-      this.generous = false; this.genCD = 9; this.genUsed++; usedGen = true;
-      q = Math.min(1, q + 0.16);
-      this.cust.forEach(function (o) { if (o.state === 'wait') o.patience = Math.min(o.pmax, o.patience + 4.5); });
-      this.say(c, pick(['老板手抖多盛啦？太实在！', '哟，还多送一口！明儿带同事来！', '这碗够热乎，真不烧心！']), 2.8);
+    if (this.generous && !(this.stock[item.dish] > 0)) {
+      Fx.float(c.x, 214, '这样没得多的了', { size: 17, color: '#ffc9b0' });
+    } else if (this.generous) {
+      this.stock[item.dish]--;
+      this.generous = false; this.genCD = C.generous.cd; this.genUsed++; usedGen = true;
+      q = Math.min(1, q + C.generous.q);
+      this.cust.forEach(function (o) { if (o.state === 'wait') o.patience = Math.min(o.pmax, o.patience + C.generous.patience); });
+      this.say(c, pick(['老板手抖多舀了？太实在！', '多舀一勺！明天带同事来！', '这碗够热乎，真不烧心！']), 2.8);
       Fx.burst(c.x, 286, 'heart', 5, 20);
-      Fx.float(c.x, 214, '暖心加料！全员好感+', { size: 19, color: '#a8f0c0' });
+      Fx.float(c.x, 214, '多舀一勺 · 备货 -1', { size: 19, color: '#a8f0c0' });
       if (this.goal && this.goal.id === 'gen2' && !this.goal.done) { this.goal.cur++; if (this.goal.cur >= this.goal.need) this.awardGoal(); }
     }
     l.got = true; l.q = q; l.gave = item.dish; c.hop = 1;
@@ -6956,7 +7201,7 @@ BSX.define('game/service', function (require) {
       this.bestStreak = Math.max(this.bestStreak || 0, this.streak);
       var stxt = this.streak >= 3 ? '🔥 锅气拉满 ×' + this.streak : this.streak === 2 ? '手热了 ×2' : Stn.word(q);
       Fx.float(c.x, 306, stxt, { size: this.streak >= 3 ? 23 : 20, color: '#ffe57f' });
-      Au.play('perfect', { vol: 0.85, pitch: Math.min(1.4, 1 + (this.streak - 1) * 0.06) });
+      Au.play('perfect', { vol: 0.85, pitch: Au.streakPitch(this.streak), x: c.x }); if (this.streak >= 5) Au.play('fever', { vol: 0.7, x: c.x });
       Fx.burst(c.x, 320, 'glint', this.streak >= 3 ? 8 : 4, 18);
       if (this.streak >= 3) Fx.burst(c.x, 290, 'heart', 2, 14);
       if (this.goal && this.goal.id === 'streak3' && !this.goal.done) { this.goal.cur = Math.max(this.goal.cur, this.streak); if (this.goal.cur >= this.goal.need) this.awardGoal(); }
@@ -6973,48 +7218,45 @@ BSX.define('game/service', function (require) {
       if (fe.kind === 'vlog' && q >= 0.90) {
         this.flashT = 0.55; this.hypeT = Math.max(this.hypeT, 12);
         fe.cur = fe.need; hit = true;
-        fe.doneMsg = '📸 上热搜了！爆单打赏 +' + U.yuan(fe.reward);
-        fe.doneBar = ['“这油锅真清亮！”', '“刚出锅滋滋响，看饿了！”', '“地址发我，明早冲！”', '“不烧心小馆实至名归！”'];
+        fe.doneMsg = '📸 拍得清亮 · 口碑+ 明早人多些';
+        fe.doneBar = ['“这油锅真清亮！”', '“刚出锅滋滋响，看饿了！”', '“地址发我，明早冲！”'];
       } else if (fe.kind === 'rival_spy' && q >= 0.90) {
         fe.cur = fe.need; hit = true;
-        fe.doneMsg = '👀 对面探子看傻眼！口碑赏 +' + U.yuan(fe.reward);
+        fe.doneMsg = '👀 探子看傻眼了 · 口碑+';
         fe.doneBar = ['“这油亮得照得出人影，回去咋交差咯…”', '“手艺比不过，真服了！”'];
       } else if (fe.kind === 'kid_coins' && usedGen) {
         fe.cur = fe.need; hit = true;
-        fe.doneMsg = '🪙 小学娃乐开花！街坊点赞 +' + U.yuan(fe.reward);
-        fe.doneBar = ['“谢谢周爷爷！明天带同桌来！”', '“老板心眼真好！”'];
+        fe.doneMsg = '🪙 娃捧着碗跑了，硬币攥得紧紧的';
+        fe.doneBar = ['“谢谢周爷爷！”'];
       } else if (fe.kind === 'hu_wink' && !item.powdered && q >= 0.78) {
         fe.cur++;
         if (fe.cur >= fe.need) {
           hit = true;
-          fe.doneMsg = '😏 老胡灰溜溜走了！坚守本心 +' + U.yuan(fe.reward);
-          fe.doneBar = ['“偏方靠边站，老周靠真手艺！”', '“就爱吃这口实在的！”'];
+          fe.doneMsg = '老胡讨了个没趣，走了。没人看见。';
         }
       } else if (fe.kind === 'rain_crew' && q >= 0.75) {
         fe.cur++;
         if (fe.cur >= fe.need) {
           hit = true;
-          fe.doneMsg = '🌧️ 大叔们喝暖和了！豪气凑赏 +' + U.yuan(fe.reward);
+          fe.doneMsg = '🌧️ 大叔们喝暖和了 · 明早叫工友来';
           fe.doneBar = ['“下雨喝口热粥，巴适得很！”', '“明早叫工友全来！”'];
         }
       } else if (fe.kind === 'critic' && q >= 0.80) {
         fe.cur++;
         if (fe.cur >= fe.need) {
           hit = true;
-          fe.doneMsg = '🥢 老饕竖大拇指！打赏 +' + U.yuan(fe.reward);
+          fe.doneMsg = '🥢 老饕点了点头 · 口碑+';
           fe.doneBar = ['“火候老道，十年难遇！”', '“这手艺绝了！”'];
         }
       }
       if (hit) {
-        this.res.tips += fe.reward;
-        this.coins(c.x, 260, fe.reward);
-        Fx.float(640, 210, fe.doneMsg, { size: 24, color: '#ffe57f' });
+        Run.addPerk(this.res, fe.perk);
+        Fx.float(640, 210, fe.doneMsg, { size: 22, color: fe.kind === 'hu_wink' ? '#e8dcc8' : '#ffe57f' });
         if (fe.doneBar) this.spawnDanmaku(fe.doneBar);
-        Au.play('perfect', { vol: 0.95, pitch: 1.22 });
+        if (fe.kind === 'hu_wink') Au.play('page', { vol: 0.7 }); else Au.play('perfect', { vol: 0.95, pitch: 1.22 });
         this.flashEv = null;
       }
     }
-    if (usedGen && c.state === 'wait') c.treatedTip = 300;
     if (!this.openLines(c).length) this.complete(c, false);
   };
   P.priceOf = function (c) {
@@ -7034,10 +7276,10 @@ BSX.define('game/service', function (require) {
     var sat = Run.satisfaction(qa, wf, bonus) - dead * 0.07 - (timedOut ? 0.22 : 0) - (c.lines.length - got.length - dead) * 0.1 + (c.treated ? 0.1 : 0), g = Run.grade(sat);
     res.served++; res.waitSum += wf; res.waitN++;
     if (g === 'delight') res.delighted++; else if (g === 'fine') res.fine++; else res.meh++;
+    if (this.goal && this.goal.id === 'nowait4' && !this.goal.done && !timedOut && wf < 0.5) { this.goal.cur++; if (this.goal.cur >= this.goal.need) this.awardGoal(); }
     var pay = this.priceOf(c), tip = 0, txt = null;
     if (c.treated) { pay = 0; txt = '有人请了'; }
     if (g === 'delight' && !c.treated && Math.random() < c.tip * 0.6 + (this.env.fever ? 0.35 : 0)) tip = C.tip.delight * (this.env.fever ? 2 : (Math.random() < 0.25 ? 2 : 1));
-    if (c.treatedTip) tip += c.treatedTip;
     var r = c.kind === 'reg' ? res.regs[c.id] : null;
     if (r) { r.outcome = g; r.remembered = remembered; r.asked = c.asked; r.chat = !!(c.chat && c.chat.done); }
     if (c.act === 'credit') { r.credit = pay; res.creditSum += pay; txt = '记账 ' + U.yuan(pay); pay = 0; tip = 0; Au.play('note'); }
@@ -7086,7 +7328,7 @@ BSX.define('game/service', function (require) {
       this.generous = true; Au.play('good', { vol: 0.7, pitch: 1.25 }); Fx.float(SHELF.x + 50, 354, '下份多加一勺！', { size: 17, color: '#a8f0c0' });
       return null;
     }
-    if (this.s.day >= 2 && x >= SHELF.x + 106 && x <= SHELF.x + SHELF.w && y >= 364 && y <= 418) {
+    if (this.powderOn && x >= SHELF.x + 106 && x <= SHELF.x + SHELF.w && y >= 364 && y <= 418) {
       if (this.env.powderT > 0) { Fx.float(SHELF.x + 156, 354, '锅里正起劲呢…', { size: 15, color: '#ffe078' }); return null; }
       this.env.powderT = 10; this.powderUsed++;
       if (this.goal && this.goal.id === 'clean6' && !this.goal.done) this.goal.failed = true;
@@ -7269,9 +7511,9 @@ BSX.define('game/service', function (require) {
     ctx.fillStyle = g1; U.rr(ctx, x, ty0, 98, th0, 10); ctx.fill();
     ctx.strokeStyle = this.generous ? '#c8f8d8' : '#163832'; ctx.lineWidth = this.generous ? 3 : 2; ctx.stroke();
     U.text(ctx, this.generous ? '下份加料!' : this.genCD > 0 ? '加料 ' + Math.ceil(this.genCD) + 's' : '多加一勺', x + 49, ty0 + 21, { size: 15, bold: true, align: 'center', color: '#fff8e8' });
-    U.text(ctx, this.generous ? '点出餐生效' : '稳耐心+小费', x + 49, ty0 + 38, { size: 11, align: 'center', color: '#d8f2e4' });
+    U.text(ctx, this.generous ? '点出餐生效' : '耗一份备货', x + 49, ty0 + 38, { size: 11, align: 'center', color: '#d8f2e4' });
     ctx.restore();
-    if (this.s.day >= 2) {
+    if (this.powderOn) {
       var px0 = x + 106, pw0 = w - 106, actP = this.env.powderT > 0;
       ctx.save();
       ctx.fillStyle = 'rgba(20,10,4,.36)'; U.rr(ctx, px0 + 2, ty0 + 4, pw0, th0, 10); ctx.fill();
@@ -7384,9 +7626,23 @@ BSX.define('game/director', function (require) {
     this.canSkip = !!(app.legacy.scenes && app.legacy.scenes[scene.id]);
     if (scene.light) Shop.setLight(scene.light);
     Au.setScene({ music: scene.id === 'crisis' || scene.id === 'rescue' ? 'tense' : 'story' });
+    if (scene.light === 'candle') { Au.play('power_out'); Au.blackout(1.5, 'candle'); } // 全街停电：咔一声，留一段真空，再起烛火
     this.next();
   }
   var P = Director.prototype;
+  var PUNCT = /[，。！？…—、；：,.!?;:\s“”「」『』（）()]/;
+  P.blip = function (c, a, b) {
+    var t = c.text, i, ch;
+    if (c.who === 'n') { for (i = a; i < b; i++) if (i % 3 === 0) Au.play('tap', { vol: 0.12, pitch: 1.15 }); return; }
+    var every = Au.voiceEvery(c.who);
+    for (i = a; i < b && i < t.length; i++) {
+      ch = t.charAt(i); if (PUNCT.test(ch)) continue;
+      c.vk = (c.vk || 0) + 1; if ((c.vk - 1) % every) continue;
+      var j = i + 1, left = 0; while (j < t.length && !PUNCT.test(t.charAt(j))) { j++; left++; }
+      var p = t.charAt(j), tail = left < every;
+      Au.voice(c.who, { q: tail && (p === '？' || p === '?'), ex: p === '！' || p === '!', trail: tail && (p === '…' || p === '—') });
+    }
+  };
   P.actor = function (id) { return this.actors.filter(function (a) { return a.who === id && a.state !== 'gone'; })[0]; };
   P.resolve = function (id) { return id === 'best' ? Run.best(this.s) : id; };
   P.next = function () {
@@ -7450,7 +7706,7 @@ BSX.define('game/director', function (require) {
     c.t += dt * sp;
     if (c.type === 'say') {
       var full = c.text.length;
-      if (c.n < full) { c.n = Math.min(full, c.n + dt * 34 * sp); if (Math.floor(c.n) % 3 === 0 && !this.fast) Au.play('tap', { vol: 0.12, pitch: c.who === 'z' ? 0.8 : 1.15 }); }
+      if (c.n < full) { var n0 = Math.floor(c.n); c.n = Math.min(full, c.n + dt * 34 * sp); if (!this.fast) this.blip(c, n0, Math.floor(c.n)); }
       else { c.hold += dt * sp; if ((this.auto || this.fast) && c.hold > 1.1 + full * 0.07) this.next(); }
     } else if (c.type === 'wait') { c.left -= dt * sp; if (c.left <= 0) { this.next(); return; } }
     if (c.type === 'do') {
@@ -7605,6 +7861,7 @@ BSX.define('ui/s_title', function (require) {
   function Title(app) {
     this.app = app; this.name = 'title'; this.t = 0; this.lit = 0; this.go = null; this.mode = 'main'; this.pick = null; this.pace = 1; this.mt = 0;
     this.has = app.store.hasRun(); this.saved = this.has ? app.store.loadRun() : null;
+    this.snaps = app.store.listSnaps ? app.store.listSnaps() : [];
     this.steam = []; this.leaves = []; this.birds = [];
     if (app.store.notice) { app.notice(app.store.notice); app.store.notice = null; }
     Au.setScene({ place: 'street', rain: 0, crowd: 0.25, dawn: 1, music: 'dawn' });
@@ -7682,6 +7939,7 @@ BSX.define('ui/s_title', function (require) {
     if (this.mode === 'main') this.drawMenu(ctx);
     else if (this.mode === 'new') this.drawNew(ctx);
     else if (this.mode === 'wall') this.drawWall(ctx);
+    else if (this.mode === 'rewind') this.drawRewind(ctx);
     else this.drawAbout(ctx);
     if (!this.ready()) this.drawLoad(ctx);
     ctx.restore();
@@ -7769,18 +8027,33 @@ BSX.define('ui/s_title', function (require) {
       U.para(ctx, HINT[id] || '', bx + 174, by + 58, 198, { size: 14, lh: 19, color: n ? '#fbe8c8' : '#7a705e' });
       if (n > 1) U.text(ctx, '×' + n, bx + bw - 14, by + 24, { size: 15, bold: true, align: 'right', color: '#fff8e8' });
     });
+    if (Object.keys(L.endings || {}).length && this.snaps.length) K.tag(ctx, 'rewind', x + 40, r.y + r.h - 70, 230, 50, '翻回这一周', { kind: 'wood', size: 21, sub: '换个选择再走一遍', onTap: function () { self.setMode('rewind'); } });
     K.tag(ctx, 'wall_back', x + r.w - 40 - 170, r.y + r.h - 70, 170, 50, '回门口', { kind: 'teal', size: 21, onTap: function () { self.setMode('main'); } });
+  };
+  var WEEK = { 8: '第二周', 15: '第三周', 22: '第四周' };
+  T.drawRewind = function (ctx) {
+    var app = this.app, self = this, list = this.snaps, r = this.sheet(ctx, '翻回这一周', 760, 200 + list.length * 84 + (this.has ? 40 : 0)), x = r.x, y = r.y;
+    U.text(ctx, '回到那天早上，往后的事重新来过。招牌墙和店史照旧留着。', x + 40, y + 112, { size: 17, color: K.col.mute });
+    list.forEach(function (sn, i) {
+      var by = y + 134 + i * 84;
+      ctx.fillStyle = 'rgba(120,90,50,.08)'; U.rr(ctx, x + 40, by, r.w - 80, 72, 8); ctx.fill();
+      U.text(ctx, '第 ' + sn.day + ' 天早上 · ' + (WEEK[sn.day] || ''), x + 60, by + 30, { size: 22, bold: true, kai: true, color: K.col.ink });
+      U.text(ctx, '第 ' + sn.gen + ' 个月那条线 · 手头 ' + K.yuan(sn.cash) + ' · 口碑 ' + Math.round(sn.rep), x + 60, by + 56, { size: 15, color: K.col.mute });
+      K.tag(ctx, 'rw' + sn.day, x + r.w - 40 - 170, by + 11, 156, 50, '翻到这天', { kind: 'teal', size: 20, onTap: function () { self.start(function () { app.rewind(sn.day); }); } });
+    });
+    if (this.has) U.text(ctx, '现在这个月（第 ' + (this.saved ? this.saved.state.day : '?') + ' 天）会被放弃。', x + 40, r.y + r.h - 96, { size: 17, bold: true, color: K.col.red });
+    K.tag(ctx, 'rewind_back', x + 40, r.y + r.h - 70, 150, 50, '再想想', { kind: 'paper', size: 21, onTap: function () { self.setMode('wall'); } });
   };
   T.drawAbout = function (ctx) {
     var self = this, r = this.sheet(ctx, '关于这间铺子', 760, 560), x = r.x + 40, y = r.y + 116, w = r.w - 80;
     var rows = [
-      ['你是谁', '老周，四十八岁。盘下柳河街一间十平米老早餐铺，短租二十八天，还要查清前任老板何姨为何一夜失踪。'],
-      ['早上', '点锅或青花瓷碟下料，点熟出锅，拖可指定给谁，按住接豆浆。右上角可「多加一勺」稳耐心，或冒险「撒增香粉」。'],
+      ['你是谁', '老周，四十八岁。盘下柳河街一间十平米老早餐铺，短租二十八天。前任老板何姨干了十一年，一夜之间撑不住了——为啥？'],
+      ['早上', '点锅或青花瓷碟下料，点熟出锅，拖可指定给谁，按住接豆浆。排队的人等急了，右侧「多加一勺」能稳住场面，但要多耗一份备货。'],
       ['下午', '收摊后在柳河街走动：批发市场验货、桥头听天气、7 路总站接包餐、顺路和街坊搭话拼出线索。'],
       ['本心', '献给现实里所有凌晨五点先替整条街亮灯的人：每一口不烧心的早饭背后，都有普通人在替陌生人扛着成本。']
     ];
     rows.forEach(function (rw) { U.text(ctx, rw[0], x, y, { size: 19, bold: true, kai: true, color: K.col.red }); y += U.para(ctx, rw[1], x + 70, y, w - 70, { size: 18, lh: 27, color: K.col.ink }) + 14; });
-    U.para(ctx, '第三版。画面与文字含 AI 辅助创作；人物与店铺均为虚构。"烧心"在这里是街坊的说法，不是医学诊断。', x, r.y + r.h - 100, w - 190, { size: 14, lh: 21, color: K.col.mute });
+    U.para(ctx, 'V5 重制版。画面、配乐与文字含 AI 辅助创作；人物与店铺均为虚构。"烧心"在这里是街坊的说法，不是医学诊断。', x, r.y + r.h - 100, w - 190, { size: 14, lh: 21, color: K.col.mute });
     K.tag(ctx, 'about_back', r.x + r.w - 40 - 170, r.y + r.h - 70, 170, 50, '回门口', { kind: 'teal', size: 21, onTap: function () { self.setMode('main'); } });
   };
   T.key = function (k) { if (k === 'Escape' && this.mode !== 'main') this.setMode('main'); };
@@ -7915,17 +8188,17 @@ BSX.define('ui/s_basic', function (require) {
       for (var i = 0; i <= 4; i++) (function (i) { var v = i / 4, on = Math.abs(s[key] - v) < 0.13; K.tag(ctx, id + i, x + 190 + i * 66, yy, 56, 44, i === 0 ? '关' : String(i), { kind: on ? 'teal' : 'paper', size: 19, onTap: function () { s[key] = v; app.applySettings(); Au.play('good'); } }); })(i);
     }
     function toggle(id, label, key, xx, yy) { K.tag(ctx, id, xx, yy, 228, 46, label + (s[key] ? '：开' : '：关'), { kind: s[key] ? 'teal' : 'paper', size: 19, onTap: function () { s[key] = !s[key]; app.applySettings(); } }); }
-    steps('vm', '音乐', 'music', y + 86); steps('vs', '音效', 'sfx', y + 144);
-    toggle('t_vib', '震动', 'vibrate', x + 44, y + 210); toggle('t_auto', '剧情自动播放', 'autoPlay', x + 288, y + 210);
-    toggle('t_hint', '操作提示', 'hints', x + 44, y + 266); toggle('t_low', '省电画面', 'lowFx', x + 288, y + 266);
-    K.tag(ctx, 't_text', x + 44, y + 322, 228, 46, '字号：' + (s.textScale > 1.05 ? '大' : '标准'), { kind: 'paper', size: 19, onTap: function () { s.textScale = s.textScale > 1.05 ? 1 : 1.14; app.applySettings(); } });
-    K.tag(ctx, 't_full', x + 288, y + 322, 228, 46, '全屏', { kind: 'paper', size: 19, onTap: function () { app.P.fullscreen(); } });
+    steps('vm', '音乐', 'music', y + 82); steps('vs', '音效', 'sfx', y + 134); steps('vv', '对白语调', 'voice', y + 186);
+    toggle('t_vib', '震动', 'vibrate', x + 44, y + 246); toggle('t_auto', '剧情自动播放', 'autoPlay', x + 288, y + 246);
+    toggle('t_hint', '操作提示', 'hints', x + 44, y + 298); toggle('t_low', '省电画面', 'lowFx', x + 288, y + 298);
+    K.tag(ctx, 't_text', x + 44, y + 350, 228, 46, '字号：' + (s.textScale > 1.05 ? '大' : '标准'), { kind: 'paper', size: 19, onTap: function () { s.textScale = s.textScale > 1.05 ? 1 : 1.14; app.applySettings(); } });
+    K.tag(ctx, 't_full', x + 288, y + 350, 228, 46, '全屏', { kind: 'paper', size: 19, onTap: function () { app.P.fullscreen(); } });
     if (this.settings) K.tag(ctx, 'p_close', x + 150, y + 430, 260, 62, '好了', { kind: 'teal', onTap: function () { app.closeOverlay(); } });
     else {
       K.tag(ctx, 'p_resume', x + 44, y + 430, 228, 62, '接着忙', { kind: 'teal', onTap: function () { app.closeOverlay(); } });
       K.tag(ctx, 'p_title', x + 288, y + 430, 228, 62, '回到门口', { kind: 'wood', sub: app.state && app.state.phase === 'service' ? '今天的早市要重来' : '进度已存', onTap: function () { require('game/stations').silence(); app.closeOverlay(); app.state = null; app.go(Title, {}, true); } });
     }
-    U.text(ctx, '不烧心小馆 · 第二版 · 画面与文字含 AI 辅助创作', x + w / 2, y + h - 16, { size: 13, align: 'center', color: K.col.mute });
+    U.text(ctx, '不烧心小馆 · V5 · 画面、配乐与文字含 AI 辅助创作', x + w / 2, y + h - 16, { size: 13, align: 'center', color: K.col.mute });
   };
   Pp.describe = function () { return { settings: this.app.settings }; };
   return { Loading: Loading, Title: Title, Pause: Pause };
@@ -8044,7 +8317,7 @@ BSX.define('ui/s_play', function (require) {
       if (!this.candle) Shop.setDawn(f * 1.5, s.today.weather === 'rain');
       Shop.crowd = 0.3 + Math.min(1, f) * 0.6;
       var busy = svc.cust.length + svc.queue.length, mood = f >= 1 ? 'lull' : busy >= 4 ? 'rush' : 'lull';
-      if (mood !== this.mood && this.pt > 4) { this.mood = mood; Au.setScene({ music: mood }); }
+      if (mood !== this.mood && this.pt > 4 && (!this.mood || this.pt - this.moodAt > 10)) { this.mood = mood; this.moodAt = this.pt; Au.setScene({ music: mood }); } // 至少停 10 秒再换，人数在 4 上下抖时配乐不来回切
       this.dawnT = (this.dawnT || 0) - dt; if (this.dawnT <= 0) { this.dawnT = 2; Au.setScene({ dawn: Math.min(1, 0.15 + f * 1.4) }); }
       if (s.day === 27 && s.flags.s_bus_stop && !this.bus && svc.t > 3) { this.bus = true; Shop.busPass(true); Au.play('horn'); }
       else if (!this.bus && s.day >= 2 && svc.t > svc.len * 0.06) { this.bus = true; Shop.busPass(false); Au.play('bus', { vol: 0.5 }); }
@@ -8086,7 +8359,7 @@ BSX.define('ui/s_play', function (require) {
       ctx.fillStyle = g.done ? 'rgba(47,111,102,.92)' : g.failed ? 'rgba(90,60,50,.82)' : 'rgba(28,20,14,.80)';
       U.rr(ctx, gx, gy, gw, gh, 16); ctx.fill();
       ctx.strokeStyle = g.done ? '#a8f0c8' : g.failed ? '#9c7868' : 'rgba(240,196,96,.65)'; ctx.lineWidth = 1.8; ctx.stroke();
-      var gtxt = g.done ? '✓ 悬赏达成 +' + K.yuan(g.reward) : g.failed ? '悬赏已失效' : '🎯 ' + g.text + ' ' + g.cur + '/' + g.need;
+      var gtxt = g.done ? '✓ ' + g.doneText : g.failed ? '悬赏已失效' : '🎯 ' + g.text + ' ' + g.cur + '/' + g.need;
       U.text(ctx, gtxt, gx + gw / 2, gy + 21, { size: 13, bold: true, align: 'center', color: g.done ? '#e8fff0' : g.failed ? '#cbb8a8' : '#ffe6a0', maxW: gw - 16 });
       ctx.restore();
     }
@@ -8249,6 +8522,7 @@ BSX.define('ui/s_town', function (require) {
     if (bgId && A.img(bgId)) { Shop.drawPlace(ctx, bgId, this.t, { tint: 'rgb(255,240,222)' }); }
     else drawMap(ctx, this.t, st.clock);
     if (s.today.weather === 'rain' && !Fx.lowFx) { ctx.save(); ctx.strokeStyle = 'rgba(220,232,245,.35)'; ctx.lineWidth = 1.5; for (var r = 0; r < 70; r++) { var rx = (r * 97 + this.t * 420) % 1320 - 20, ry = (r * 53 + this.t * 900) % 760 - 20; ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 5, ry + 16); ctx.stroke(); } ctx.restore(); }
+    if (this.mode === 'map' && this.sel) { var me = this; U.hit('map_bg', 0, 0, 1280, 720, { minSize: 0, kind: 'panel', label: '收起地点卡', onTap: function () { me.sel = null; } }); }
     if (this.mode === 'map' || !(bgId && A.img(bgId))) this.drawPins(ctx);
     this.drawHud(ctx);
     if (this.mode === 'map') { this.drawLeads(ctx); this.drawCard(ctx); }
@@ -8354,14 +8628,26 @@ BSX.define('ui/s_town', function (require) {
       U.text(ctx, (l.star ? '★ ' : '· ') + l.text, x + 14, yy + 18, { size: 15, bold: !!l.star, color: l.star ? RED : INK, maxW: w - 26 });
     });
   };
+  function anchorCard(ctx, p, cw, ch) {
+    var TOP = 132, BOT = 708, yb = p.y + 58, ya = p.y - 52 - ch, fitB = yb + ch <= BOT, fitA = ya >= TOP;
+    var below = p.y < 330 ? (fitB || !fitA) : !(fitA || !fitB), y = below ? yb : ya;
+    if (!fitA && !fitB) below = (BOT - p.y) > (p.y - TOP), y = below ? yb : ya;
+    y = Math.max(TOP, Math.min(BOT - ch, y));
+    var x = Math.max(12, Math.min(1268 - cw, p.x - cw / 2)), tx = Math.max(x + 28, Math.min(x + cw - 28, p.x));
+    ctx.save(); ctx.fillStyle = '#fbf5e4'; ctx.strokeStyle = '#8a683a'; ctx.lineWidth = 2;
+    ctx.beginPath(); if (below) { ctx.moveTo(tx - 12, y + 2); ctx.lineTo(tx, y - 16); ctx.lineTo(tx + 12, y + 2); } else { ctx.moveTo(tx - 12, y + ch - 2); ctx.lineTo(tx, y + ch + 16); ctx.lineTo(tx + 12, y + ch - 2); }
+    ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+    return { x: x, y: y };
+  }
   P.drawCard = function (ctx) {
     var s = this.s, self = this, st = this.st, p = T.place(this.sel); if (!p) return;
-    var here = st.at === p.id, cw = 392, x = p.x >= 640 ? 14 : 1280 - cw - 14;
+    var here = st.at === p.id, cw = 340, x;
     var mins = T.travelMins(st.at, p.id), w = T.whyNot(s, p.id);
     if (!here) {
       var arrive = st.clock + mins, ppl = T.presentAt(s, p.id, arrive), ev = T.eventsAt(s, p.id, arrive);
-      var ch = (ppl.length ? 268 : 228) + (ev.length ? 26 : 0), y = 700 - ch;
+      var ch = (ppl.length ? 268 : 228) + (ev.length ? 26 : 0), pos = anchorCard(ctx, p, cw, ch), y = pos.y; x = pos.x;
       K.paper(ctx, x, y, cw, ch, { pin: RED });
+      U.hit('card_bg', x, y, cw, ch, { minSize: 0, disabled: true, kind: 'panel' });
       K.iconBtn(ctx, 'card_x', x + cw - 20, y - 16, 36, 'close', function () { self.sel = null; }, { label: '收起' });
       U.text(ctx, p.full || p.name, x + 22, y + 44, { size: 24, bold: true, kai: true, color: INK, maxW: cw - 150 });
       U.text(ctx, (p.bus ? '坐 7 路 ' : '走过去 ') + mins + ' 分钟', x + cw - 24, y + 42, { size: 15, align: 'right', color: MUTE });
@@ -8374,8 +8660,9 @@ BSX.define('ui/s_town', function (require) {
       return;
     }
     var acts = T.actionsAt(s, p.id).slice(0, 5), ppl2 = T.presentAt(s, p.id);
-    var headH = ppl2.length ? 116 : 92, ch2 = headH + acts.length * 48 + 16, y2 = 700 - ch2;
+    var headH = ppl2.length ? 116 : 92, ch2 = headH + acts.length * 48 + 16, pos2 = anchorCard(ctx, p, cw, ch2), y2 = pos2.y; x = pos2.x;
     K.paper(ctx, x, y2, cw, ch2, { pin: TEAL });
+    U.hit('card_bg', x, y2, cw, ch2, { minSize: 0, disabled: true, kind: 'panel' });
     K.iconBtn(ctx, 'card_x', x + cw - 20, y2 - 16, 36, 'close', function () { self.sel = null; }, { label: '收起' });
     U.text(ctx, p.full || p.name, x + 22, y2 + 44, { size: 24, bold: true, kai: true, color: INK, maxW: cw - 130 });
     U.text(ctx, '你在这儿', x + cw - 24, y2 + 42, { size: 15, align: 'right', color: TEAL, bold: true });
@@ -8576,6 +8863,29 @@ BSX.define('ui/s_prep', function (require) {
     Shop.setShutter(1 - this.hold * 0.35, false);
   };
   P.canOpen = function () { var s = this.s, c = Run.planCost(s); if (c.total > Math.max(0, s.cash) + 8000) return '钱不够进这么多货'; if (!s.plan.menu.some(function (id) { return (s.plan.stock[id] || 0) > 0; })) return '什么都没备'; return ''; };
+  function oilSlice(ctx, x, y, age, t) {
+    var k = Math.min(1, age / 5), rx = 50, ry = 17;
+    ctx.save();
+    ctx.fillStyle = 'rgba(20,10,4,.3)'; ctx.beginPath(); ctx.ellipse(x + 2, y + 4, rx + 4, ry + 4, 0, 0, 6.2832); ctx.fill();
+    ctx.fillStyle = '#2c2622'; ctx.beginPath(); ctx.ellipse(x, y, rx + 4, ry + 4, 0, 0, 6.2832); ctx.fill();   // 铁锅沿
+    var c0 = [Math.round(246 - 150 * k), Math.round(200 - 140 * k), Math.round(86 - 62 * k)], c1 = [Math.round(214 - 150 * k), Math.round(150 - 112 * k), Math.round(40 - 30 * k)];
+    var g = ctx.createRadialGradient(x - 14, y - 6, 2, x, y, rx);
+    g.addColorStop(0, 'rgb(' + c0.join(',') + ')'); g.addColorStop(1, 'rgb(' + c1.join(',') + ')');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 6.2832); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 6.2832); ctx.clip();
+    ctx.fillStyle = 'rgba(255,250,230,' + (0.5 - 0.4 * k).toFixed(2) + ')'; ctx.beginPath(); ctx.ellipse(x - 18, y - 7, 16, 3.5, -0.12, 0, 6.2832); ctx.fill();   // 油面反光，越老越暗
+    if (age >= 2) {   // 老油：表面浮泡沫
+      var n = age >= 4 ? 9 : age >= 3 ? 6 : 3;
+      for (var i = 0; i < n; i++) { var bx = x - 36 + ((i * 37) % 72), by = y - 8 + ((i * 13) % 16), r = 1.6 + (i % 3) * 0.8 + Math.sin(t * 3 + i) * 0.4; ctx.strokeStyle = 'rgba(255,236,190,' + (0.25 + 0.2 * k).toFixed(2) + ')'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(bx, by, r, 0, 6.2832); ctx.stroke(); }
+    }
+    ctx.restore();
+    oilSmoke(ctx, x, y, age, t);
+    ctx.restore();
+  }
+  function oilSmoke(ctx, x, y, age, t) {
+    if (age < 3) return;
+    for (var j = 0; j < 3; j++) { var ph = (t * 0.5 + j / 3) % 1; ctx.fillStyle = 'rgba(120,100,64,' + (0.3 * (1 - ph)).toFixed(2) + ')'; ctx.beginPath(); ctx.arc(x - 10 + j * 12 + Math.sin(t * 2 + j) * 4, y - 12 - ph * 26, 5 + ph * 8, 0, 6.2832); ctx.fill(); }
+  }
   P.draw = function (ctx) {
     var s = this.s, app = this.app, self = this, p = s.plan, f = this.f, t = this.t;
     Shop.drawBack(ctx, s, { curtain: !!s.flags.man_curtain }); Shop.drawCounter(ctx); Shop.drawLight(ctx); Shop.drawShutter(ctx);
@@ -8636,13 +8946,15 @@ BSX.define('ui/s_prep', function (require) {
       }
     }
     var cx0 = 460, cw = 424, cy0 = 78;
-    function card(y, h, title, sub) { K.paper(ctx, cx0, y, cw, h, { plain: true }); U.text(ctx, title, cx0 + 18, y + 30, { size: 22, bold: true, color: K.col.ink }); if (sub) U.text(ctx, sub, cx0 + 54, y + 29, { size: 15, color: K.col.mute, maxW: cw - 114 }); }
+    function card(y, h, title, sub, subW) { K.paper(ctx, cx0, y, cw, h, { plain: true }); U.text(ctx, title, cx0 + 18, y + 30, { size: 22, bold: true, color: K.col.ink }); if (sub) U.text(ctx, sub, cx0 + 54, y + 29, { size: 15, color: K.col.mute, maxW: subW || cw - 114 }); }
     function opts(y, list, cur, set) { var w = (cw - 32 - (list.length - 1) * 8) / list.length; list.forEach(function (o, i) { K.tag(ctx, o.id, cx0 + 16 + i * (w + 8), y, w, 50, o.label, { kind: 'paper', selected: cur === o.v, sub: o.sub, size: 18, onTap: function () { set(o.v); Au.play('page'); } }); }); }
     var y = cy0;
     if (f.oil && Run.usesOil(s)) {
       var age = s.oil.age, rate = s.oil.bulk ? C.oil.bulkRate : 1, will = p.oil === 'new' ? 0 : p.oil === 'bulk' ? C.oil.bulkAge : age + (p.oil === 'filter' ? 0.5 : 1) * rate;
-      card(y, 110, '油', '今天算第 ' + (Math.round(will * 10) / 10 + 1).toFixed(will % 1 ? 1 : 0) + ' 天' + (will >= 3 ? ' · 易焦冒烟' : will >= 2 ? ' · 有点老' : will < 1 ? ' · 清亮' : ''));
-      var kk = Math.min(1, will / 5); ctx.fillStyle = 'rgb(' + Math.round(236 - 132 * kk) + ',' + Math.round(184 - 120 * kk) + ',' + Math.round(74 - 50 * kk) + ')'; U.rr(ctx, cx0 + cw - 48, y + 10, 30, 30, 6); ctx.fill(); ctx.strokeStyle = '#5a3418'; ctx.lineWidth = 2; ctx.stroke();
+      card(y, 110, '油', '今天算第 ' + (Math.round(will * 10) / 10 + 1).toFixed(will % 1 ? 1 : 0) + ' 天' + (will >= 3 ? ' · 易焦冒烟' : will >= 2 ? ' · 有点老' : will < 1 ? ' · 清亮' : ''), cw - 176);
+      var oimg = A.img(will < 2 ? 'oil_fresh' : will < 4 ? 'oil_mid' : 'oil_old');
+      if (oimg) { var os = 46, ox = cx0 + cw - 62 - os / 2, oy = y + 2; ctx.drawImage(oimg, 13, 13, 230, 230, ox, oy, os, os); oilSmoke(ctx, ox + os / 2, oy + 8, will, this.t); }
+      else oilSlice(ctx, cx0 + cw - 62, y + 25, will, this.t);
       var ol = [{ id: 'oil_keep', v: 'keep', label: '接着用', sub: '不花钱' }, { id: 'oil_filter', v: 'filter', label: '滤一滤', sub: K.yuan(C.oil.filter) }, { id: 'oil_new', v: 'new', label: '换新油', sub: K.yuan(C.oil.fresh) }];
       if (s.day >= 8) ol.push({ id: 'oil_bulk', v: 'bulk', label: '散装油', sub: K.yuan(C.oil.bulk) + ' · 老得快' });
       opts(y + 48, ol, p.oil, function (v) { p.oil = v; });
@@ -8895,7 +9207,7 @@ BSX.define('ui/s_ending', function (require) {
     Fx.reset(); require('game/stations').silence();
     var endMus = (s.ending === 'E_PILLS' || s.ending === 'E_TRANSFER') ? 'ending_bad' : s.ending === 'E_FAREWELL' ? 'ending_farewell' : 'ending';
     Au.setScene({ place: 'street', rain: 0, crowd: 0, dawn: 1, music: endMus });
-    this.stages = ['sign', 'text', 'echo', 'people', 'thesis', 'letter'].filter(function (k) { return k !== 'echo' || this.epi.echoes.length; }, this).filter(function (k) { return k !== 'people' || this.epi.people.length; }, this);
+    this.stages = ['sign', 'text', 'echo', 'people', 'thesis', 'real', 'letter'].filter(function (k) { return k !== 'real' || !!Story.reality; }).filter(function (k) { return k !== 'echo' || this.epi.echoes.length; }, this).filter(function (k) { return k !== 'people' || this.epi.people.length; }, this);
   }
   var P = Ending.prototype;
   P.cur = function () { return this.stages[this.stage]; };
@@ -8947,7 +9259,7 @@ BSX.define('ui/s_ending', function (require) {
       var st = s.stats, rows = [
         ['营业', s.hist.filter(function (h) { return !h.closed; }).length + ' 天 · 端出 ' + st.served + ' 位'],
         ['换油', st.oilChanges + ' 回' + (st.oldOilDays ? '（老油用了 ' + st.oldOilDays + ' 天）' : '（顿顿清亮）')],
-        ['暖心加料', (st.genUsed || 0) + ' 回' + (st.bestStreak >= 3 ? ' · 最高连击 ×' + st.bestStreak : '')],
+        ['多加一勺', (st.genUsed || 0) + ' 回' + (st.bestStreak >= 3 ? ' · 最高连击 ×' + st.bestStreak : '')],
         ['台面增香粉', (st.powderUsed || 0) ? '偷偷撒过 ' + st.powderUsed + ' 回' : '一滴未碰'],
         ['进货单贴门框', st.slipDays + ' 天'],
         ['记得"老样子"', st.remembered + ' 回 · 接话 ' + st.chats + ' 回'],
@@ -8956,6 +9268,30 @@ BSX.define('ui/s_ending', function (require) {
         ['零钱盒里还剩', K.yuan(s.cash)]
       ];
       rows.forEach(function (r, i) { var y4 = py + 96 + i * 42; ctx.strokeStyle = 'rgba(120,90,50,.24)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(px + 30, y4 + 12); ctx.lineTo(px + pw - 30, y4 + 12); ctx.stroke(); U.text(ctx, r[0], px + 34, y4, { size: 18, color: MUTE }); U.text(ctx, r[1], px + pw - 34, y4, { size: 19, bold: true, align: 'right', color: INK, maxW: pw - 190 }); });
+      ctx.restore();
+    } else if (c === 'real') {
+      var R = Story.reality, L = Run.ledger(s), RW = R.rows, MK = ['', '①', '②', '③'];
+      panel(R.title);
+      var mine = {
+        oil: '换了 ' + L.oilChanges + ' 回 · 最长一锅用了 ' + L.oilMax + ' 天',
+        goods: L.goodsPct + '%',
+        labor: L.laborPct + '%' + (L.labor ? '（帮工）' : '') + ' · 老周自己的工钱：0',
+        rent: L.rentPct + '%',
+        life: L.days >= s.days ? '撑满 ' + s.days + ' 天短租' : '开了 ' + L.days + ' 天（短租 ' + s.days + ' 天）'
+      };
+      ['oil', 'goods', 'labor', 'rent', 'life'].forEach(function (key, i) {
+        var r = RW[key], y5 = py + 96 + i * 56, a = Math.max(0, Math.min(1, (self.st - 0.2 - i * 0.25) * 3));
+        ctx.save(); ctx.globalAlpha *= a;
+        U.text(ctx, r.label, px + 34, y5, { size: 18, color: MUTE });
+        U.text(ctx, mine[key], px + pw - 34, y5, { size: 19, bold: true, align: 'right', color: INK, maxW: pw - 170 });
+        U.text(ctx, MK[r.src] + ' ' + r.real, px + pw - 34, y5 + 23, { size: 14, align: 'right', color: K.col.teal, maxW: pw - 68 });
+        ctx.strokeStyle = 'rgba(120,90,50,.22)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(px + 30, y5 + 34); ctx.lineTo(px + pw - 30, y5 + 34); ctx.stroke();
+        ctx.restore();
+      });
+      var yn = py + 386;
+      U.text(ctx, R.note, px + 34, yn, { size: 13, bold: true, color: INK, maxW: pw - 68 });
+      yn += 20;
+      R.sources.forEach(function (src) { yn += U.para(ctx, src, px + 34, yn, pw - 68, { size: 12, lh: 16, color: MUTE }); });
       ctx.restore();
     } else if (c === 'letter') {
       panel('一张字条 · 二十八天志');
@@ -8982,6 +9318,11 @@ BSX.define('ui/s_ending', function (require) {
     }
     if (c !== 'letter' && ready && this.st > 0.8) U.text(ctx, '点一下，往下看', 1240, 690, { size: 17, align: 'right', color: '#f0e2c4', alpha: 0.5 + Math.sin(t * 4) * 0.3, stroke: 'rgba(20,14,8,.7)' });
   };
+  function posterReality(s) {
+    var R = Story.reality && Story.reality.poster, L = Run.ledger(s), C = require('content/config'); if (!R) return null;
+    var k = L.oilMax >= C.poster.oilDays ? 'oil' : L.rentPct >= C.poster.rentPct ? 'rent' : 'labor', n = k === 'oil' ? L.oilMax : L.rentPct;
+    return [R[k][0].replace('{n}', n), R[k][1]];
+  }
   P.buildPoster = function () {
     var s = this.s, e = this.end, st = s.stats, W = 750, H = 1334;
     var cv = this.app.P.createCanvas(W, H), c = cv.getContext('2d');
@@ -9009,32 +9350,53 @@ BSX.define('ui/s_ending', function (require) {
     c.strokeStyle = 'rgba(47,111,102,.38)'; c.lineWidth = 1.5; U.rr(c, 40, 478, W - 80, H - 522, 8); c.stroke();
     U.text(c, '柳 河 街 · 二 十 八 天 营 业 志', W / 2, 530, { size: 22, bold: true, kai: true, align: 'center', color: '#2f6f66' });
     U.text(c, '「' + e.title + '」', W / 2, 594, { size: 44, bold: true, kai: true, align: 'center', color: '#3b2a1a', maxW: W - 120 });
-    if (e.mood) U.text(c, e.mood, W / 2, 636, { size: 20, kai: true, align: 'center', color: '#7d684c', maxW: W - 130 });
-    c.strokeStyle = 'rgba(138,98,52,.35)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(86, 662); c.lineTo(W - 86, 662); c.stroke();
+    if (e.mood) U.text(c, e.mood, W / 2, 634, { size: 20, kai: true, align: 'center', color: '#7d684c', maxW: W - 130 });
+    if (e.persona) {
+      var ptxt = '经营人格 · ' + e.persona; c.font = U.font(19, 'bold', true); var pw2 = c.measureText(ptxt).width + 48, px2 = (W - pw2) / 2;
+      c.fillStyle = '#b83c2a'; U.rr(c, px2, 656, pw2, 38, 6); c.fill();
+      c.strokeStyle = 'rgba(255,236,200,.55)'; c.lineWidth = 1.2; U.rr(c, px2 + 4, 660, pw2 - 8, 30, 4); c.stroke();
+      U.text(c, ptxt, W / 2, 682, { size: 19, bold: true, kai: true, align: 'center', color: '#fff3dc' });
+    }
+    c.strokeStyle = 'rgba(138,98,52,.35)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(86, 712); c.lineTo(W - 86, 712); c.stroke();
     var bestWho = Story.regs[this.from] ? Story.regs[this.from].name : '街坊';
     var items = [
       ['端出热饭', st.served + ' 位街坊'],
       ['换过新油', st.oilChanges + ' 锅' + (st.oldOilDays ? '（老油 ' + st.oldOilDays + ' 天）' : '（锅锅清亮）')],
-      ['暖心加料', (st.genUsed || 0) + ' 次 · 最高连击 ×' + (st.bestStreak || 0)],
-      ['偏方增香粉', (st.powderUsed || 0) ? '撒过 ' + st.powderUsed + ' 次' : '一滴未碰 · 守住本心'],
+      ['多加一勺', (st.genUsed || 0) + ' 次 · 最高连击 ×' + (st.bestStreak || 0)],
+      ['偏方增香粉', (st.powderUsed || 0) ? '撒过 ' + st.powderUsed + ' 次' : '一滴未碰'],
       ['最常惦记的熟客', bestWho + ' · 记得老样子 ' + st.remembered + ' 回'],
       ['月底零钱盒', K.yuan(s.cash) + ' · 留念 ' + s.mementos.length + ' 样']
     ];
     items.forEach(function (it, i) {
-      var yy = 716 + i * 54;
-      U.text(c, it[0], 86, yy, { size: 22, color: '#7d684c' });
-      U.text(c, it[1], W - 86, yy, { size: 24, bold: true, align: 'right', color: '#3b2a1a', maxW: 410 });
-      c.strokeStyle = 'rgba(138,98,52,.18)'; c.beginPath(); c.moveTo(86, yy + 16); c.lineTo(W - 86, yy + 16); c.stroke();
+      var yy = 750 + i * 46;
+      U.text(c, it[0], 86, yy, { size: 21, color: '#7d684c' });
+      U.text(c, it[1], W - 86, yy, { size: 23, bold: true, align: 'right', color: '#3b2a1a', maxW: 410 });
+      c.strokeStyle = 'rgba(138,98,52,.18)'; c.beginPath(); c.moveTo(86, yy + 15); c.lineTo(W - 86, yy + 15); c.stroke();
     });
-    c.fillStyle = 'rgba(47,111,102,.08)'; U.rr(c, 74, 1052, W - 148, 134, 10); c.fill();
+    var rl = posterReality(s);
+    if (rl) {
+      c.fillStyle = '#3b2a1a'; U.rr(c, 64, 1018, W - 128, 82, 8); c.fill();
+      U.text(c, rl[0], 90, 1052, { size: 25, bold: true, kai: true, color: '#ffe7b0', maxW: W - 180 });
+      U.text(c, '现实 ｜ ' + rl[1], 90, 1082, { size: 16, color: '#cbb894', maxW: W - 180 });
+    }
+    c.fillStyle = 'rgba(47,111,102,.08)'; U.rr(c, 64, 1116, W - 128 - 136, 118, 10); c.fill();
     c.strokeStyle = 'rgba(47,111,102,.32)'; c.lineWidth = 1.5; c.stroke();
     var quote = (e.letter && e.letter.text) || '在这条街吃了一个月，从没烧过一次心。';
-    U.para(c, '“' + quote + '”', 100, 1096, W - 240, { size: 22, lh: 32, kai: true, bold: true, color: '#3b2a1a' });
-    U.text(c, '—— ' + bestWho, W - 104, 1168, { size: 19, align: 'right', kai: true, color: '#7d684c' });
-    var sealTxt = s.burn <= 20 ? '不烧心' : s.burn >= 70 ? '留胃药' : '烟火气';
-    K.stamp(c, W - 134, 1094, sealTxt, '#b83c2a', -0.14, 24);
-    U.text(c, '献给现实里所有凌晨五点先替整条街亮灯的人', W / 2, 1244, { size: 20, bold: true, kai: true, align: 'center', color: '#2f6f66' });
-    U.text(c, '《不烧心小馆》 · 第 ' + s.gen + ' 个月营业留念', W / 2, 1282, { size: 15, align: 'center', color: '#8d7a60' });
+    var ql = U.wrap(c, '“' + quote + '”', W - 128 - 136 - 44, 20, 'bold', true);   // 最多两行，长了收成省略号
+    if (ql.length > 2) { ql = ql.slice(0, 2); ql[1] = ql[1].slice(0, -2) + '……”'; }
+    ql.forEach(function (l, i) { U.text(c, l, 86, 1152 + i * 29, { size: 20, kai: true, bold: true, color: '#3b2a1a' }); });
+    U.text(c, '—— ' + bestWho, W - 128 - 136 + 44, 1220, { size: 17, align: 'right', kai: true, color: '#7d684c' });
+    var qx = W - 64 - 118, qy = 1116, qr = A.img('poster_qr');
+    if (qr) {
+      c.fillStyle = '#fffaf0'; U.rr(c, qx, qy, 118, 118, 8); c.fill();
+      c.imageSmoothingEnabled = false; c.drawImage(qr, qx + 9, qy + 9, 100, 100); c.imageSmoothingEnabled = true;
+      U.text(c, '扫码来柳河街开店', qx + 59, qy + 136, { size: 13, align: 'center', color: '#7d684c' });
+    } else {
+      var sealTxt = s.burn <= 20 ? '不烧心' : s.burn >= 70 ? '留胃药' : '烟火气';
+      K.stamp(c, qx + 59, qy + 56, sealTxt, '#b83c2a', -0.14, 26);
+    }
+    U.text(c, '献给现实里所有凌晨五点先替整条街亮灯的人', W / 2, 1262, { size: 19, bold: true, kai: true, align: 'center', color: '#2f6f66' });
+    U.text(c, '《不烧心小馆》 · 第 ' + s.gen + ' 个月营业留念', W / 2, 1288, { size: 14, align: 'center', color: '#8d7a60' });
     return cv;
   };
   P.savePoster = function () {
@@ -9271,7 +9633,7 @@ BSX.define('dev/bot', function (require) {
         var talk = pick(function (x) { return x.kind === 'talk'; });
         if (!tgt && talk) { this.tapId('act_' + talk.id); break; }
         this.stuck = (this.stuck || 0) + 1; if (this.stuck > 40) { this.stuck = 0; this.tapId('end'); break; }
-        if (tgt) { if (scr.sel !== tgt) this.tapId('pl_' + tgt); else { this.tapId('go'); this.log.push('d' + s.day + ' ' + T.clockText(st.clock) + ' 去' + T.place(tgt).name); } break; }
+        if (tgt) { if (scr.sel !== tgt) { if (scr.sel) this.tapId('card_x'); else this.tapId('pl_' + tgt); } else { this.tapId('go'); this.log.push('d' + s.day + ' ' + T.clockText(st.clock) + ' 去' + T.place(tgt).name); } break; }
         this.tapId('end'); this.log.push('d' + s.day + ' ' + T.clockText(st.clock) + ' 回店'); break;
       }
       case 'night': {
@@ -9314,7 +9676,7 @@ BSX.define('app', function (require) {
     var app = this;
     this.P = P; this.ctx = P.ctx; this.t = 0; this.acc = 0; this.fps = 60; this.fpsT = 0; this.fpsN = 0; this.errors = []; this.manual = false;
     this.store = new Save.Store(P.storage);
-    this.settings = Object.assign({ music: 0.5, sfx: 0.8, vibrate: true, textScale: 1, reduceMotion: false, autoPlay: false, lowFx: false, hints: true }, this.store.loadSettings() || {});
+    this.settings = Object.assign({ music: 0.5, sfx: 0.8, voice: 0.6, vibrate: true, textScale: 1, reduceMotion: false, autoPlay: false, lowFx: false, hints: true }, this.store.loadSettings() || {});
     this.legacy = this.store.loadLegacy() || Run.newLegacy();
     if (!this.legacy.v || this.legacy.v < 2) this.legacy = Run.newLegacy();
     this.state = null; this.screen = null; this.overlay = null; this.lastSave = null; this.dev = !!P.devMode; this.paused = false; this.cards = []; this.fade = 0; this.fadeDir = 0; this.pid = null;
@@ -9364,6 +9726,12 @@ BSX.define('app', function (require) {
     this.lastSave = { ok: ok, day: this.state.day, phase: this.state.phase, t: this.t };
     this.stamp = ok ? 1 : 0; if (!ok) this.errors.push(this.store.notice);
     this.store.saveLegacy(this.legacy);
+  };
+  Ap.rewind = function (day) {
+    var s = this.store.loadSnap(day);
+    if (!s) { this.notice('这一周的存档读不出来了'); return false; }
+    s.gen = (this.legacy.runs || 0) + 1; s.rewound = day;
+    this.store.clearRun(); this.state = s; this.save(); this.route(true); return true;
   };
   Ap.continueRun = function () { var r = this.store.loadRun(); if (!r) return false; this.state = r.state; if (this.store.notice) this.notice(this.store.notice); this.route(true); return true; };
   Ap.route = function (fade) {
@@ -9476,7 +9844,7 @@ BSX.define('app', function (require) {
   Ap.drawChrome = function (ctx) {
     if (this.cards.length) {
       var c = this.cards[0], k = c.t < 0.32 ? Fx.ease.back(c.t / 0.32) : c.t > 2.75 ? Math.max(0, (3.1 - c.t) / 0.35) : 1;
-      var w = 344, h = 76, x = 1280 - k * (w + 16), y = (this.screen && this.screen.name === 'town') ? 132 : 78;
+      var inTown = this.screen && this.screen.name === 'town', w = 344, h = 76, x = inTown ? 16 - (1 - k) * (w + 32) : 1280 - k * (w + 16), y = inTown ? 628 : 78;
       ctx.save();
       ctx.fillStyle = 'rgba(24,14,6,.38)'; U.rr(ctx, x + 3, y + 5, w, h, 10); ctx.fill();
       var cg = ctx.createLinearGradient(0, y, 0, y + h); cg.addColorStop(0, '#fdf8ec'); cg.addColorStop(1, '#f3e7cb');
@@ -9631,6 +9999,7 @@ BSX.define('platform/web', function () {
         if (!data) timer = setTimeout(function () { end(new Error('加载超时 ' + path)); }, 25000);
         img.src = data || path;
       },
+      loadSub: function (name, cb) { cb(null); }, // 网页版没有分包
       loadBytes: function (path, cb) { try { fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (b) { cb(null, b); }, function (e) { cb(e); }); } catch (e) { cb(e); } },
       createCanvas: function (w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
       onGesture: function (f) { gestureFns.push(f); }, onInput: function (f) { inputFns.push(f); }, onKey: function (f) { keyFns.push(f); },
